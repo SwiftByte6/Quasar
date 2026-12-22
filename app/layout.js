@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Fraunces, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import FloatingBottomNav from '@/components/app/FloatingBottomNav';
@@ -50,7 +51,9 @@ export default function RootLayout({ children }) {
       <body className="min-h-full bg-[#f5f7fc] text-[#14161b]">
         <PwaClientController />
         {children}
-        <FloatingBottomNav />
+        <Suspense fallback={null}>
+          <FloatingBottomNav />
+        </Suspense>
       </body>
     </html>
   );
