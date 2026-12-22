@@ -56,9 +56,9 @@ CORE_HUB = {"x": 6.8, "z": -1.8, "w": 11.5, "d": 11.0, "rotY": 0.0}
 # Verified vertical connectors (present on all 7 floors)
 VERTICAL_CONNECTORS = [
     {"id": "stair-b-west",     "type": "stair", "label": "B-Wing West Staircase",     "x": -27.2, "z": 5.2,   "w": 3.4, "d": 4.4, "rotY": -MID_ANGLE, "accessible": False, "evidence": "PDF-P7..P13"},
-    {"id": "stair-b-junction", "type": "stair", "label": "B-Wing Junction Staircase", "x": -16.8, "z": 13.4,  "w": 3.4, "d": 4.8, "rotY": 0.0,        "accessible": False, "evidence": "PDF-P7..P13"},
+    {"id": "stair-b-junction", "type": "stair", "label": "B-Wing Junction Staircase", "x": -18.0, "z": 10.2,  "w": 2.4, "d": 3.0, "rotY": round(math.pi, 4), "accessible": False, "evidence": "PDF-P7..P13"},
     {"id": "stair-a-main",     "type": "stair", "label": "A-Wing Main Staircase",     "x": 9.8,   "z": -3.8,  "w": 3.8, "d": 5.2, "rotY": 0.0,        "accessible": False, "evidence": "PDF-P7..P13"},
-    {"id": "lift-core",        "type": "lift",  "label": "Main Elevators (2 Lifts)",  "x": 3.6,   "z": -0.2,  "w": 3.4, "d": 2.8, "rotY": -MID_ANGLE, "accessible": True,  "evidence": "PDF-P7..P13"},
+    {"id": "lift-core",        "type": "lift",  "label": "Main Elevators (2 Lifts)",  "x": 3.6,   "z": -0.2,  "w": 3.2, "d": 2.6, "rotY": -MID_ANGLE, "accessible": True,  "evidence": "PDF-P7..P13"},
     {"id": "stair-a-east",     "type": "stair", "label": "A-Wing East MS Staircase",  "x": 31.8,  "z": -9.0,  "w": 3.4, "d": 3.8, "rotY": 0.0,        "accessible": False, "evidence": "PDF-P13 (secondary/external)"},
 ]
 
@@ -231,10 +231,10 @@ def room_geometry(r):
         dx, dz = mid_local_to_world(u, MID_SOUTH_BLOCK["vCenter"] - d / 2 - 0.05, *MID_SOUTH_ORIGIN)
         wx, wz = mid_local_to_world(u, MID_SOUTH_BLOCK["vCenter"] - d / 2 - 1.2, *MID_SOUTH_ORIGIN)
         return (cx, cz, round(w, 2), round(d, 2), round(-MID_ANGLE, 4), dx, dz, wx, wz)
-    # core
-    cx = CORE_HUB["x"] + r.get("dx", 0)
-    cz = CORE_HUB["z"] + r.get("dz", 0)
-    return (round(cx, 2), round(cz, 2), 6.2, 4.8, 0.0, round(cx, 2), round(cz + 2.5, 2), round(cx + 1.8, 2), round(cz + 4.4, 2))
+    # core (north-central bay clear of lift-core at [3.6,-0.2] and stair-a-main at [9.8,-3.8])
+    cx = CORE_HUB["x"] - 1.8
+    cz = CORE_HUB["z"] - 4.2
+    return (round(cx, 2), round(cz, 2), 4.6, 3.8, 0.0, round(cx + 1.6, 2), round(cz + 1.95, 2), round(cx + 1.6, 2), round(cz + 3.0, 2))
 
 locations = []
 nodes = []
@@ -264,34 +264,42 @@ for fi, fl in enumerate(FLOORS):
     y = fl["elevation"]
 
     # Spine corridor waypoints on every floor
-    wp_b_west = f"{fid}-wp-b-west"
-    wp_b_mid  = f"{fid}-wp-b-mid"
-    wp_b_junc = f"{fid}-wp-b-junc"
-    wp_m_west = f"{fid}-wp-m-west"
-    wp_m_mid  = f"{fid}-wp-m-mid"
-    wp_m_east = f"{fid}-wp-m-east"
-    wp_lift   = f"{fid}-wp-lift"
-    wp_a_stair = f"{fid}-wp-a-stair"
-    wp_a_west = f"{fid}-wp-a-west"
-    wp_a_mid  = f"{fid}-wp-a-mid"
-    wp_a_east = f"{fid}-wp-a-east"
+    wp_b_west    = f"{fid}-wp-b-west"
+    wp_b_mid     = f"{fid}-wp-b-mid"
+    wp_b_junc    = f"{fid}-wp-b-junc"
+    wp_m_west    = f"{fid}-wp-m-west"
+    wp_m_mid     = f"{fid}-wp-m-mid"
+    wp_m_east    = f"{fid}-wp-m-east"
+    wp_core_west = f"{fid}-wp-core-west"
+    wp_core_sw   = f"{fid}-wp-core-sw"
+    wp_lift      = f"{fid}-wp-lift"
+    wp_core_hub  = f"{fid}-wp-core-hub"
+    wp_a_stair   = f"{fid}-wp-a-stair"
+    wp_a_west    = f"{fid}-wp-a-west"
+    wp_a_mid     = f"{fid}-wp-a-mid"
+    wp_a_ent     = f"{fid}-wp-a-entrance"
+    wp_a_east    = f"{fid}-wp-a-east"
 
     m_w = mid_local_to_world(1.0,  0.9, *MID_ORIGIN)
     m_m = mid_local_to_world(13.5, 0.9, *MID_ORIGIN)
     m_e = mid_local_to_world(26.5, 0.9, *MID_ORIGIN)
 
     spine = [
-        (wp_b_west,  (-37.0, y, 7.6),  "corridor"),
-        (wp_b_mid,   (-29.0, y, 7.6),  "corridor"),
-        (wp_b_junc,  (-18.5, y, 7.6),  "junction"),
-        (wp_m_west,  (m_w[0], y, m_w[1]), "corridor"),
-        (wp_m_mid,   (m_m[0], y, m_m[1]), "junction"),
-        (wp_m_east,  (m_e[0], y, m_e[1]), "corridor"),
-        (wp_lift,    (3.6, y, 1.8),    "lift-lobby"),
-        (wp_a_stair, (9.8, y, 6.05),   "stair-lobby"),
-        (wp_a_west,  (13.0, y, 6.05),  "corridor"),
-        (wp_a_mid,   (27.5, y, 6.05),  "junction"),
-        (wp_a_east,  (41.5, y, 6.05),  "corridor"),
+        (wp_b_west,    (-37.0, y, 7.6),  "corridor"),
+        (wp_b_mid,     (-29.0, y, 7.6),  "corridor"),
+        (wp_b_junc,    (-18.5, y, 7.6),  "junction"),
+        (wp_m_west,    (m_w[0], y, m_w[1]), "corridor"),
+        (wp_m_mid,     (m_m[0], y, m_m[1]), "junction"),
+        (wp_m_east,    (m_e[0], y, m_e[1]), "corridor"),
+        (wp_core_west, (0.5, y, -2.2),   "corridor"),
+        (wp_core_sw,   (0.5, y, 2.2),    "corridor"),
+        (wp_lift,      (3.6, y, 2.2),    "lift-lobby"),
+        (wp_core_hub,  (6.6, y, 2.2),    "corridor"),
+        (wp_a_stair,   (9.8, y, 6.05),   "stair-lobby"),
+        (wp_a_west,    (13.0, y, 6.05),  "corridor"),
+        (wp_a_mid,     (27.5, y, 6.05),  "junction"),
+        (wp_a_ent,     (33.5, y, 6.05),  "corridor"),
+        (wp_a_east,    (41.5, y, 6.05),  "corridor"),
     ]
     for nid, pos, ntype in spine:
         nodes.append({"id": nid, "floorId": fid, "position": list(pos), "type": ntype, "evidence": f"PDF-P{7+fi}"})
@@ -300,35 +308,38 @@ for fi, fl in enumerate(FLOORS):
     spine_pairs = [
         (wp_b_west, wp_b_mid), (wp_b_mid, wp_b_junc),
         (wp_b_junc, wp_m_west), (wp_m_west, wp_m_mid),
-        (wp_m_mid, wp_m_east), (wp_m_east, wp_lift),
-        (wp_lift, wp_a_stair), (wp_a_stair, wp_a_west),
-        (wp_a_west, wp_a_mid), (wp_a_mid, wp_a_east),
+        (wp_m_mid, wp_m_east), (wp_m_east, wp_core_west),
+        (wp_core_west, wp_core_sw), (wp_core_sw, wp_lift),
+        (wp_lift, wp_core_hub),
+        (wp_core_hub, wp_a_stair), (wp_a_stair, wp_a_west),
+        (wp_a_west, wp_a_mid), (wp_a_mid, wp_a_ent),
+        (wp_a_ent, wp_a_east),
     ]
     for a, b in spine_pairs:
         add_edge(a, b, edge_type="corridor", accessible=True)
 
-    # Vertical connector landing nodes
+    # Vertical connector landing nodes (interior verified stairs & lifts only; stair-a-east is external/proposed)
     for vc in VERTICAL_CONNECTORS:
-        if vc["id"] == "stair-a-east" and fid not in ("ground", "floor-6"):
-            # Include landings for continuity on all floors
-            pass
+        if vc["id"] == "stair-a-east":
+            continue
         vid = f"{fid}-{vc['id']}"
         nodes.append({"id": vid, "floorId": fid, "position": [vc["x"], y, vc["z"]], "type": vc["type"], "evidence": vc["evidence"]})
         if vc["id"] == "stair-b-west":
             add_edge(vid, wp_b_west, edge_type="corridor", accessible=False)
         elif vc["id"] == "stair-b-junction":
-            add_edge(vid, wp_b_junc, edge_type="corridor", accessible=False)
+            wp_bj_entry = f"{fid}-wp-b-junc-stair"
+            nodes.append({"id": wp_bj_entry, "floorId": fid, "position": [-18.0, y, 7.6], "type": "corridor", "evidence": vc["evidence"]})
+            add_edge(wp_b_junc, wp_bj_entry, edge_type="corridor", accessible=False)
+            add_edge(wp_bj_entry, vid, edge_type="corridor", accessible=False)
         elif vc["id"] == "stair-a-main":
             add_edge(vid, wp_a_stair, edge_type="corridor", accessible=False)
         elif vc["id"] == "lift-core":
             add_edge(vid, wp_lift, edge_type="corridor", accessible=True)
-        elif vc["id"] == "stair-a-east":
-            add_edge(vid, wp_a_east, edge_type="corridor", accessible=False)
 
-    # Ground floor main entrance nodes
+    # Ground floor main entrance nodes (straight north through open doorway into A-Wing corridor)
     if fid == "ground":
-        nodes.append({"id": "main-entrance", "floorId": "ground", "position": [33.5, 0.0, 9.2], "type": "entrance", "evidence": "PHOTO-1 & PHOTO-2"})
-        add_edge("main-entrance", wp_a_mid, edge_type="entrance", accessible=True)
+        nodes.append({"id": "main-entrance", "floorId": "ground", "position": [33.5, 0.0, 9.8], "type": "entrance", "evidence": "PHOTO-1 & PHOTO-2"})
+        add_edge("main-entrance", wp_a_ent, edge_type="entrance", accessible=True)
         locations.append({
             "id": "main-entrance",
             "roomNumber": "GATE",
@@ -347,10 +358,12 @@ for fi, fl in enumerate(FLOORS):
             "isVirtual": True,
         })
 
-    # Vertical edges to previous floor
+    # Vertical edges to previous floor (interior verified stairs & lifts)
     if fi > 0:
         prev_fid = FLOORS[fi - 1]["id"]
         for vc in VERTICAL_CONNECTORS:
+            if vc["id"] == "stair-a-east":
+                continue
             a = f"{prev_fid}-{vc['id']}"
             b = f"{fid}-{vc['id']}"
             is_lift = vc["type"] == "lift"
@@ -364,15 +377,18 @@ for fi, fl in enumerate(FLOORS):
 
         nodes.append({"id": node_id, "floorId": fid, "position": [wp_x, y, wp_z], "type": "door", "evidence": f"PDF-P{7+fi}"})
 
-        # Connect door node to nearest spine node on same floor
-        same_spine = [s[0] for s in spine]
-        best_s = min(
-            same_spine,
-            key=lambda sid: (
-                (next(n for n in nodes if n["id"] == sid)["position"][0] - wp_x) ** 2 +
-                (next(n for n in nodes if n["id"] == sid)["position"][2] - wp_z) ** 2
-            ),
-        )
+        # Connect door node to corridor spine (core rooms connect via open core passage)
+        if r["zone"] == "core":
+            best_s = wp_core_hub
+        else:
+            same_spine = [s[0] for s in spine]
+            best_s = min(
+                same_spine,
+                key=lambda sid: (
+                    (next(n for n in nodes if n["id"] == sid)["position"][0] - wp_x) ** 2 +
+                    (next(n for n in nodes if n["id"] == sid)["position"][2] - wp_z) ** 2
+                ),
+            )
         add_edge(node_id, best_s, edge_type="corridor", accessible=True)
 
         locations.append({
@@ -436,11 +452,11 @@ for fi, fl in enumerate(FLOORS):
     fl_locs = [l for l in locations if l["floorId"] == fid and not l.get("isVirtual")]
     svg_lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -20 102 44" width="1020" height="440">',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -23 102 47" width="1020" height="470">',
         f'  <title>VPPCOE&amp;VA — {fl["label"]} (Traced from AICTE PDF Page {7+fi})</title>',
-        '  <rect x="-48" y="-20" width="102" height="44" fill="#0f172a"/>',
+        '  <rect x="-48" y="-23" width="102" height="47" fill="#0f172a"/>',
         '  <g font-family="system-ui, sans-serif">',
-        f'    <text x="-46" y="-16" fill="#f8fafc" font-size="2.0" font-weight="700">{fl["label"]} — VPPCOE&amp;VA (Scale: 1 unit = 1m)</text>',
+        f'    <text x="-46" y="-19.2" fill="#f8fafc" font-size="1.9" font-weight="700">{fl["label"]} — VPPCOE&amp;VA (Scale: 1 unit = 1m)</text>',
         '    <!-- Corridors -->',
         f'    <rect x="{A_WING_CORRIDOR["x"]-A_WING_CORRIDOR["w"]/2}" y="{A_WING_CORRIDOR["z"]-A_WING_CORRIDOR["d"]/2}" width="{A_WING_CORRIDOR["w"]}" height="{A_WING_CORRIDOR["d"]}" fill="#1e293b" stroke="#38bdf8" stroke-width="0.15"/>',
         f'    <rect x="{CORE_HUB["x"]-CORE_HUB["w"]/2}" y="{CORE_HUB["z"]-CORE_HUB["d"]/2}" width="{CORE_HUB["w"]}" height="{CORE_HUB["d"]}" fill="#1e293b" stroke="#475569" stroke-width="0.15"/>',

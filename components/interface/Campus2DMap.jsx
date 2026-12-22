@@ -1,19 +1,20 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getBuildingInfo, getLocationsByFloor } from '@/features/campus/services/locationService';
 import { ROOM_TYPE_COLORS } from '@/lib/three/materials';
+import { playerTelemetry, subscribeTelemetry } from '@/features/campus/systems/GameStore';
 import { Maximize2, Minus, Plus } from 'lucide-react';
 
 /**
  * Shared-coordinate 2D Game-Style Navigation Map & Live Minimap.
- * Uses the exact same metre world coordinates (x, z), locations.json, and navigation-graph.json as the 3D scene.
+ * Uses direct SVG DOM transform updates via subscribeTelemetry for 60Hz player tracking
+ * with zero React re-renders per frame.
  */
 export default function Campus2DMap({
   floorId,
   selectedLocationId,
   route,
-  playerPos,
   onSelectRoom,
   compact = false,
   onExpand,
@@ -28,6 +29,24 @@ export default function Campus2DMap({
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const dragRef = useRef(null);
+  const playerGroupRef = useRef(null);
+
+  // Imperatively sync player icon position & heading cone at high frequency without React re-renders
+  useEffect(() => {
+    const syncPlayer = (tel) => {
+      const g = playerGroupRef.current;
+      if (!g) return;
+      if (tel.floorId !== targetFloor) {
+        g.style.display = 'none';
+        return;
+      }
+      g.style.display = 'inline';
+      const deg = ((-tel.yaw * 180) / Math.PI).toFixed(1);
+      g.setAttribute('transform', `translate(${tel.x.toFixed(2)}, ${tel.z.toFixed(2)}) rotate(${deg})`);
+    };
+    syncPlayer(playerTelemetry);
+    return subscribeTelemetry(syncPlayer);
+  }, [targetFloor]);
 
   const { footprint, verticalConnectors } = building;
   const { midOrigin, midAngle, midCorridor, aWingCorridor, coreHub, bWing } = footprint;
@@ -35,13 +54,21 @@ export default function Campus2DMap({
   const midCorrX = midOrigin[0] + (midCorridor.uStart + midCorridor.uLen / 2) * Math.cos(midAngle) - midCorridor.vCenter * Math.sin(midAngle);
   const midCorrZ = midOrigin[1] + (midCorridor.uStart + midCorridor.uLen / 2) * Math.sin(midAngle) + midCorridor.vCenter * Math.cos(midAngle);
 
-  // Route segments filtered to this floor (with dashed connectors for other floors)
-  const routePoints = useMemo(() => {
-    if (!route?.ok || !route.nodes?.length) return '';
-    return route.nodes
-      .filter((n) => n.floorId === targetFloor)
-      .map((n) => `${n.position[0]},${n.position[2]}`)
-      .join(' ');
+  // Split route into contiguous same-floor polylines so transitions never jump across floors
+  const routeSegments = useMemo(() => {
+    if (!route?.ok || !route.nodes?.length) return [];
+    const segs = [];
+    let curr = [];
+    for (const n of route.nodes) {
+      if (n.floorId === targetFloor) {
+        curr.push(`${n.position[0]},${n.position[2]}`);
+      } else if (curr.length > 0) {
+        segs.push(curr.join(' '));
+        curr = [];
+      }
+    }
+    if (curr.length > 0) segs.push(curr.join(' '));
+    return segs;
   }, [route, targetFloor]);
 
   const vbW = 114 / zoom;
@@ -77,26 +104,42 @@ export default function Campus2DMap({
 
   return (
     <div
-      className={`relative select-none overflow-hidden rounded-2xl border border-white/20 bg-slate-950/90 text-slate-100 shadow-2xl backdrop-blur-md ${
+      className={`relative select-none overflow-hidden rounded-xl border border-white/15 bg-slate-950/90 text-slate-100 shadow-2xl backdrop-blur-md ${
         compact ? 'h-36 w-60' : 'h-full w-full'
       }`}
     >
       {/* Map Header */}
-      <div className={`pointer-events-none absolute z-10 flex items-center gap-2 ${compact ? 'left-3 top-2.5' : 'bottom-4 left-1/2 -translate-x-1/2'}`}>
-        <span className="rounded-md bg-sky-500/25 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-sky-300 backdrop-blur">
-          {compact ? 'Minimap' : '2D Game Map'} · {targetFloor.toUpperCase()}
+      <div className={`pointer-events-none absolute z-10 flex items-center gap-2 ${compact ? 'left-2.5 top-2' : 'bottom-4 left-1/2 -translate-x-1/2'}`}>
+        <span className="rounded-md bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-300 backdrop-blur">
+          {compact ? 'Minimap' : '2D Map'} · {targetFloor.toUpperCase()}
         </span>
       </div>
 
       {/* Controls */}
       {compact ? (
-        <button
-          onClick={onExpand}
-          title="Open Full 2D Map"
-          className="absolute right-2 top-2 z-10 rounded-lg bg-white/10 p-1 text-slate-200 transition hover:bg-white/25"
-        >
-          <Maximize2 className="h-3.5 w-3.5" />
-        </button>
+        <div className="absolute right-2 top-2 z-10 flex items-center gap-1">
+          <button
+            onClick={() => setZoom((z) => Math.min(2.4, z + 0.35))}
+            title="Zoom In Minimap"
+            className="rounded-md bg-white/10 p-1 text-slate-200 transition hover:bg-white/25"
+          >
+            <Plus className="h-3 w-3" />
+          </button>
+          <button
+            onClick={() => setZoom((z) => Math.max(1, z - 0.35))}
+            title="Zoom Out Minimap"
+            className="rounded-md bg-white/10 p-1 text-slate-200 transition hover:bg-white/25"
+          >
+            <Minus className="h-3 w-3" />
+          </button>
+          <button
+            onClick={onExpand}
+            title="Open Full 2D Map"
+            className="rounded-md bg-white/10 p-1 text-slate-200 transition hover:bg-white/25"
+          >
+            <Maximize2 className="h-3 w-3" />
+          </button>
+        </div>
       ) : (
         <div className="absolute bottom-4 right-4 z-10 flex flex-col gap-1.5">
           <button
@@ -126,7 +169,6 @@ export default function Campus2DMap({
         onPointerLeave={onPointerUp}
         onWheel={onWheel}
       >
-        {/* Background grid */}
         <rect x="-120" y="-80" width="260" height="180" fill="#0b1220" />
         {!compact && (
           <g stroke="#1e293b" strokeWidth="0.12">
@@ -139,37 +181,24 @@ export default function Campus2DMap({
           </g>
         )}
 
-        {/* Campus Perimeter Boundary Wall & Exterior Grounds (matching 3D) */}
-        {!compact && (
-          <g>
-            {/* Boundary perimeter */}
-            <rect x="-50" y="-16" width="108" height="60.5" fill="none" stroke="#64748b" strokeWidth="0.35" strokeDasharray="1.5,0.6" />
-            {/* Gate Road */}
-            <rect x="29" y="10" width="9" height="35" fill="#1e293b" fillOpacity="0.6" />
-            {/* Sports Turf */}
-            <rect x="-42" y="24.5" width="28" height="17" rx="0.5" fill="#166534" fillOpacity="0.45" stroke="#22c55e" strokeWidth="0.2" />
-            <text x="-28" y="33" fill="#86efac" fontSize="1.6" fontWeight="700" textAnchor="middle">TURF</text>
-            {/* Saraswati Temple */}
-            <circle cx="24.5" cy="28.5" r="2.1" fill="#f8fafc" fillOpacity="0.35" stroke="#e2e8f0" strokeWidth="0.2" />
-            {/* Main Gate Arch */}
-            <rect x="28" y="43.8" width="11" height="1.4" fill="#2563eb" />
-            <text x="33.5" y="46.5" fill="#93c5fd" fontSize="1.2" fontWeight="700" textAnchor="middle">MAIN GATE</text>
-          </g>
-        )}
+        {/* Campus Perimeter & Exterior Grounds */}
+        <g>
+          <rect x="-50" y="-16" width="108" height="60.5" fill="none" stroke="#475569" strokeWidth="0.3" strokeDasharray="1.5,0.6" />
+          <rect x="29" y="10" width="9" height="35" fill="#1e293b" fillOpacity="0.55" />
+          <rect x="-42" y="24.5" width="28" height="17" rx="0.5" fill="#166534" fillOpacity="0.4" stroke="#22c55e" strokeWidth="0.2" />
+          {!compact && (
+            <>
+              <text x="-28" y="33" fill="#86efac" fontSize="1.6" fontWeight="700" textAnchor="middle">TURF</text>
+              <circle cx="24.5" cy="28.5" r="2.1" fill="#f8fafc" fillOpacity="0.35" stroke="#e2e8f0" strokeWidth="0.2" />
+              <rect x="28" y="43.8" width="11" height="1.4" fill="#2563eb" />
+              <text x="33.5" y="46.5" fill="#93c5fd" fontSize="1.2" fontWeight="700" textAnchor="middle">MAIN GATE</text>
+            </>
+          )}
+        </g>
 
         {/* Walkable Corridors */}
         <g>
-          {/* B-Wing corridor */}
-          <rect
-            x={bWing.x - bWing.w / 2 - 1}
-            y="6.3"
-            width={bWing.w + 2}
-            height="2.6"
-            fill="#1e293b"
-            stroke="#38bdf8"
-            strokeWidth="0.16"
-          />
-          {/* Middle Wing angled corridor */}
+          <rect x={bWing.x - bWing.w / 2 - 1} y="6.3" width={bWing.w + 2} height="2.6" fill="#1e293b" stroke="#38bdf8" strokeWidth="0.16" />
           <rect
             x={midCorrX - midCorridor.uLen / 2}
             y={midCorrZ - midCorridor.d / 2}
@@ -180,7 +209,6 @@ export default function Campus2DMap({
             stroke="#38bdf8"
             strokeWidth="0.16"
           />
-          {/* Central Core Hub */}
           <rect
             x={coreHub.x - coreHub.w / 2}
             y={coreHub.z - coreHub.d / 2 + 2.2}
@@ -190,7 +218,6 @@ export default function Campus2DMap({
             stroke="#475569"
             strokeWidth="0.16"
           />
-          {/* A-Wing corridor */}
           <rect
             x={aWingCorridor.x - aWingCorridor.w / 2}
             y={aWingCorridor.z - aWingCorridor.d / 2}
@@ -202,7 +229,7 @@ export default function Campus2DMap({
           />
         </g>
 
-        {/* Rooms (click to select / route) */}
+        {/* Rooms */}
         {rooms.map((room) => {
           const [cx, , cz] = room.position;
           const [w, d] = room.size;
@@ -249,7 +276,7 @@ export default function Campus2DMap({
           );
         })}
 
-        {/* Vertical Connectors (Stairs & Lifts) */}
+        {/* Vertical Connectors */}
         {verticalConnectors.map((vc) => {
           const deg = (-(vc.rotY || 0) * 180) / Math.PI;
           return (
@@ -264,15 +291,7 @@ export default function Campus2DMap({
                 strokeWidth="0.16"
               />
               {!compact && (
-                <text
-                  x={vc.x}
-                  y={vc.z}
-                  fill="#ffffff"
-                  fontSize="0.85"
-                  fontWeight="800"
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                >
+                <text x={vc.x} y={vc.z} fill="#ffffff" fontSize="0.85" fontWeight="800" textAnchor="middle" dominantBaseline="middle">
                   {vc.type === 'lift' ? 'LIFT' : 'ST'}
                 </text>
               )}
@@ -292,30 +311,41 @@ export default function Campus2DMap({
           </g>
         )}
 
-        {/* Active Navigation Route */}
-        {routePoints && (
+        {/* Active Navigation Route Segments on This Floor */}
+        {routeSegments.map((pts, idx) => (
           <polyline
-            points={routePoints}
+            key={`seg-${idx}`}
+            points={pts}
             fill="none"
             stroke="#f59e0b"
-            strokeWidth={compact ? 0.6 : 0.45}
+            strokeWidth={compact ? 0.65 : 0.45}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+        ))}
+
+        {/* Destination Beacon on Map */}
+        {route?.ok && route.to?.floorId === targetFloor && (
+          <circle
+            cx={route.to.doorPosition?.[0] ?? route.to.position[0]}
+            cy={route.to.doorPosition?.[2] ?? route.to.position[2]}
+            r={compact ? 1.15 : 0.9}
+            fill="#ef4444"
+            stroke="#ffffff"
+            strokeWidth="0.25"
+          />
         )}
 
-        {/* Live Synced First-Person Player Position & Heading Cone */}
-        {playerPos && playerPos.floorId === targetFloor && (
-          <g transform={`translate(${playerPos.x}, ${playerPos.z}) rotate(${((-playerPos.yaw * 180) / Math.PI).toFixed(1)})`}>
-            <path d="M 0 0 L -1.8 -3.4 L 1.8 -3.4 Z" fill="#38bdf8" fillOpacity="0.4" />
-            <circle cx="0" cy="0" r="0.85" fill="#38bdf8" stroke="#ffffff" strokeWidth="0.26" />
-          </g>
-        )}
+        {/* Live Synced First-Person Player Position & Heading Cone (imperatively updated) */}
+        <g ref={playerGroupRef} style={{ display: 'none' }}>
+          <path d="M 0 0 L -1.8 -3.4 L 1.8 -3.4 Z" fill="#38bdf8" fillOpacity="0.45" />
+          <circle cx="0" cy="0" r="0.88" fill="#38bdf8" stroke="#ffffff" strokeWidth="0.26" />
+        </g>
       </svg>
 
       {!compact && (
-        <div className="pointer-events-none absolute bottom-3 left-14 rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] text-slate-300">
-          Scroll to zoom · Drag to pan · Click any room to select
+        <div className="pointer-events-none absolute bottom-3 left-4 rounded-lg bg-slate-900/80 px-2.5 py-1 text-[11px] text-slate-300">
+          Scroll to zoom · Drag to pan · Click any room to inspect
         </div>
       )}
     </div>

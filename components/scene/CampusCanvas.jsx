@@ -5,6 +5,7 @@ import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import CampusScene from '@/components/scene/CampusScene';
 import { DEFAULT_CAMERA_POS } from '@/components/scene/CameraRig';
+import { setGameState, useGameSelector } from '@/features/campus/systems/GameStore';
 
 class WebGLErrorBoundary extends Component {
   constructor(props) {
@@ -24,7 +25,7 @@ class WebGLErrorBoundary extends Component {
             <h2 className="text-lg font-semibold">3D View Unavailable</h2>
             <p className="mt-2 text-sm text-slate-300">{this.state.message}</p>
             <p className="mt-3 text-xs text-slate-400">
-              Try enabling hardware acceleration or refreshing the page.
+              Try enabling hardware acceleration or use the 2D Map / Campus Directory.
             </p>
           </div>
         </div>
@@ -35,18 +36,27 @@ class WebGLErrorBoundary extends Component {
 }
 
 export default function CampusCanvas(props) {
+  const quality = useGameSelector((s) => s.settings.quality);
+
+  const dpr = quality === 'high' ? [1, 2] : quality === 'medium' ? [1, 1.5] : [1, 1];
+  const shadows = quality !== 'low';
+
   return (
     <WebGLErrorBoundary>
       <div className="h-full w-full">
         <Canvas
-          shadows
-          dpr={[1, 1.75]}
-          camera={{ position: DEFAULT_CAMERA_POS, fov: 40, near: 0.5, far: 420 }}
+          shadows={shadows}
+          dpr={dpr}
+          camera={{ position: DEFAULT_CAMERA_POS, fov: 42, near: 0.4, far: 440 }}
           gl={{
-            antialias: true,
+            antialias: quality !== 'low',
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.05,
+            toneMappingExposure: 1.04,
+            outputColorSpace: THREE.SRGBColorSpace,
+          }}
+          onCreated={() => {
+            setGameState({ sceneReady: true });
           }}
         >
           <CampusScene {...props} />

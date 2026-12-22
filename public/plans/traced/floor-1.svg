@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -20 102 44" width="1020" height="440">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -23 102 47" width="1020" height="470">
   <title>VPPCOE&amp;VA — First Floor (Traced from AICTE PDF Page 8)</title>
-  <rect x="-48" y="-20" width="102" height="44" fill="#0f172a"/>
+  <rect x="-48" y="-23" width="102" height="47" fill="#0f172a"/>
   <g font-family="system-ui, sans-serif">
-    <text x="-46" y="-16" fill="#f8fafc" font-size="2.0" font-weight="700">First Floor — VPPCOE&amp;VA (Scale: 1 unit = 1m)</text>
+    <text x="-46" y="-19.2" fill="#f8fafc" font-size="1.9" font-weight="700">First Floor — VPPCOE&amp;VA (Scale: 1 unit = 1m)</text>
     <!-- Corridors -->
     <rect x="11.5" y="4.9" width="32.0" height="2.3" fill="#1e293b" stroke="#38bdf8" stroke-width="0.15"/>
     <rect x="1.0499999999999998" y="-7.3" width="11.5" height="11.0" fill="#1e293b" stroke="#475569" stroke-width="0.15"/>
@@ -18,13 +18,13 @@
     <g transform="rotate(-31.0 -14.19 -6.06)"><rect x="-17.36" y="-10.36" width="6.33" height="8.6" fill="#0f766e" fill-opacity="0.7" stroke="#e2e8f0" stroke-width="0.12"/><text x="-14.19" y="-6.06" fill="#f8fafc" font-size="1.15" font-weight="600" text-anchor="middle" dominant-baseline="middle">107</text></g>
     <g transform="rotate(-31.0 -8.86 -9.26)"><rect x="-12.02" y="-13.56" width="6.33" height="8.6" fill="#0f766e" fill-opacity="0.7" stroke="#e2e8f0" stroke-width="0.12"/><text x="-8.86" y="-9.26" fill="#f8fafc" font-size="1.15" font-weight="600" text-anchor="middle" dominant-baseline="middle">108</text></g>
     <g transform="rotate(-31.0 -3.77 -12.32)"><rect x="-6.67" y="-16.62" width="5.79" height="8.6" fill="#0f766e" fill-opacity="0.7" stroke="#e2e8f0" stroke-width="0.12"/><text x="-3.77" y="-12.32" fill="#f8fafc" font-size="1.15" font-weight="600" text-anchor="middle" dominant-baseline="middle">109</text></g>
-    <g transform="rotate(-0.0 5.6 -0.2)"><rect x="2.5" y="-2.6" width="6.2" height="4.8" fill="#b45309" fill-opacity="0.7" stroke="#e2e8f0" stroke-width="0.12"/><text x="5.6" y="-0.2" fill="#f8fafc" font-size="1.15" font-weight="600" text-anchor="middle" dominant-baseline="middle">111</text></g>
+    <g transform="rotate(-0.0 5.0 -6.0)"><rect x="2.7" y="-7.9" width="4.6" height="3.8" fill="#b45309" fill-opacity="0.7" stroke="#e2e8f0" stroke-width="0.12"/><text x="5.0" y="-6.0" fill="#f8fafc" font-size="1.15" font-weight="600" text-anchor="middle" dominant-baseline="middle">111</text></g>
     <g transform="rotate(-0.0 17.26 -1.0)"><rect x="12.54" y="-6.9" width="9.45" height="11.8" fill="#0f766e" fill-opacity="0.7" stroke="#e2e8f0" stroke-width="0.12"/><text x="17.26" y="-1.0" fill="#f8fafc" font-size="1.15" font-weight="600" text-anchor="middle" dominant-baseline="middle">112</text></g>
     <g transform="rotate(-0.0 32.94 -1.0)"><rect x="22.45" y="-6.9" width="20.97" height="11.8" fill="#0369a1" fill-opacity="0.7" stroke="#e2e8f0" stroke-width="0.12"/><text x="32.94" y="-1.0" fill="#f8fafc" font-size="1.15" font-weight="600" text-anchor="middle" dominant-baseline="middle">113</text></g>
     <rect x="-28.9" y="3.0" width="3.4" height="4.4" transform="rotate(-31.0 -27.2 5.2)" fill="#f97316" fill-opacity="0.85" stroke="#fff" stroke-width="0.12"/><text x="-27.2" y="5.2" fill="#0f172a" font-size="0.8" font-weight="700" text-anchor="middle" dominant-baseline="middle">ST</text>
-    <rect x="-18.5" y="11.0" width="3.4" height="4.8" transform="rotate(-0.0 -16.8 13.4)" fill="#f97316" fill-opacity="0.85" stroke="#fff" stroke-width="0.12"/><text x="-16.8" y="13.4" fill="#0f172a" font-size="0.8" font-weight="700" text-anchor="middle" dominant-baseline="middle">ST</text>
+    <rect x="-19.2" y="8.7" width="2.4" height="3.0" transform="rotate(-180.0 -18.0 10.2)" fill="#f97316" fill-opacity="0.85" stroke="#fff" stroke-width="0.12"/><text x="-18.0" y="10.2" fill="#0f172a" font-size="0.8" font-weight="700" text-anchor="middle" dominant-baseline="middle">ST</text>
     <rect x="7.9" y="-6.4" width="3.8" height="5.2" transform="rotate(-0.0 9.8 -3.8)" fill="#f97316" fill-opacity="0.85" stroke="#fff" stroke-width="0.12"/><text x="9.8" y="-3.8" fill="#0f172a" font-size="0.8" font-weight="700" text-anchor="middle" dominant-baseline="middle">ST</text>
-    <rect x="1.9000000000000001" y="-1.5999999999999999" width="3.4" height="2.8" transform="rotate(-31.0 3.6 -0.2)" fill="#f59e0b" fill-opacity="0.85" stroke="#fff" stroke-width="0.12"/><text x="3.6" y="-0.2" fill="#0f172a" font-size="0.8" font-weight="700" text-anchor="middle" dominant-baseline="middle">LIFT</text>
+    <rect x="2.0" y="-1.5" width="3.2" height="2.6" transform="rotate(-31.0 3.6 -0.2)" fill="#f59e0b" fill-opacity="0.85" stroke="#fff" stroke-width="0.12"/><text x="3.6" y="-0.2" fill="#0f172a" font-size="0.8" font-weight="700" text-anchor="middle" dominant-baseline="middle">LIFT</text>
     <rect x="30.1" y="-10.9" width="3.4" height="3.8" transform="rotate(-0.0 31.8 -9.0)" fill="#f97316" fill-opacity="0.85" stroke="#fff" stroke-width="0.12"/><text x="31.8" y="-9.0" fill="#0f172a" font-size="0.8" font-weight="700" text-anchor="middle" dominant-baseline="middle">ST</text>
   </g>
 </svg>

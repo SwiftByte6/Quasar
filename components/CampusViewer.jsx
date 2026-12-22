@@ -1,128 +1,269 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   getAllFloors,
-  getBuildingInfo,
   getFloor,
   getLocationById,
   getRoomDetails,
   searchLocations,
 } from '@/features/campus/services/locationService';
 import { getNavigationRoute } from '@/features/campus/services/navigationService';
-import { getFloorLabel, getFloorY } from '@/features/campus/utils/coordinates';
-import FloorSelector from '@/components/interface/FloorSelector';
-import SearchPanel from '@/components/interface/SearchPanel';
-import LocationPanel from '@/components/interface/LocationPanel';
-import RouteOverlayPanel from '@/components/interface/RouteOverlay';
+import { parseCampusQRParams } from '@/features/campus/services/qrService';
+import { getTouchpointById } from '@/features/campus/services/touchpointService';
+import { setStartingLocation } from '@/features/campus/systems/AppNavigationStore';
+import { getFloorY } from '@/features/campus/utils/coordinates';
+import {
+  GAME_STATES,
+  getGameState,
+  pushRecentLocation,
+  setGameState,
+  transitionGameState,
+  useGameSelector,
+} from '@/features/campus/systems/GameStore';
+import { InputManager } from '@/features/campus/systems/InputManager';
+import { AudioManager } from '@/features/campus/systems/AudioManager';
+import tourStops from '@/features/campus/data/tourStops.json';
+import GameHUD from '@/components/interface/GameHUD';
+import PauseMenu from '@/components/interface/PauseMenu';
+import SettingsPanel from '@/components/interface/SettingsPanel';
+import CampusDirectory from '@/components/interface/CampusDirectory';
+import ElevatorModal from '@/components/interface/ElevatorModal';
+import MobileControls from '@/components/interface/MobileControls';
+import CampusAssistant from '@/components/interface/CampusAssistant';
+import GuidedTourHUD from '@/components/interface/GuidedTourHUD';
+import QRModal from '@/components/interface/QRModal';
 import PlanViewerModal from '@/components/interface/PlanViewerModal';
 import Campus2DMap from '@/components/interface/Campus2DMap';
+import LoadingScreen from '@/components/interface/LoadingScreen';
 
 const CampusCanvas = dynamic(() => import('@/components/scene/CampusCanvas'), {
   ssr: false,
-  loading: () => (
-    <div className="flex h-full w-full items-center justify-center bg-[#dbe8f4] text-slate-800">
-      <div className="rounded-2xl border border-white/60 bg-white/75 px-6 py-4 text-sm font-semibold shadow-lg backdrop-blur">
-        Loading 3D VPPCOE&amp;VA Campus…
-      </div>
-    </div>
-  ),
+  loading: () => <LoadingScreen />,
 });
 
 export default function CampusViewer() {
-  const floors = useMemo(() => getAllFloors(), []);
-  const building = useMemo(() => getBuildingInfo(), []);
+  const viewMode = useGameSelector((s) => s.viewMode);
+  const activeFloor = useGameSelector((s) => s.activeFloor);
+  const selectedLocation = useGameSelector((s) => s.selectedLocation);
+  const route = useGameSelector((s) => s.route);
+  const showPlanModal = useGameSelector((s) => s.showPlanModal);
 
-  const [viewMode, setViewMode] = useState('3d'); // '3d' | '2d'
-  const [cameraMode, setCameraMode] = useState('orbit'); // 'orbit' | 'fp'
-  const [activeFloor, setActiveFloor] = useState('all');
-  const [exploded, setExploded] = useState(false);
-  const [showLabels, setShowLabels] = useState(true);
-  const [showPlanModal, setShowPlanModal] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState(null);
-  const [route, setRoute] = useState(null);
-  const [accessibleOnly, setAccessibleOnly] = useState(false);
-  const [focusTarget, setFocusTarget] = useState(null);
-  const [resetSignal, setResetSignal] = useState(0);
-  const [playerPos, setPlayerPos] = useState(null);
-  const [pointerLocked, setPointerLocked] = useState(false);
-  const [fpSpawn, setFpSpawn] = useState([33.5, 22.0]);
+  const [qrLocation, setQrLocation] = useState(null);
+  const [activeKiosk, setActiveKiosk] = useState(null);
 
-  const focusLocation = useCallback(
-    (locOrId) => {
-      const loc = typeof locOrId === 'string' ? getLocationById(locOrId) : locOrId;
-      if (!loc) return null;
-      setSelectedLocation(loc);
-      const y = getFloorY(loc.floorId, exploded) + 1.8;
-      const [x, , z] = loc.position;
-      setFocusTarget({
-        position: [x + 14, y + 14, z + 20],
-        target: [x, y, z],
-        nonce: Date.now(),
+  const focusLocation = useCallback((locOrId) => {
+    const loc = typeof locOrId === 'string' ? getLocationById(locOrId) : locOrId;
+    if (!loc) return null;
+
+    const st = getGameState();
+    pushRecentLocation(loc.id);
+    setGameState({
+      selectedLocation: loc,
+      activeFloor: loc.floorId,
+      exploded: false,
+    });
+
+    if (st.cameraMode === 'fp') {
+      const dx = (loc.doorPosition?.[0] ?? loc.position[0]) - loc.position[0];
+      const dz = (loc.doorPosition?.[2] ?? loc.position[2]) - loc.position[2];
+      const len = Math.hypot(dx, dz) || 1;
+      setGameState({
+        fpSpawn: {
+          x: (loc.doorPosition?.[0] ?? loc.position[0]) + (dx / len) * 1.25,
+          z: (loc.doorPosition?.[2] ?? loc.position[2]) + (dz / len) * 1.25,
+          yaw: Math.atan2(-dx, -dz),
+          nonce: Date.now(),
+        },
       });
-      return loc;
-    },
-    [exploded]
-  );
+    } else {
+      const y = getFloorY(loc.floorId, false) + 1.8;
+      const [x, , z] = loc.position;
+      setGameState({
+        gameState: GAME_STATES.INSPECTION,
+        focusTarget: {
+          position: [x + 14, y + 14, z + 20],
+          target: [x, y, z],
+          nonce: Date.now(),
+        },
+      });
+    }
+    return loc;
+  }, []);
 
-  const enterFirstPerson = useCallback(
-    (floorId) => {
-      const targetFloor = floorId && floorId !== 'all' ? floorId : activeFloor === 'all' ? 'ground' : activeFloor;
-      setActiveFloor(targetFloor);
-      setExploded(false);
-      setViewMode('3d');
-      setFpSpawn(targetFloor === 'ground' ? [33.5, 22.0] : [13.5, 6.05]);
-      setCameraMode('fp');
-    },
-    [activeFloor]
-  );
+  const enterFirstPerson = useCallback((floorId) => {
+    const st = getGameState();
+    const targetFloor =
+      floorId && floorId !== 'all'
+        ? floorId
+        : st.activeFloor === 'all'
+        ? 'ground'
+        : st.activeFloor;
 
-  const handleNavigateTo = useCallback(
-    (loc, useAccessible = accessibleOnly) => {
-      if (!loc) return;
-      const result = getNavigationRoute('main-entrance', loc.id, { accessibleOnly: useAccessible });
-      setRoute(result);
-      setSelectedLocation(loc);
-      if (cameraMode !== 'fp') {
-        if (result.ok && result.hasFloorChange && viewMode === '3d') {
-          setActiveFloor('all');
-          setExploded(true);
-        } else if (result.ok) {
-          setActiveFloor(loc.floorId);
-        }
+    setGameState({
+      activeFloor: targetFloor,
+      exploded: false,
+      viewMode: '3d',
+      cameraMode: 'fp',
+      gameState: GAME_STATES.WALK,
+      fpSpawn: {
+        x: targetFloor === 'ground' ? 33.5 : 6.6,
+        z: targetFloor === 'ground' ? 22.0 : 2.6,
+        yaw: targetFloor === 'ground' ? 0 : Math.PI,
+        nonce: Date.now(),
+      },
+    });
+  }, []);
+
+  const exitFirstPerson = useCallback(() => {
+    InputManager.exitPointerLock();
+    setGameState({
+      cameraMode: 'orbit',
+      interactionTarget: null,
+      elevatorPrompt: null,
+      gameState: GAME_STATES.EXPLORE,
+    });
+  }, []);
+
+  const handleNavigateTo = useCallback((locOrId, opts = {}) => {
+    const loc = typeof locOrId === 'string' ? getLocationById(locOrId) : locOrId;
+    if (!loc) return null;
+
+    const st = getGameState();
+    const fromId = opts.fromId ?? st.startLocationId ?? 'main-entrance';
+    const useAccessible = opts.accessibleOnly ?? st.accessibleOnly;
+    const useAlt = opts.alternativeRoute ?? st.alternativeRoute;
+
+    const result = getNavigationRoute(fromId, loc.id, {
+      accessibleOnly: useAccessible,
+      alternativeRoute: useAlt,
+      startLabel: opts.startLabel,
+    });
+
+    pushRecentLocation(loc.id);
+    AudioManager.playInteract();
+
+    const patch = {
+      route: result,
+      selectedLocation: loc,
+      offRoute: false,
+      gameState: st.cameraMode === 'fp' ? GAME_STATES.WALK : GAME_STATES.NAVIGATION,
+    };
+
+    if (st.cameraMode !== 'fp') {
+      if (result.ok && result.hasFloorChange && st.viewMode === '3d') {
+        patch.activeFloor = 'all';
+        patch.exploded = true;
+      } else if (result.ok) {
+        patch.activeFloor = loc.floorId;
       }
-      const y = getFloorY(loc.floorId, result.ok && result.hasFloorChange ? true : exploded) + 2;
-      setFocusTarget({
+      const y = getFloorY(loc.floorId, result.ok && result.hasFloorChange ? true : false) + 2;
+      patch.focusTarget = {
         position: [loc.position[0] + 18, y + 20, loc.position[2] + 28],
         target: [loc.position[0], y, loc.position[2]],
         nonce: Date.now(),
-      });
-    },
-    [accessibleOnly, cameraMode, exploded, viewMode]
-  );
+      };
+    }
 
-  const handleStepFloor = useCallback(
-    (delta, connector) => {
-      const currentId = activeFloor === 'all' ? 'ground' : activeFloor;
-      const idx = floors.findIndex((f) => f.id === currentId);
-      const nextIdx = Math.max(0, Math.min(floors.length - 1, idx + delta));
-      if (nextIdx === idx) return;
-      const nextFloor = floors[nextIdx];
-      setActiveFloor(nextFloor.id);
-      if (connector) {
-        setFpSpawn([connector.x, connector.z + 2.6]);
+    setGameState(patch);
+    return result;
+  }, []);
+
+  const handleStepFloor = useCallback((delta, connector) => {
+    const st = getGameState();
+    const floors = getAllFloors();
+    const currentId = st.activeFloor === 'all' ? 'ground' : st.activeFloor;
+    const idx = floors.findIndex((f) => f.id === currentId);
+    const nextIdx = Math.max(0, Math.min(floors.length - 1, idx + delta));
+    if (nextIdx === idx) return;
+
+    const nextFloor = floors[nextIdx];
+    AudioManager.playClick();
+    let targetX = 6.6;
+    let targetZ = 2.4;
+    if (connector) {
+      if (connector.type === 'stair') {
+        const s = Math.sin(connector.rotY || 0);
+        const c = Math.cos(connector.rotY || 0);
+        const exitDist = connector.d / 2 + 0.65;
+        targetX = connector.x + exitDist * s;
+        targetZ = connector.z + exitDist * c;
+      } else {
+        targetX = connector.x;
+        targetZ = connector.z + 2.4;
+      }
+    }
+    setGameState({
+      gameState: GAME_STATES.FLOOR_TRANSITION,
+      floorTransition: {
+        active: true,
+        fromFloorId: currentId,
+        toFloorId: nextFloor.id,
+        mode: connector?.type === 'lift' ? 'lift' : 'stair',
+        targetX,
+        targetZ,
+      },
+    });
+  }, []);
+
+  const handleInteract = useCallback(
+    (target) => {
+      const interaction = target || getGameState().interactionTarget;
+      if (!interaction) return;
+      AudioManager.playInteract();
+
+      if (interaction.type === 'lift') {
+        InputManager.exitPointerLock();
+        setGameState({
+          elevatorPrompt: {
+            connector: interaction.connector,
+            currentFloorId: interaction.floorId,
+          },
+        });
+        return;
+      }
+
+      if (interaction.type === 'kiosk') {
+        InputManager.exitPointerLock();
+        setActiveKiosk({
+          kiosk: interaction.kiosk,
+          touchpoint: getTouchpointById(interaction.kiosk.touchpointId),
+        });
+        return;
+      }
+
+      if (interaction.type === 'stair') {
+        handleStepFloor(1, interaction.connector);
+        return;
+      }
+
+      if (interaction.room) {
+        pushRecentLocation(interaction.room.id);
+        setGameState({ selectedLocation: interaction.room });
+        return;
+      }
+
+      if (interaction.locationId) {
+        const loc = getLocationById(interaction.locationId);
+        if (loc) setGameState({ selectedLocation: loc });
       }
     },
-    [activeFloor, floors]
+    [handleStepFloor]
   );
 
   const handleReset = useCallback(() => {
-    setCameraMode('orbit');
-    setViewMode('3d');
-    setActiveFloor('all');
-    setExploded(false);
-    setResetSignal((s) => s + 1);
+    InputManager.exitPointerLock();
+    setGameState((s) => ({
+      cameraMode: 'orbit',
+      viewMode: '3d',
+      activeFloor: 'all',
+      exploded: false,
+      gameState: GAME_STATES.EXPLORE,
+      interactionTarget: null,
+      elevatorPrompt: null,
+      resetSignal: s.resetSignal + 1,
+    }));
   }, []);
 
   const handleToggleFullscreen = useCallback(() => {
@@ -133,7 +274,123 @@ export default function CampusViewer() {
     }
   }, []);
 
-  // Expose chatbot-ready service API on window for future AI assistant integration
+  const applyTourStop = useCallback((stop) => {
+    if (!stop) return;
+    const loc = stop.locationId ? getLocationById(stop.locationId) : null;
+    setGameState({
+      viewMode: '3d',
+      cameraMode: 'orbit',
+      activeFloor: stop.floorId || 'all',
+      exploded: Boolean(stop.exploded),
+      selectedLocation: loc,
+      focusTarget: {
+        position: stop.cameraPos,
+        target: stop.target,
+        nonce: Date.now(),
+      },
+    });
+  }, []);
+
+  const startTour = useCallback(() => {
+    InputManager.exitPointerLock();
+    setGameState({
+      tour: { active: true, paused: false, stepIndex: 0 },
+    });
+    applyTourStop(tourStops[0]);
+  }, [applyTourStop]);
+
+  // Global keyboard shortcuts via InputManager
+  useEffect(() => {
+    InputManager.attach(null, (locked) => setGameState({ pointerLocked: locked }));
+
+    const offEsc = InputManager.onAction('Escape', () => {
+      const st = getGameState();
+      if (st.elevatorPrompt) return setGameState({ elevatorPrompt: null });
+      if (st.showDirectory) return setGameState({ showDirectory: false });
+      if (st.showPlanModal) return setGameState({ showPlanModal: false });
+      if (st.showAssistant) return setGameState({ showAssistant: false });
+      if (st.gameState === GAME_STATES.SETTINGS) {
+        return setGameState({
+          gameState: st.previousGameState === GAME_STATES.WALK ? GAME_STATES.WALK : GAME_STATES.EXPLORE,
+        });
+      }
+      if (st.gameState === GAME_STATES.PAUSED) {
+        return setGameState({
+          gameState: st.cameraMode === 'fp' ? GAME_STATES.WALK : GAME_STATES.EXPLORE,
+        });
+      }
+      transitionGameState(GAME_STATES.PAUSED);
+    });
+
+    const offTab = InputManager.onAction('Tab', () => {
+      const st = getGameState();
+      if (!st.showDirectory) InputManager.exitPointerLock();
+      setGameState({ showDirectory: !st.showDirectory });
+    });
+
+    const offM = InputManager.onAction('KeyM', () => {
+      setGameState((s) => ({ showMinimap: !s.showMinimap }));
+    });
+
+    const offF = InputManager.onAction('KeyF', () => {
+      handleToggleFullscreen();
+    });
+
+    const offE = InputManager.onAction('KeyE', () => {
+      const st = getGameState();
+      if (st.cameraMode === 'fp' && st.interactionTarget) {
+        handleInteract(st.interactionTarget);
+      }
+    });
+
+    const offQ = InputManager.onAction('KeyQ', () => {
+      const st = getGameState();
+      if (st.cameraMode === 'fp' && st.interactionTarget?.type === 'stair') {
+        handleStepFloor(-1, st.interactionTarget.connector);
+      }
+    });
+
+    const offEnter = InputManager.onAction('Enter', () => {
+      const st = getGameState();
+      if (st.cameraMode === 'fp' && st.interactionTarget?.room && !st.showDirectory) {
+        handleNavigateTo(st.interactionTarget.room);
+      }
+    });
+
+    return () => {
+      offEsc();
+      offTab();
+      offM();
+      offF();
+      offE();
+      offQ();
+      offEnter();
+    };
+  }, [handleInteract, handleNavigateTo, handleStepFloor, handleToggleFullscreen]);
+
+  // Parse physical campus QR links (?loc=... / ?from=...&to=...) & ?tour=1 on initial mount
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tour') === '1') {
+      startTour();
+      return;
+    }
+    const qr = parseCampusQRParams(window.location.search);
+    if (!qr) return;
+
+    if (qr.fromLocation && qr.toLocation) {
+      setGameState({ startLocationId: qr.fromLocation.id });
+      handleNavigateTo(qr.toLocation, { fromId: qr.fromLocation.id });
+    } else if (qr.fromLocation) {
+      setGameState({ startLocationId: qr.fromLocation.id });
+      focusLocation(qr.fromLocation);
+    } else if (qr.toLocation) {
+      handleNavigateTo(qr.toLocation);
+    }
+  }, [focusLocation, handleNavigateTo, startTour]);
+
+  // Expose chatbot & automation API on window
   useEffect(() => {
     window.__CAMPUS_API__ = {
       searchLocations,
@@ -142,219 +399,129 @@ export default function CampusViewer() {
       getFloor,
       getNavigationRoute,
       focusLocation,
-      setActiveFloor,
+      setActiveFloor: (fid) => setGameState({ activeFloor: fid }),
       enterFirstPerson,
-      setViewMode,
+      setViewMode: (mode) => setGameState({ viewMode: mode }),
+      startTour,
     };
     return () => {
       delete window.__CAMPUS_API__;
     };
-  }, [focusLocation, enterFirstPerson]);
+  }, [focusLocation, enterFirstPerson, startTour]);
 
-  const mapFloorId = activeFloor === 'all' ? playerPos?.floorId || 'ground' : activeFloor;
+  const mapFloorId = activeFloor === 'all' ? 'ground' : activeFloor;
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#dbe8f4] font-sans">
+    <main className="relative h-screen w-screen overflow-hidden bg-slate-950 font-sans">
+      <LoadingScreen />
+
       {/* Main Viewport: 3D Scene OR 2D Game Map */}
       {viewMode === '3d' ? (
         <CampusCanvas
-          activeFloor={activeFloor}
-          exploded={exploded}
-          selectedLocationId={selectedLocation?.id || null}
-          route={route}
-          showLabels={showLabels}
-          focusTarget={focusTarget}
-          resetSignal={resetSignal}
-          cameraMode={cameraMode}
-          fpSpawn={fpSpawn}
-          onPlayerMove={setPlayerPos}
-          onPointerLockChange={setPointerLocked}
-          onStepFloor={handleStepFloor}
           onSelectRoom={focusLocation}
+          onSelectKiosk={(kioskInfo) => {
+            AudioManager.playInteract();
+            setActiveKiosk(kioskInfo);
+          }}
         />
       ) : (
-        <div className="h-full w-full p-3 pt-20 sm:p-5 sm:pt-24">
+        <div className="h-full w-full p-3 pt-20 sm:p-5 sm:pt-20">
           <Campus2DMap
             floorId={mapFloorId}
             selectedLocationId={selectedLocation?.id || null}
             route={route}
-            playerPos={playerPos}
             onSelectRoom={(loc) => {
-              setSelectedLocation(loc);
-              setActiveFloor(loc.floorId);
+              pushRecentLocation(loc.id);
+              setGameState({
+                selectedLocation: loc,
+                activeFloor: loc.floorId,
+              });
             }}
           />
         </div>
       )}
 
-      {/* First-Person Crosshair & HUD */}
-      {viewMode === '3d' && cameraMode === 'fp' && (
-        <>
-          <div className="pointer-events-none fixed left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-            <div className="h-2.5 w-2.5 rounded-full border-2 border-white/90 bg-sky-400/50 shadow" />
-          </div>
-          <div className="fixed bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-xl border border-white/20 bg-slate-950/85 px-4 py-2 text-center text-xs text-slate-100 shadow-xl backdrop-blur-md">
-            <div className="font-semibold text-emerald-400">
-              Walking · {getFloorLabel(activeFloor === 'all' ? 'ground' : activeFloor)}
-              {playerPos?.nearestRoom ? ` · Near ${playerPos.nearestRoom.roomNumber} (${playerPos.nearestRoom.name})` : ''}
-            </div>
-            {playerPos?.nearConnector && (
-              <div className="mt-1.5 flex items-center justify-center gap-2">
-                <span className="text-[11px] font-semibold text-amber-300">
-                  At {playerPos.nearConnector.label}:
-                </span>
-                <button
-                  onClick={() => handleStepFloor(1, playerPos.nearConnector)}
-                  className="rounded-md bg-sky-500 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-sky-400"
-                >
-                  [E] Go Up
-                </button>
-                <button
-                  onClick={() => handleStepFloor(-1, playerPos.nearConnector)}
-                  className="rounded-md bg-white/15 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-white/25"
-                >
-                  [Q] Go Down
-                </button>
-              </div>
-            )}
-            <div className="mt-0.5 text-[11px] text-slate-300">
-              {pointerLocked
-                ? 'WASD/Arrows to walk · Shift to run · ESC to unlock mouse'
-                : 'WASD/Arrows to walk · Drag (or double-click) to look · E/Q on stairs'}
-            </div>
-          </div>
-        </>
-      )}
+      {/* Unified Game HUD */}
+      <GameHUD
+        onSelectLocation={focusLocation}
+        onNavigateTo={handleNavigateTo}
+        onEnterWalk={() => enterFirstPerson()}
+        onExitWalk={exitFirstPerson}
+        onInteract={handleInteract}
+        onStepFloor={handleStepFloor}
+        onResetCamera={handleReset}
+        onToggleFullscreen={handleToggleFullscreen}
+        onStartTour={startTour}
+        onOpenQR={(loc) => setQrLocation(loc)}
+      />
 
-      {/* Top-Left Title + Search */}
-      <div className="pointer-events-none fixed left-4 top-4 z-20 flex flex-col gap-2.5 sm:left-5 sm:top-5">
-        <div className="pointer-events-auto rounded-2xl border border-white/25 bg-slate-950/78 px-4 py-2.5 text-white shadow-2xl backdrop-blur-md">
-          <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-sky-400">
-            VPPCOE&amp;VA Campus Navigator
-          </div>
-          <h1 className="text-sm font-bold leading-tight sm:text-base">
-            {building.shortName} · Sion, Mumbai
-          </h1>
-          <div className="mt-0.5 text-[11px] text-slate-300">
-            Ground + 6 Floors · A &amp; B Wings · {building.totalAreaSqm.toLocaleString()} m²
-          </div>
-        </div>
+      {/* Touch Controls (Mobile Walk Mode) */}
+      <MobileControls onInteract={handleInteract} />
 
-        <div className="pointer-events-auto">
-          <SearchPanel
-            onSelectLocation={(loc) => {
-              setActiveFloor(loc.floorId);
-              if (cameraMode === 'fp') {
-                const dx = (loc.doorPosition?.[0] ?? loc.position[0]) - loc.position[0];
-                const dz = (loc.doorPosition?.[2] ?? loc.position[2]) - loc.position[2];
-                const len = Math.hypot(dx, dz) || 1;
-                const sx = (loc.doorPosition?.[0] ?? loc.position[0]) + (dx / len) * 1.15;
-                const sz = (loc.doorPosition?.[2] ?? loc.position[2]) + (dz / len) * 1.15;
-                setFpSpawn([sx, sz]);
-                setSelectedLocation(loc);
-              } else {
-                focusLocation(loc);
-              }
-            }}
-            onRouteTo={(loc) => handleNavigateTo(loc)}
-          />
-        </div>
-      </div>
+      {/* Standout Overlays */}
+      <GuidedTourHUD onApplyStop={applyTourStop} />
+      <CampusAssistant onFocusLocation={focusLocation} onNavigateTo={handleNavigateTo} />
+      <ElevatorModal />
+      <CampusDirectory
+        onSelectLocation={focusLocation}
+        onRouteTo={handleNavigateTo}
+        onOpenQR={(loc) => setQrLocation(loc)}
+      />
+      <PauseMenu
+        onResume={() =>
+          setGameState({
+            gameState: getGameState().cameraMode === 'fp' ? GAME_STATES.WALK : GAME_STATES.EXPLORE,
+          })
+        }
+        onResetExplore={() => {
+          setGameState({
+            gameState: GAME_STATES.WALK,
+            activeFloor: 'ground',
+            fpSpawn: { x: 33.5, z: 22.0, yaw: 0, nonce: Date.now() },
+          });
+        }}
+        onSwitchOverview={() => {
+          exitFirstPerson();
+          handleReset();
+        }}
+        onOpenSettings={() => transitionGameState(GAME_STATES.SETTINGS)}
+        onClearRoute={() => setGameState({ route: null, offRoute: false })}
+      />
+      <SettingsPanel />
+      <QRModal
+        location={qrLocation}
+        kiosk={activeKiosk}
+        onClose={() => {
+          setQrLocation(null);
+          setActiveKiosk(null);
+        }}
+        onSimulateScan={(loc) => {
+          setGameState({ startLocationId: loc.id });
+          setStartingLocation(loc.id, { source: 'qr' });
+          focusLocation(loc);
+        }}
+        onActivateKioskStart={(touchpoint) => {
+          const startId = touchpoint.locationId || touchpoint.graphNodeId;
+          setGameState({
+            startLocationId: startId,
+            activeFloor: touchpoint.floorId,
+          });
+          setStartingLocation(startId, {
+            source: 'qr',
+            touchpointId: touchpoint.touchpointId,
+            label: touchpoint.title,
+            floorId: touchpoint.floorId,
+          });
+        }}
+        onOpenKioskPlan={(floorId) => {
+          setGameState({ activeFloor: floorId, showPlanModal: true });
+        }}
+      />
 
-      {/* Right-Side Controls */}
-      <div className="pointer-events-auto fixed right-4 top-4 z-20 sm:right-5 sm:top-5">
-        <FloorSelector
-          floors={floors}
-          activeFloor={activeFloor}
-          onSelectFloor={(fid) => {
-            setActiveFloor(fid);
-            if (fid !== 'all') setExploded(false);
-            if (cameraMode === 'fp' && fid !== 'all') {
-              setFpSpawn(fid === 'ground' ? [33.5, 22.0] : [13.5, 6.05]);
-            }
-          }}
-          exploded={exploded}
-          onToggleExploded={() => {
-            setExploded((e) => {
-              const next = !e;
-              if (next) setActiveFloor('all');
-              return next;
-            });
-          }}
-          showLabels={showLabels}
-          onToggleLabels={() => setShowLabels((l) => !l)}
-          viewMode={viewMode}
-          onToggleViewMode={() => setViewMode((v) => (v === '3d' ? '2d' : '3d'))}
-          cameraMode={cameraMode}
-          onToggleCameraMode={() => {
-            if (cameraMode === 'fp') {
-              setCameraMode('orbit');
-            } else {
-              enterFirstPerson();
-            }
-          }}
-          onOpenPlanViewer={() => setShowPlanModal(true)}
-          onToggleFullscreen={handleToggleFullscreen}
-          onResetCamera={handleReset}
-        />
-      </div>
-
-      {/* Bottom-Left Location Info / Route Overlay */}
-      <div className="pointer-events-none fixed bottom-4 left-4 z-20 flex flex-col gap-3 sm:bottom-5 sm:left-14 sm:flex-row sm:items-end">
-        {route && (
-          <div className="pointer-events-auto">
-            <RouteOverlayPanel
-              route={route}
-              onClear={() => setRoute(null)}
-              onJumpFloor={(fid) => {
-                setExploded(false);
-                setActiveFloor(fid);
-                if (cameraMode === 'fp') {
-                  setFpSpawn(fid === 'ground' ? [33.5, 9.6] : [13.5, 6.05]);
-                }
-              }}
-            />
-          </div>
-        )}
-
-        {selectedLocation && (
-          <div className="pointer-events-auto">
-            <LocationPanel
-              location={selectedLocation}
-              accessibleOnly={accessibleOnly}
-              onToggleAccessible={() => {
-                const next = !accessibleOnly;
-                setAccessibleOnly(next);
-                if (route && selectedLocation) {
-                  setRoute(getNavigationRoute('main-entrance', selectedLocation.id, { accessibleOnly: next }));
-                }
-              }}
-              onNavigate={(loc) => handleNavigateTo(loc)}
-              onClose={() => setSelectedLocation(null)}
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Live Synced Bottom-Right Minimap (in 3D mode) */}
-      {viewMode === '3d' && (
-        <div className="pointer-events-auto fixed bottom-4 right-4 z-20 hidden sm:block">
-          <Campus2DMap
-            floorId={mapFloorId}
-            selectedLocationId={selectedLocation?.id || null}
-            route={route}
-            playerPos={playerPos}
-            compact
-            onExpand={() => setViewMode('2d')}
-          />
-        </div>
-      )}
-
-      {/* 2D Traced Floor Plan & PDF Scan Inspector */}
       {showPlanModal && (
         <PlanViewerModal
           activeFloor={activeFloor}
-          onClose={() => setShowPlanModal(false)}
+          onClose={() => setGameState({ showPlanModal: false })}
         />
       )}
     </main>

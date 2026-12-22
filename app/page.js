@@ -1,5 +1,5 @@
-import CampusViewer from '@/components/CampusViewer';
+import HomeView from '@/components/app/HomeView';
 
 export default function HomePage() {
-  return <CampusViewer />;
+  return <HomeView />;
 }

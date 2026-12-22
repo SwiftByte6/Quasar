@@ -1,36 +1,36 @@
 'use client';
 
 import { useEffect, useMemo } from 'react';
-import { Environment } from '@react-three/drei';
 import { createCampusMaterials, disposeMaterials } from '@/lib/three/materials';
 import { getAllFloors, getBuildingInfo, getLocationsByFloor } from '@/features/campus/services/locationService';
 import { getFloorY } from '@/features/campus/utils/coordinates';
+import { useGameSelector } from '@/features/campus/systems/GameStore';
+import CampusLighting from '@/components/scene/CampusLighting';
 import CampusLandscape from '@/components/scene/CampusLandscape';
 import CampusLandmarks from '@/components/scene/CampusLandmarks';
 import ExteriorModel from '@/components/scene/ExteriorModel';
 import FloorGroup from '@/components/scene/FloorGroup';
 import RouteOverlay from '@/components/scene/RouteOverlay';
 import CameraRig from '@/components/scene/CameraRig';
-import FirstPersonRig from '@/components/scene/FirstPersonRig';
+import PlayerController from '@/components/scene/PlayerController';
 
-export default function CampusScene({
-  activeFloor,
-  exploded,
-  selectedLocationId,
-  route,
-  showLabels,
-  focusTarget,
-  resetSignal,
-  cameraMode,
-  fpSpawn,
-  onPlayerMove,
-  onPointerLockChange,
-  onStepFloor,
-  onSelectRoom,
-}) {
+export default function CampusScene({ onSelectRoom, onSelectKiosk }) {
   const building = useMemo(() => getBuildingInfo(), []);
   const floors = useMemo(() => getAllFloors(), []);
   const materials = useMemo(() => createCampusMaterials(), []);
+
+  const activeFloor = useGameSelector((s) => s.activeFloor);
+  const exploded = useGameSelector((s) => s.exploded);
+  const selectedLocationId = useGameSelector((s) => s.selectedLocation?.id || null);
+  const nearPlayerRoomId = useGameSelector((s) => s.interactionTarget?.locationId || null);
+  const nearKioskId = useGameSelector((s) =>
+    s.interactionTarget?.type === 'kiosk' ? s.interactionTarget.id : null
+  );
+  const route = useGameSelector((s) => s.route);
+  const showLabels = useGameSelector((s) => s.showLabels);
+  const focusTarget = useGameSelector((s) => s.focusTarget);
+  const resetSignal = useGameSelector((s) => s.resetSignal);
+  const cameraMode = useGameSelector((s) => s.cameraMode);
 
   useEffect(() => {
     return () => {
@@ -46,33 +46,23 @@ export default function CampusScene({
   }, [route]);
 
   const isIsolating = activeFloor !== 'all' && cameraMode !== 'fp';
+
   const currentFloorRooms = useMemo(() => {
     const target = activeFloor === 'all' ? 'ground' : activeFloor;
     return getLocationsByFloor(target).filter((r) => !r.isVirtual);
   }, [activeFloor]);
 
+  const roomsByFloor = useMemo(() => {
+    const map = {};
+    for (const fl of floors) {
+      map[fl.id] = getLocationsByFloor(fl.id).filter((r) => !r.isVirtual);
+    }
+    return map;
+  }, [floors]);
+
   return (
     <>
-      {/* Daylight sky background & soft atmospheric depth */}
-      <color attach="background" args={['#dbe8f4']} />
-      <fog attach="fog" args={['#dbe8f4', 125, 250]} />
-
-      {/* Balanced daylight + crisp shadows optimized for integrated GPUs */}
-      <ambientLight intensity={0.48} />
-      <hemisphereLight args={['#eef6ff', '#8b7e6b', 0.62]} />
-      <directionalLight
-        position={[58, 82, 56]}
-        intensity={1.55}
-        castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
-        shadow-camera-left={-70}
-        shadow-camera-right={70}
-        shadow-camera-top={60}
-        shadow-camera-bottom={-60}
-        shadow-bias={-0.0004}
-      />
-      <Environment preset="city" environmentIntensity={0.35} />
+      <CampusLighting />
 
       {/* Campus surroundings & iconic landmarks (Gate, Turf, Temple, Visual Arts Mural) */}
       <CampusLandscape materials={materials} />
@@ -84,11 +74,10 @@ export default function CampusScene({
           building={building}
           materials={materials}
           showRoof={!isIsolating}
-          exploded={exploded}
+          exploded={cameraMode === 'fp' ? false : exploded}
         />
 
         {floors.map((floor) => {
-          const rooms = getLocationsByFloor(floor.id).filter((r) => !r.isVirtual);
           const visible =
             cameraMode === 'fp'
               ? true
@@ -99,35 +88,34 @@ export default function CampusScene({
             <FloorGroup
               key={floor.id}
               floor={floor}
-              rooms={rooms}
+              rooms={roomsByFloor[floor.id] || []}
               building={building}
               materials={materials}
               yPosition={yPos}
               isIsolated={cameraMode === 'fp' ? false : isIsolating || exploded}
               visible={visible}
               selectedLocationId={selectedLocationId}
+              nearPlayerRoomId={cameraMode === 'fp' ? nearPlayerRoomId : null}
+              nearKioskId={cameraMode === 'fp' ? nearKioskId : null}
               routeTargetIds={routeTargetIds}
               showRoomLabels={cameraMode === 'fp' ? false : showLabels && activeFloor === floor.id}
               onSelectRoom={onSelectRoom}
+              onSelectKiosk={onSelectKiosk}
             />
           );
         })}
       </group>
 
       {/* Active Navigation Route */}
-      <RouteOverlay route={route} exploded={cameraMode === 'fp' ? false : exploded} activeFloor={activeFloor} />
+      <RouteOverlay
+        route={route}
+        exploded={cameraMode === 'fp' ? false : exploded}
+        activeFloor={activeFloor}
+      />
 
-      {/* Camera Controller: Orbit vs First-Person Game Mode */}
+      {/* Camera Controller: Orbit Overview/Inspection vs First-Person Exploration */}
       {cameraMode === 'fp' ? (
-        <FirstPersonRig
-          building={building}
-          activeFloor={activeFloor}
-          roomsOnFloor={currentFloorRooms}
-          spawnPosition={fpSpawn}
-          onPlayerMove={onPlayerMove}
-          onPointerLockChange={onPointerLockChange}
-          onStepFloor={onStepFloor}
-        />
+        <PlayerController building={building} roomsOnFloor={currentFloorRooms} />
       ) : (
         <CameraRig focusTarget={focusTarget} resetSignal={resetSignal} />
       )}

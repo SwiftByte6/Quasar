@@ -71,9 +71,9 @@ export default function ExteriorModel({ building, materials, showRoof, exploded 
           <cylinderGeometry args={[0.14, 0.14, 3.3, 8]} />
         </mesh>
 
-        {/* 5 Stainless-Steel Flap-Barrier Turnstile Gates with Blue LED glow (Image 3) */}
-        <group name="TurnstileGates" position={[-0.2, 0.28, -2.0]}>
-          {[-2.4, -1.2, 0, 1.2, 2.4].map((tx, i) => (
+        {/* 5 Stainless-Steel Flap-Barrier Turnstile Gates flanking the entrance path */}
+        <group name="TurnstileGates" position={[0, 0.28, -0.7]}>
+          {[-2.4, -1.2, 1.2, 2.4].map((tx, i) => (
             <group key={i} position={[tx, 0, 0]}>
               <mesh position={[0, 0.52, 0]} castShadow material={materials.turnstileSteel}>
                 <boxGeometry args={[0.24, 1.04, 1.15]} />
@@ -85,9 +85,9 @@ export default function ExteriorModel({ building, materials, showRoof, exploded 
           ))}
         </group>
 
-        {/* Iconic Deep Purple ESTD. 1990 Feature Wall (Image 3) */}
-        <mesh position={[4.1, 1.85, -2.4]} rotation={[0, -Math.PI / 2, 0]} material={materials.purpleCrest}>
-          <planeGeometry args={[3.6, 2.6]} />
+        {/* Iconic Deep Purple ESTD. 1990 Feature Wall neatly inside east porch bay (clear of glass) */}
+        <mesh position={[3.6, 1.8, -0.25]} rotation={[0, -Math.PI / 2, 0]} material={materials.purpleCrest}>
+          <planeGeometry args={[2.6, 2.4]} />
         </mesh>
       </group>
 
@@ -151,6 +151,21 @@ export default function ExteriorModel({ building, materials, showRoof, exploded 
           <mesh position={[5.8, 1.5, -3.5]} castShadow material={materials.parapet}>
             <cylinderGeometry args={[1.1, 1.1, 2.2, 12]} />
           </mesh>
+
+          {/* Stairwell rooftop bulkheads covering the open vertical stair shafts */}
+          {verticalConnectors
+            .filter((vc) => vc.type === 'stair' && vc.id !== 'stair-a-east')
+            .map((vc) => (
+              <mesh
+                key={`bh-${vc.id}`}
+                position={[vc.x, 1.45, vc.z]}
+                rotation={[0, vc.rotY || 0, 0]}
+                castShadow
+                material={materials.facadeBand}
+              >
+                <boxGeometry args={[vc.w + 0.3, 2.5, vc.d + 0.3]} />
+              </mesh>
+            ))}
         </group>
       )}
     </group>

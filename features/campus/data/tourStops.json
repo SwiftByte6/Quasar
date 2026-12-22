@@ -1,0 +1,70 @@
+[
+  {
+    "id": "tour-gate",
+    "title": "Main Campus Gate Arch",
+    "subtitle": "Padmabhushan Vasantdada Patil Educational Complex",
+    "description": "Primary campus entry off Eastern Express Highway in Sion, Mumbai, opening onto the central driveway and front lawn.",
+    "floorId": "all",
+    "cameraPos": [52, 16, 66],
+    "target": [33.5, 4, 42]
+  },
+  {
+    "id": "tour-entrance",
+    "title": "A-Wing Entrance Canopy & Lobby",
+    "subtitle": "Ground Floor · Main Reception & Turnstiles",
+    "description": "The blue canopy porch and security turnstile lobby leading directly into A-Wing Administration and the Central Lift Core.",
+    "floorId": "ground",
+    "locationId": "main-entrance",
+    "cameraPos": [44, 10, 24],
+    "target": [33.5, 2, 8]
+  },
+  {
+    "id": "tour-grounds",
+    "title": "Lawn, Saraswati Temple & Turf Arena",
+    "subtitle": "Campus Courtyard & Sports Facilities",
+    "description": "Front campus lawn featuring the white marble Saraswati Temple gazebo on the east and the synthetic Cricket/Football Turf Arena on the west.",
+    "floorId": "all",
+    "cameraPos": [14, 24, 58],
+    "target": [-6, 2, 28]
+  },
+  {
+    "id": "tour-bwing",
+    "title": "B-Wing Workshop & Visual Arts Approach",
+    "subtitle": "Ground Floor · Room 001 (200 sq.m)",
+    "description": "West wing housing the Ground Floor Workshop (001) and accessible entrance ramp alongside the Visual Arts mural.",
+    "floorId": "ground",
+    "locationId": "room-001",
+    "cameraPos": [-48, 12, 28],
+    "target": [-30, 2, 12]
+  },
+  {
+    "id": "tour-library",
+    "title": "Library & Reading Room (113)",
+    "subtitle": "First Floor · Wing A (404 sq.m)",
+    "description": "Spanning 404 sq.m along the east end of First Floor A-Wing, reachable via the A-Wing main staircase or central lifts.",
+    "floorId": "floor-1",
+    "locationId": "room-113",
+    "cameraPos": [42, 17, 22],
+    "target": [28, 4.5, 0]
+  },
+  {
+    "id": "tour-seminar",
+    "title": "Seminar Hall (216)",
+    "subtitle": "Second Floor · Wing A (146 sq.m)",
+    "description": "Dedicated 146 sq.m Seminar Hall on the Second Floor alongside classrooms 211–214 and the Placement Office (215).",
+    "floorId": "floor-2",
+    "locationId": "room-216",
+    "cameraPos": [50, 21, 18],
+    "target": [38, 8.2, -1]
+  },
+  {
+    "id": "tour-overview",
+    "title": "Full 7-Floor Campus Cutaway",
+    "subtitle": "Ground + 6 Floors · 8,934.49 sq.m",
+    "description": "Complete multi-floor perspective showing B-Wing, the 31° Connecting Wing around the Open-To-Sky courtyard, and A-Wing.",
+    "floorId": "all",
+    "exploded": true,
+    "cameraPos": [58, 52, 92],
+    "target": [2, 16, 8]
+  }
+]

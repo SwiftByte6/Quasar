@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Compass, MapPin, Search, X } from 'lucide-react';
+import { Compass, Search, X } from 'lucide-react';
 import { searchLocations } from '@/features/campus/services/locationService';
 import { getFloorShortLabel } from '@/features/campus/utils/coordinates';
 
@@ -15,8 +15,8 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
   }, [query]);
 
   return (
-    <div className="relative w-full max-w-sm">
-      <div className="flex items-center gap-2 rounded-2xl border border-white/20 bg-slate-950/75 px-3.5 py-2.5 text-slate-100 shadow-2xl backdrop-blur-md">
+    <div className="relative w-full">
+      <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/78 px-3 py-2 text-slate-100 shadow-xl backdrop-blur-md">
         <Search className="h-4 w-4 shrink-0 text-sky-400" />
         <input
           value={query}
@@ -25,8 +25,17 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && results.length > 0) {
+              onSelectLocation(results[0]);
+              setOpen(false);
+            } else if (e.key === 'Escape') {
+              setOpen(false);
+              e.currentTarget.blur();
+            }
+          }}
           placeholder="Search room (e.g. 113, Library, 609, Lab)..."
-          className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
+          className="w-full bg-transparent text-xs text-white placeholder:text-slate-400 focus:outline-none sm:text-sm"
         />
         {query && (
           <button
@@ -35,6 +44,7 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
               setOpen(false);
             }}
             className="text-slate-400 hover:text-white"
+            aria-label="Clear search"
           >
             <X className="h-4 w-4" />
           </button>
@@ -42,7 +52,7 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
       </div>
 
       {open && query.trim() && (
-        <div className="absolute left-0 right-0 top-12 z-40 max-h-80 overflow-y-auto rounded-2xl border border-white/20 bg-slate-950/90 p-2 text-slate-100 shadow-2xl backdrop-blur-xl">
+        <div className="absolute left-0 right-0 top-12 z-40 max-h-80 overflow-y-auto rounded-xl border border-white/15 bg-slate-950/92 p-2 text-slate-100 shadow-2xl backdrop-blur-xl">
           {results.length === 0 ? (
             <div className="px-3 py-4 text-center text-xs text-slate-400">
               No matching room or facility found.
@@ -52,7 +62,7 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
               {results.map((loc) => (
                 <li
                   key={loc.id}
-                  className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 transition hover:bg-white/10"
+                  className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 transition hover:bg-white/10"
                 >
                   <button
                     onClick={() => {
@@ -61,11 +71,11 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
                     }}
                     className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/20 text-[11px] font-bold text-sky-300">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-500/20 text-[11px] font-bold text-sky-300">
                       {getFloorShortLabel(loc.floorId)}
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-medium text-white">
+                      <div className="truncate text-xs font-medium text-white sm:text-sm">
                         {loc.roomNumber} · {loc.name}
                       </div>
                       <div className="truncate text-[11px] text-slate-400">
@@ -80,8 +90,8 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
                       onRouteTo(loc);
                       setOpen(false);
                     }}
-                    title="Navigate here from Main Entrance"
-                    className="flex shrink-0 items-center gap-1 rounded-lg bg-amber-500/20 px-2 py-1 text-[11px] font-semibold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950"
+                    title="Navigate here"
+                    className="flex shrink-0 items-center gap-1 rounded-md bg-amber-500/20 px-2 py-1 text-[11px] font-semibold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950"
                   >
                     <Compass className="h-3.5 w-3.5" />
                     <span>Go</span>
@@ -90,13 +100,6 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
               ))}
             </ul>
           )}
-        </div>
-      )}
-
-      {!open && !query && (
-        <div className="mt-1.5 flex items-center gap-1.5 px-2 text-[11px] text-slate-700/90 drop-shadow-sm">
-          <MapPin className="h-3 w-3 text-sky-700" />
-          <span className="font-medium">Click any room door or search 111 verified campus rooms</span>
         </div>
       )}
     </div>
