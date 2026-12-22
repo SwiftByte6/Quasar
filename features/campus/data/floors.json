@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ground",
+    "level": 0,
+    "shortLabel": "G",
+    "label": "Ground Floor",
+    "elevation": 0.0,
+    "explodedOffset": 0.0
+  },
+  {
+    "id": "floor-1",
+    "level": 1,
+    "shortLabel": "1",
+    "label": "First Floor",
+    "elevation": 3.6,
+    "explodedOffset": 7.0
+  },
+  {
+    "id": "floor-2",
+    "level": 2,
+    "shortLabel": "2",
+    "label": "Second Floor",
+    "elevation": 7.2,
+    "explodedOffset": 14.0
+  },
+  {
+    "id": "floor-3",
+    "level": 3,
+    "shortLabel": "3",
+    "label": "Third Floor",
+    "elevation": 10.8,
+    "explodedOffset": 21.0
+  },
+  {
+    "id": "floor-4",
+    "level": 4,
+    "shortLabel": "4",
+    "label": "Fourth Floor",
+    "elevation": 14.4,
+    "explodedOffset": 28.0
+  },
+  {
+    "id": "floor-5",
+    "level": 5,
+    "shortLabel": "5",
+    "label": "Fifth Floor",
+    "elevation": 18.0,
+    "explodedOffset": 35.0
+  },
+  {
+    "id": "floor-6",
+    "level": 6,
+    "shortLabel": "6",
+    "label": "Sixth Floor",
+    "elevation": 21.6,
+    "explodedOffset": 42.0
+  }
+]

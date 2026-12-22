@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large raw source video (>100MB GitHub limit)
+public/IMG_4292.MOV

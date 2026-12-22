@@ -1,0 +1,4427 @@
+{
+  "nodes": [
+    {
+      "id": "ground-wp-b-west",
+      "floorId": "ground",
+      "position": [
+        -37.0,
+        0.0,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-b-mid",
+      "floorId": "ground",
+      "position": [
+        -29.0,
+        0.0,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-b-junc",
+      "floorId": "ground",
+      "position": [
+        -18.5,
+        0.0,
+        7.6
+      ],
+      "type": "junction",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-m-west",
+      "floorId": "ground",
+      "position": [
+        -20.68,
+        0.0,
+        4.26
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-m-mid",
+      "floorId": "ground",
+      "position": [
+        -9.96,
+        0.0,
+        -2.18
+      ],
+      "type": "junction",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-m-east",
+      "floorId": "ground",
+      "position": [
+        1.18,
+        0.0,
+        -8.88
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-lift",
+      "floorId": "ground",
+      "position": [
+        3.6,
+        0.0,
+        1.8
+      ],
+      "type": "lift-lobby",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-a-stair",
+      "floorId": "ground",
+      "position": [
+        9.8,
+        0.0,
+        6.05
+      ],
+      "type": "stair-lobby",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-a-west",
+      "floorId": "ground",
+      "position": [
+        13.0,
+        0.0,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-a-mid",
+      "floorId": "ground",
+      "position": [
+        27.5,
+        0.0,
+        6.05
+      ],
+      "type": "junction",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-wp-a-east",
+      "floorId": "ground",
+      "position": [
+        41.5,
+        0.0,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-stair-b-west",
+      "floorId": "ground",
+      "position": [
+        -27.2,
+        0.0,
+        5.2
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "ground-stair-b-junction",
+      "floorId": "ground",
+      "position": [
+        -16.8,
+        0.0,
+        13.4
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "ground-stair-a-main",
+      "floorId": "ground",
+      "position": [
+        9.8,
+        0.0,
+        -3.8
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "ground-lift-core",
+      "floorId": "ground",
+      "position": [
+        3.6,
+        0.0,
+        -0.2
+      ],
+      "type": "lift",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "ground-stair-a-east",
+      "floorId": "ground",
+      "position": [
+        31.8,
+        0.0,
+        -9.0
+      ],
+      "type": "stair",
+      "evidence": "PDF-P13 (secondary/external)"
+    },
+    {
+      "id": "main-entrance",
+      "floorId": "ground",
+      "position": [
+        33.5,
+        0.0,
+        9.2
+      ],
+      "type": "entrance",
+      "evidence": "PHOTO-1 & PHOTO-2"
+    },
+    {
+      "id": "ground-door-001",
+      "floorId": "ground",
+      "position": [
+        -29.5,
+        0.0,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-003",
+      "floorId": "ground",
+      "position": [
+        -15.48,
+        0.0,
+        7.02
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-004",
+      "floorId": "ground",
+      "position": [
+        -9.93,
+        0.0,
+        3.69
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-002",
+      "floorId": "ground",
+      "position": [
+        -18.3,
+        0.0,
+        2.82
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-005",
+      "floorId": "ground",
+      "position": [
+        -13.2,
+        0.0,
+        -0.23
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-006-a",
+      "floorId": "ground",
+      "position": [
+        -8.58,
+        0.0,
+        -3.02
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-006-b",
+      "floorId": "ground",
+      "position": [
+        -2.56,
+        0.0,
+        -6.63
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-009-a",
+      "floorId": "ground",
+      "position": [
+        7.1,
+        0.0,
+        -0.6
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-010",
+      "floorId": "ground",
+      "position": [
+        14.7,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-011",
+      "floorId": "ground",
+      "position": [
+        19.18,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-012",
+      "floorId": "ground",
+      "position": [
+        22.7,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-013",
+      "floorId": "ground",
+      "position": [
+        25.9,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-014",
+      "floorId": "ground",
+      "position": [
+        29.1,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-015",
+      "floorId": "ground",
+      "position": [
+        32.3,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-016",
+      "floorId": "ground",
+      "position": [
+        35.5,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-018",
+      "floorId": "ground",
+      "position": [
+        37.74,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "ground-door-019",
+      "floorId": "ground",
+      "position": [
+        40.94,
+        0.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P7"
+    },
+    {
+      "id": "floor-1-wp-b-west",
+      "floorId": "floor-1",
+      "position": [
+        -37.0,
+        3.6,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-b-mid",
+      "floorId": "floor-1",
+      "position": [
+        -29.0,
+        3.6,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-b-junc",
+      "floorId": "floor-1",
+      "position": [
+        -18.5,
+        3.6,
+        7.6
+      ],
+      "type": "junction",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-m-west",
+      "floorId": "floor-1",
+      "position": [
+        -20.68,
+        3.6,
+        4.26
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-m-mid",
+      "floorId": "floor-1",
+      "position": [
+        -9.96,
+        3.6,
+        -2.18
+      ],
+      "type": "junction",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-m-east",
+      "floorId": "floor-1",
+      "position": [
+        1.18,
+        3.6,
+        -8.88
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-lift",
+      "floorId": "floor-1",
+      "position": [
+        3.6,
+        3.6,
+        1.8
+      ],
+      "type": "lift-lobby",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-a-stair",
+      "floorId": "floor-1",
+      "position": [
+        9.8,
+        3.6,
+        6.05
+      ],
+      "type": "stair-lobby",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-a-west",
+      "floorId": "floor-1",
+      "position": [
+        13.0,
+        3.6,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-a-mid",
+      "floorId": "floor-1",
+      "position": [
+        27.5,
+        3.6,
+        6.05
+      ],
+      "type": "junction",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-wp-a-east",
+      "floorId": "floor-1",
+      "position": [
+        41.5,
+        3.6,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-stair-b-west",
+      "floorId": "floor-1",
+      "position": [
+        -27.2,
+        3.6,
+        5.2
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-1-stair-b-junction",
+      "floorId": "floor-1",
+      "position": [
+        -16.8,
+        3.6,
+        13.4
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-1-stair-a-main",
+      "floorId": "floor-1",
+      "position": [
+        9.8,
+        3.6,
+        -3.8
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-1-lift-core",
+      "floorId": "floor-1",
+      "position": [
+        3.6,
+        3.6,
+        -0.2
+      ],
+      "type": "lift",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-1-stair-a-east",
+      "floorId": "floor-1",
+      "position": [
+        31.8,
+        3.6,
+        -9.0
+      ],
+      "type": "stair",
+      "evidence": "PDF-P13 (secondary/external)"
+    },
+    {
+      "id": "floor-1-door-101",
+      "floorId": "floor-1",
+      "position": [
+        -36.54,
+        3.6,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-102",
+      "floorId": "floor-1",
+      "position": [
+        -29.5,
+        3.6,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-103",
+      "floorId": "floor-1",
+      "position": [
+        -22.46,
+        3.6,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-104",
+      "floorId": "floor-1",
+      "position": [
+        -16.18,
+        3.6,
+        7.44
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-105",
+      "floorId": "floor-1",
+      "position": [
+        -10.85,
+        3.6,
+        4.24
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-106",
+      "floorId": "floor-1",
+      "position": [
+        -18.3,
+        3.6,
+        2.82
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-106-a",
+      "floorId": "floor-1",
+      "position": [
+        -15.29,
+        3.6,
+        1.02
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-107",
+      "floorId": "floor-1",
+      "position": [
+        -11.35,
+        3.6,
+        -1.35
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-108",
+      "floorId": "floor-1",
+      "position": [
+        -6.03,
+        3.6,
+        -4.55
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-109",
+      "floorId": "floor-1",
+      "position": [
+        -0.94,
+        3.6,
+        -7.6
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-111",
+      "floorId": "floor-1",
+      "position": [
+        7.4,
+        3.6,
+        4.2
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-112",
+      "floorId": "floor-1",
+      "position": [
+        17.26,
+        3.6,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-1-door-113",
+      "floorId": "floor-1",
+      "position": [
+        32.94,
+        3.6,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P8"
+    },
+    {
+      "id": "floor-2-wp-b-west",
+      "floorId": "floor-2",
+      "position": [
+        -37.0,
+        7.2,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-b-mid",
+      "floorId": "floor-2",
+      "position": [
+        -29.0,
+        7.2,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-b-junc",
+      "floorId": "floor-2",
+      "position": [
+        -18.5,
+        7.2,
+        7.6
+      ],
+      "type": "junction",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-m-west",
+      "floorId": "floor-2",
+      "position": [
+        -20.68,
+        7.2,
+        4.26
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-m-mid",
+      "floorId": "floor-2",
+      "position": [
+        -9.96,
+        7.2,
+        -2.18
+      ],
+      "type": "junction",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-m-east",
+      "floorId": "floor-2",
+      "position": [
+        1.18,
+        7.2,
+        -8.88
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-lift",
+      "floorId": "floor-2",
+      "position": [
+        3.6,
+        7.2,
+        1.8
+      ],
+      "type": "lift-lobby",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-a-stair",
+      "floorId": "floor-2",
+      "position": [
+        9.8,
+        7.2,
+        6.05
+      ],
+      "type": "stair-lobby",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-a-west",
+      "floorId": "floor-2",
+      "position": [
+        13.0,
+        7.2,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-a-mid",
+      "floorId": "floor-2",
+      "position": [
+        27.5,
+        7.2,
+        6.05
+      ],
+      "type": "junction",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-wp-a-east",
+      "floorId": "floor-2",
+      "position": [
+        41.5,
+        7.2,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-stair-b-west",
+      "floorId": "floor-2",
+      "position": [
+        -27.2,
+        7.2,
+        5.2
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-2-stair-b-junction",
+      "floorId": "floor-2",
+      "position": [
+        -16.8,
+        7.2,
+        13.4
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-2-stair-a-main",
+      "floorId": "floor-2",
+      "position": [
+        9.8,
+        7.2,
+        -3.8
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-2-lift-core",
+      "floorId": "floor-2",
+      "position": [
+        3.6,
+        7.2,
+        -0.2
+      ],
+      "type": "lift",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-2-stair-a-east",
+      "floorId": "floor-2",
+      "position": [
+        31.8,
+        7.2,
+        -9.0
+      ],
+      "type": "stair",
+      "evidence": "PDF-P13 (secondary/external)"
+    },
+    {
+      "id": "floor-2-door-201",
+      "floorId": "floor-2",
+      "position": [
+        -36.54,
+        7.2,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-202",
+      "floorId": "floor-2",
+      "position": [
+        -29.5,
+        7.2,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-203",
+      "floorId": "floor-2",
+      "position": [
+        -22.46,
+        7.2,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-204",
+      "floorId": "floor-2",
+      "position": [
+        -16.18,
+        7.2,
+        7.44
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-205",
+      "floorId": "floor-2",
+      "position": [
+        -10.85,
+        7.2,
+        4.24
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-203-a",
+      "floorId": "floor-2",
+      "position": [
+        -17.83,
+        7.2,
+        2.55
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-206",
+      "floorId": "floor-2",
+      "position": [
+        -12.74,
+        7.2,
+        -0.51
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-207",
+      "floorId": "floor-2",
+      "position": [
+        -7.19,
+        7.2,
+        -3.85
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-208",
+      "floorId": "floor-2",
+      "position": [
+        -1.63,
+        7.2,
+        -7.19
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-210",
+      "floorId": "floor-2",
+      "position": [
+        7.4,
+        7.2,
+        4.2
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-211",
+      "floorId": "floor-2",
+      "position": [
+        14.7,
+        7.2,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-212",
+      "floorId": "floor-2",
+      "position": [
+        19.82,
+        7.2,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-213",
+      "floorId": "floor-2",
+      "position": [
+        24.94,
+        7.2,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-214",
+      "floorId": "floor-2",
+      "position": [
+        30.06,
+        7.2,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-215",
+      "floorId": "floor-2",
+      "position": [
+        34.54,
+        7.2,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-2-door-216",
+      "floorId": "floor-2",
+      "position": [
+        39.98,
+        7.2,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P9"
+    },
+    {
+      "id": "floor-3-wp-b-west",
+      "floorId": "floor-3",
+      "position": [
+        -37.0,
+        10.8,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-b-mid",
+      "floorId": "floor-3",
+      "position": [
+        -29.0,
+        10.8,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-b-junc",
+      "floorId": "floor-3",
+      "position": [
+        -18.5,
+        10.8,
+        7.6
+      ],
+      "type": "junction",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-m-west",
+      "floorId": "floor-3",
+      "position": [
+        -20.68,
+        10.8,
+        4.26
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-m-mid",
+      "floorId": "floor-3",
+      "position": [
+        -9.96,
+        10.8,
+        -2.18
+      ],
+      "type": "junction",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-m-east",
+      "floorId": "floor-3",
+      "position": [
+        1.18,
+        10.8,
+        -8.88
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-lift",
+      "floorId": "floor-3",
+      "position": [
+        3.6,
+        10.8,
+        1.8
+      ],
+      "type": "lift-lobby",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-a-stair",
+      "floorId": "floor-3",
+      "position": [
+        9.8,
+        10.8,
+        6.05
+      ],
+      "type": "stair-lobby",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-a-west",
+      "floorId": "floor-3",
+      "position": [
+        13.0,
+        10.8,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-a-mid",
+      "floorId": "floor-3",
+      "position": [
+        27.5,
+        10.8,
+        6.05
+      ],
+      "type": "junction",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-wp-a-east",
+      "floorId": "floor-3",
+      "position": [
+        41.5,
+        10.8,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-stair-b-west",
+      "floorId": "floor-3",
+      "position": [
+        -27.2,
+        10.8,
+        5.2
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-3-stair-b-junction",
+      "floorId": "floor-3",
+      "position": [
+        -16.8,
+        10.8,
+        13.4
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-3-stair-a-main",
+      "floorId": "floor-3",
+      "position": [
+        9.8,
+        10.8,
+        -3.8
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-3-lift-core",
+      "floorId": "floor-3",
+      "position": [
+        3.6,
+        10.8,
+        -0.2
+      ],
+      "type": "lift",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-3-stair-a-east",
+      "floorId": "floor-3",
+      "position": [
+        31.8,
+        10.8,
+        -9.0
+      ],
+      "type": "stair",
+      "evidence": "PDF-P13 (secondary/external)"
+    },
+    {
+      "id": "floor-3-door-301",
+      "floorId": "floor-3",
+      "position": [
+        -36.54,
+        10.8,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-302",
+      "floorId": "floor-3",
+      "position": [
+        -29.5,
+        10.8,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-303",
+      "floorId": "floor-3",
+      "position": [
+        -22.46,
+        10.8,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-304",
+      "floorId": "floor-3",
+      "position": [
+        -16.18,
+        10.8,
+        7.44
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-305",
+      "floorId": "floor-3",
+      "position": [
+        -10.85,
+        10.8,
+        4.24
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-303-a",
+      "floorId": "floor-3",
+      "position": [
+        -17.83,
+        10.8,
+        2.55
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-306",
+      "floorId": "floor-3",
+      "position": [
+        -12.74,
+        10.8,
+        -0.51
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-307",
+      "floorId": "floor-3",
+      "position": [
+        -7.19,
+        10.8,
+        -3.85
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-308",
+      "floorId": "floor-3",
+      "position": [
+        -1.63,
+        10.8,
+        -7.19
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-310",
+      "floorId": "floor-3",
+      "position": [
+        7.4,
+        10.8,
+        4.2
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-311",
+      "floorId": "floor-3",
+      "position": [
+        14.7,
+        10.8,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-312",
+      "floorId": "floor-3",
+      "position": [
+        19.82,
+        10.8,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-313",
+      "floorId": "floor-3",
+      "position": [
+        24.94,
+        10.8,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-314",
+      "floorId": "floor-3",
+      "position": [
+        30.06,
+        10.8,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-315",
+      "floorId": "floor-3",
+      "position": [
+        35.18,
+        10.8,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-316",
+      "floorId": "floor-3",
+      "position": [
+        39.66,
+        10.8,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-3-door-317",
+      "floorId": "floor-3",
+      "position": [
+        42.22,
+        10.8,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P10"
+    },
+    {
+      "id": "floor-4-wp-b-west",
+      "floorId": "floor-4",
+      "position": [
+        -37.0,
+        14.4,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-b-mid",
+      "floorId": "floor-4",
+      "position": [
+        -29.0,
+        14.4,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-b-junc",
+      "floorId": "floor-4",
+      "position": [
+        -18.5,
+        14.4,
+        7.6
+      ],
+      "type": "junction",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-m-west",
+      "floorId": "floor-4",
+      "position": [
+        -20.68,
+        14.4,
+        4.26
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-m-mid",
+      "floorId": "floor-4",
+      "position": [
+        -9.96,
+        14.4,
+        -2.18
+      ],
+      "type": "junction",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-m-east",
+      "floorId": "floor-4",
+      "position": [
+        1.18,
+        14.4,
+        -8.88
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-lift",
+      "floorId": "floor-4",
+      "position": [
+        3.6,
+        14.4,
+        1.8
+      ],
+      "type": "lift-lobby",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-a-stair",
+      "floorId": "floor-4",
+      "position": [
+        9.8,
+        14.4,
+        6.05
+      ],
+      "type": "stair-lobby",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-a-west",
+      "floorId": "floor-4",
+      "position": [
+        13.0,
+        14.4,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-a-mid",
+      "floorId": "floor-4",
+      "position": [
+        27.5,
+        14.4,
+        6.05
+      ],
+      "type": "junction",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-wp-a-east",
+      "floorId": "floor-4",
+      "position": [
+        41.5,
+        14.4,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-stair-b-west",
+      "floorId": "floor-4",
+      "position": [
+        -27.2,
+        14.4,
+        5.2
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-4-stair-b-junction",
+      "floorId": "floor-4",
+      "position": [
+        -16.8,
+        14.4,
+        13.4
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-4-stair-a-main",
+      "floorId": "floor-4",
+      "position": [
+        9.8,
+        14.4,
+        -3.8
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-4-lift-core",
+      "floorId": "floor-4",
+      "position": [
+        3.6,
+        14.4,
+        -0.2
+      ],
+      "type": "lift",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-4-stair-a-east",
+      "floorId": "floor-4",
+      "position": [
+        31.8,
+        14.4,
+        -9.0
+      ],
+      "type": "stair",
+      "evidence": "PDF-P13 (secondary/external)"
+    },
+    {
+      "id": "floor-4-door-401",
+      "floorId": "floor-4",
+      "position": [
+        -36.1,
+        14.4,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-402-403",
+      "floorId": "floor-4",
+      "position": [
+        -25.54,
+        14.4,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-404",
+      "floorId": "floor-4",
+      "position": [
+        -16.18,
+        14.4,
+        7.44
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-405",
+      "floorId": "floor-4",
+      "position": [
+        -10.85,
+        14.4,
+        4.24
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-403-a",
+      "floorId": "floor-4",
+      "position": [
+        -18.3,
+        14.4,
+        2.82
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-406-a",
+      "floorId": "floor-4",
+      "position": [
+        -14.59,
+        14.4,
+        0.6
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-406-b",
+      "floorId": "floor-4",
+      "position": [
+        -11.35,
+        14.4,
+        -1.35
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-407",
+      "floorId": "floor-4",
+      "position": [
+        -6.72,
+        14.4,
+        -4.13
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-408",
+      "floorId": "floor-4",
+      "position": [
+        -1.4,
+        14.4,
+        -7.33
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-410",
+      "floorId": "floor-4",
+      "position": [
+        7.4,
+        14.4,
+        4.2
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-411-412",
+      "floorId": "floor-4",
+      "position": [
+        17.26,
+        14.4,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-413",
+      "floorId": "floor-4",
+      "position": [
+        24.94,
+        14.4,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-414",
+      "floorId": "floor-4",
+      "position": [
+        29.42,
+        14.4,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-415",
+      "floorId": "floor-4",
+      "position": [
+        33.9,
+        14.4,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-416",
+      "floorId": "floor-4",
+      "position": [
+        38.06,
+        14.4,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-4-door-417",
+      "floorId": "floor-4",
+      "position": [
+        41.58,
+        14.4,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P11"
+    },
+    {
+      "id": "floor-5-wp-b-west",
+      "floorId": "floor-5",
+      "position": [
+        -37.0,
+        18.0,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-b-mid",
+      "floorId": "floor-5",
+      "position": [
+        -29.0,
+        18.0,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-b-junc",
+      "floorId": "floor-5",
+      "position": [
+        -18.5,
+        18.0,
+        7.6
+      ],
+      "type": "junction",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-m-west",
+      "floorId": "floor-5",
+      "position": [
+        -20.68,
+        18.0,
+        4.26
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-m-mid",
+      "floorId": "floor-5",
+      "position": [
+        -9.96,
+        18.0,
+        -2.18
+      ],
+      "type": "junction",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-m-east",
+      "floorId": "floor-5",
+      "position": [
+        1.18,
+        18.0,
+        -8.88
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-lift",
+      "floorId": "floor-5",
+      "position": [
+        3.6,
+        18.0,
+        1.8
+      ],
+      "type": "lift-lobby",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-a-stair",
+      "floorId": "floor-5",
+      "position": [
+        9.8,
+        18.0,
+        6.05
+      ],
+      "type": "stair-lobby",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-a-west",
+      "floorId": "floor-5",
+      "position": [
+        13.0,
+        18.0,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-a-mid",
+      "floorId": "floor-5",
+      "position": [
+        27.5,
+        18.0,
+        6.05
+      ],
+      "type": "junction",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-wp-a-east",
+      "floorId": "floor-5",
+      "position": [
+        41.5,
+        18.0,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-stair-b-west",
+      "floorId": "floor-5",
+      "position": [
+        -27.2,
+        18.0,
+        5.2
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-5-stair-b-junction",
+      "floorId": "floor-5",
+      "position": [
+        -16.8,
+        18.0,
+        13.4
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-5-stair-a-main",
+      "floorId": "floor-5",
+      "position": [
+        9.8,
+        18.0,
+        -3.8
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-5-lift-core",
+      "floorId": "floor-5",
+      "position": [
+        3.6,
+        18.0,
+        -0.2
+      ],
+      "type": "lift",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-5-stair-a-east",
+      "floorId": "floor-5",
+      "position": [
+        31.8,
+        18.0,
+        -9.0
+      ],
+      "type": "stair",
+      "evidence": "PDF-P13 (secondary/external)"
+    },
+    {
+      "id": "floor-5-door-507",
+      "floorId": "floor-5",
+      "position": [
+        -36.54,
+        18.0,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-502",
+      "floorId": "floor-5",
+      "position": [
+        -29.5,
+        18.0,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-503",
+      "floorId": "floor-5",
+      "position": [
+        -22.46,
+        18.0,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-504",
+      "floorId": "floor-5",
+      "position": [
+        -12.71,
+        18.0,
+        5.36
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-505",
+      "floorId": "floor-5",
+      "position": [
+        -17.83,
+        18.0,
+        2.55
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-506",
+      "floorId": "floor-5",
+      "position": [
+        -12.74,
+        18.0,
+        -0.51
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-501",
+      "floorId": "floor-5",
+      "position": [
+        -7.19,
+        18.0,
+        -3.85
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-508",
+      "floorId": "floor-5",
+      "position": [
+        -1.63,
+        18.0,
+        -7.19
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-509",
+      "floorId": "floor-5",
+      "position": [
+        7.4,
+        18.0,
+        4.2
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-510",
+      "floorId": "floor-5",
+      "position": [
+        15.02,
+        18.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-511",
+      "floorId": "floor-5",
+      "position": [
+        20.46,
+        18.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-512",
+      "floorId": "floor-5",
+      "position": [
+        25.9,
+        18.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-513",
+      "floorId": "floor-5",
+      "position": [
+        31.02,
+        18.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-514",
+      "floorId": "floor-5",
+      "position": [
+        35.5,
+        18.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-515",
+      "floorId": "floor-5",
+      "position": [
+        39.02,
+        18.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-5-door-516",
+      "floorId": "floor-5",
+      "position": [
+        41.9,
+        18.0,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P12"
+    },
+    {
+      "id": "floor-6-wp-b-west",
+      "floorId": "floor-6",
+      "position": [
+        -37.0,
+        21.6,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-b-mid",
+      "floorId": "floor-6",
+      "position": [
+        -29.0,
+        21.6,
+        7.6
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-b-junc",
+      "floorId": "floor-6",
+      "position": [
+        -18.5,
+        21.6,
+        7.6
+      ],
+      "type": "junction",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-m-west",
+      "floorId": "floor-6",
+      "position": [
+        -20.68,
+        21.6,
+        4.26
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-m-mid",
+      "floorId": "floor-6",
+      "position": [
+        -9.96,
+        21.6,
+        -2.18
+      ],
+      "type": "junction",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-m-east",
+      "floorId": "floor-6",
+      "position": [
+        1.18,
+        21.6,
+        -8.88
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-lift",
+      "floorId": "floor-6",
+      "position": [
+        3.6,
+        21.6,
+        1.8
+      ],
+      "type": "lift-lobby",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-a-stair",
+      "floorId": "floor-6",
+      "position": [
+        9.8,
+        21.6,
+        6.05
+      ],
+      "type": "stair-lobby",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-a-west",
+      "floorId": "floor-6",
+      "position": [
+        13.0,
+        21.6,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-a-mid",
+      "floorId": "floor-6",
+      "position": [
+        27.5,
+        21.6,
+        6.05
+      ],
+      "type": "junction",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-wp-a-east",
+      "floorId": "floor-6",
+      "position": [
+        41.5,
+        21.6,
+        6.05
+      ],
+      "type": "corridor",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-stair-b-west",
+      "floorId": "floor-6",
+      "position": [
+        -27.2,
+        21.6,
+        5.2
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-6-stair-b-junction",
+      "floorId": "floor-6",
+      "position": [
+        -16.8,
+        21.6,
+        13.4
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-6-stair-a-main",
+      "floorId": "floor-6",
+      "position": [
+        9.8,
+        21.6,
+        -3.8
+      ],
+      "type": "stair",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-6-lift-core",
+      "floorId": "floor-6",
+      "position": [
+        3.6,
+        21.6,
+        -0.2
+      ],
+      "type": "lift",
+      "evidence": "PDF-P7..P13"
+    },
+    {
+      "id": "floor-6-stair-a-east",
+      "floorId": "floor-6",
+      "position": [
+        31.8,
+        21.6,
+        -9.0
+      ],
+      "type": "stair",
+      "evidence": "PDF-P13 (secondary/external)"
+    },
+    {
+      "id": "floor-6-door-601",
+      "floorId": "floor-6",
+      "position": [
+        -35.66,
+        21.6,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-602",
+      "floorId": "floor-6",
+      "position": [
+        -25.32,
+        21.6,
+        7.65
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-603-604",
+      "floorId": "floor-6",
+      "position": [
+        -12.94,
+        21.6,
+        5.49
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-602-a",
+      "floorId": "floor-6",
+      "position": [
+        -18.76,
+        21.6,
+        3.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-605",
+      "floorId": "floor-6",
+      "position": [
+        -15.29,
+        21.6,
+        1.02
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-606",
+      "floorId": "floor-6",
+      "position": [
+        -12.28,
+        21.6,
+        -0.79
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-607",
+      "floorId": "floor-6",
+      "position": [
+        -9.04,
+        21.6,
+        -2.74
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-608",
+      "floorId": "floor-6",
+      "position": [
+        -5.8,
+        21.6,
+        -4.68
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-609",
+      "floorId": "floor-6",
+      "position": [
+        -1.4,
+        21.6,
+        -7.33
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-611",
+      "floorId": "floor-6",
+      "position": [
+        7.4,
+        21.6,
+        4.2
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-612",
+      "floorId": "floor-6",
+      "position": [
+        17.26,
+        21.6,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-613",
+      "floorId": "floor-6",
+      "position": [
+        24.94,
+        21.6,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-614",
+      "floorId": "floor-6",
+      "position": [
+        30.06,
+        21.6,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-615",
+      "floorId": "floor-6",
+      "position": [
+        34.54,
+        21.6,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    },
+    {
+      "id": "floor-6-door-616",
+      "floorId": "floor-6",
+      "position": [
+        39.98,
+        21.6,
+        6.1
+      ],
+      "type": "door",
+      "evidence": "PDF-P13"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ground-wp-b-west-ground-wp-b-mid",
+      "from": "ground-wp-b-west",
+      "to": "ground-wp-b-mid",
+      "distance": 8.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-b-mid-ground-wp-b-junc",
+      "from": "ground-wp-b-mid",
+      "to": "ground-wp-b-junc",
+      "distance": 10.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-b-junc-ground-wp-m-west",
+      "from": "ground-wp-b-junc",
+      "to": "ground-wp-m-west",
+      "distance": 3.99,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-m-west-ground-wp-m-mid",
+      "from": "ground-wp-m-west",
+      "to": "ground-wp-m-mid",
+      "distance": 12.51,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-m-mid-ground-wp-m-east",
+      "from": "ground-wp-m-mid",
+      "to": "ground-wp-m-east",
+      "distance": 13.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-m-east-ground-wp-lift",
+      "from": "ground-wp-m-east",
+      "to": "ground-wp-lift",
+      "distance": 10.95,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-lift-ground-wp-a-stair",
+      "from": "ground-wp-lift",
+      "to": "ground-wp-a-stair",
+      "distance": 7.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-a-stair-ground-wp-a-west",
+      "from": "ground-wp-a-stair",
+      "to": "ground-wp-a-west",
+      "distance": 3.2,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-a-west-ground-wp-a-mid",
+      "from": "ground-wp-a-west",
+      "to": "ground-wp-a-mid",
+      "distance": 14.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-wp-a-mid-ground-wp-a-east",
+      "from": "ground-wp-a-mid",
+      "to": "ground-wp-a-east",
+      "distance": 14.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-stair-b-west-ground-wp-b-west",
+      "from": "ground-stair-b-west",
+      "to": "ground-wp-b-west",
+      "distance": 10.09,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-ground-stair-b-junction-ground-wp-b-junc",
+      "from": "ground-stair-b-junction",
+      "to": "ground-wp-b-junc",
+      "distance": 6.04,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-ground-stair-a-main-ground-wp-a-stair",
+      "from": "ground-stair-a-main",
+      "to": "ground-wp-a-stair",
+      "distance": 9.85,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-ground-lift-core-ground-wp-lift",
+      "from": "ground-lift-core",
+      "to": "ground-wp-lift",
+      "distance": 2.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-stair-a-east-ground-wp-a-east",
+      "from": "ground-stair-a-east",
+      "to": "ground-wp-a-east",
+      "distance": 17.91,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-main-entrance-ground-wp-a-mid",
+      "from": "main-entrance",
+      "to": "ground-wp-a-mid",
+      "distance": 6.78,
+      "type": "entrance",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-001-ground-wp-b-mid",
+      "from": "ground-door-001",
+      "to": "ground-wp-b-mid",
+      "distance": 0.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-003-ground-wp-b-junc",
+      "from": "ground-door-003",
+      "to": "ground-wp-b-junc",
+      "distance": 3.08,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-004-ground-wp-m-mid",
+      "from": "ground-door-004",
+      "to": "ground-wp-m-mid",
+      "distance": 5.87,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-002-ground-wp-m-west",
+      "from": "ground-door-002",
+      "to": "ground-wp-m-west",
+      "distance": 2.78,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-005-ground-wp-m-mid",
+      "from": "ground-door-005",
+      "to": "ground-wp-m-mid",
+      "distance": 3.78,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-006-a-ground-wp-m-mid",
+      "from": "ground-door-006-a",
+      "to": "ground-wp-m-mid",
+      "distance": 1.62,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-006-b-ground-wp-m-east",
+      "from": "ground-door-006-b",
+      "to": "ground-wp-m-east",
+      "distance": 4.36,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-009-a-ground-wp-lift",
+      "from": "ground-door-009-a",
+      "to": "ground-wp-lift",
+      "distance": 4.24,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-010-ground-wp-a-west",
+      "from": "ground-door-010",
+      "to": "ground-wp-a-west",
+      "distance": 1.7,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-011-ground-wp-a-west",
+      "from": "ground-door-011",
+      "to": "ground-wp-a-west",
+      "distance": 6.18,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-012-ground-wp-a-mid",
+      "from": "ground-door-012",
+      "to": "ground-wp-a-mid",
+      "distance": 4.8,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-013-ground-wp-a-mid",
+      "from": "ground-door-013",
+      "to": "ground-wp-a-mid",
+      "distance": 1.6,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-014-ground-wp-a-mid",
+      "from": "ground-door-014",
+      "to": "ground-wp-a-mid",
+      "distance": 1.6,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-015-ground-wp-a-mid",
+      "from": "ground-door-015",
+      "to": "ground-wp-a-mid",
+      "distance": 4.8,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-016-ground-wp-a-east",
+      "from": "ground-door-016",
+      "to": "ground-wp-a-east",
+      "distance": 6.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-018-ground-wp-a-east",
+      "from": "ground-door-018",
+      "to": "ground-wp-a-east",
+      "distance": 3.76,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-door-019-ground-wp-a-east",
+      "from": "ground-door-019",
+      "to": "ground-wp-a-east",
+      "distance": 0.56,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-b-west-floor-1-wp-b-mid",
+      "from": "floor-1-wp-b-west",
+      "to": "floor-1-wp-b-mid",
+      "distance": 8.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-b-mid-floor-1-wp-b-junc",
+      "from": "floor-1-wp-b-mid",
+      "to": "floor-1-wp-b-junc",
+      "distance": 10.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-b-junc-floor-1-wp-m-west",
+      "from": "floor-1-wp-b-junc",
+      "to": "floor-1-wp-m-west",
+      "distance": 3.99,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-m-west-floor-1-wp-m-mid",
+      "from": "floor-1-wp-m-west",
+      "to": "floor-1-wp-m-mid",
+      "distance": 12.51,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-m-mid-floor-1-wp-m-east",
+      "from": "floor-1-wp-m-mid",
+      "to": "floor-1-wp-m-east",
+      "distance": 13.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-m-east-floor-1-wp-lift",
+      "from": "floor-1-wp-m-east",
+      "to": "floor-1-wp-lift",
+      "distance": 10.95,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-lift-floor-1-wp-a-stair",
+      "from": "floor-1-wp-lift",
+      "to": "floor-1-wp-a-stair",
+      "distance": 7.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-a-stair-floor-1-wp-a-west",
+      "from": "floor-1-wp-a-stair",
+      "to": "floor-1-wp-a-west",
+      "distance": 3.2,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-a-west-floor-1-wp-a-mid",
+      "from": "floor-1-wp-a-west",
+      "to": "floor-1-wp-a-mid",
+      "distance": 14.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-wp-a-mid-floor-1-wp-a-east",
+      "from": "floor-1-wp-a-mid",
+      "to": "floor-1-wp-a-east",
+      "distance": 14.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-stair-b-west-floor-1-wp-b-west",
+      "from": "floor-1-stair-b-west",
+      "to": "floor-1-wp-b-west",
+      "distance": 10.09,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-1-stair-b-junction-floor-1-wp-b-junc",
+      "from": "floor-1-stair-b-junction",
+      "to": "floor-1-wp-b-junc",
+      "distance": 6.04,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-1-stair-a-main-floor-1-wp-a-stair",
+      "from": "floor-1-stair-a-main",
+      "to": "floor-1-wp-a-stair",
+      "distance": 9.85,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-1-lift-core-floor-1-wp-lift",
+      "from": "floor-1-lift-core",
+      "to": "floor-1-wp-lift",
+      "distance": 2.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-stair-a-east-floor-1-wp-a-east",
+      "from": "floor-1-stair-a-east",
+      "to": "floor-1-wp-a-east",
+      "distance": 17.91,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-ground-stair-b-west-floor-1-stair-b-west",
+      "from": "ground-stair-b-west",
+      "to": "floor-1-stair-b-west",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-ground-stair-b-junction-floor-1-stair-b-junction",
+      "from": "ground-stair-b-junction",
+      "to": "floor-1-stair-b-junction",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-ground-stair-a-main-floor-1-stair-a-main",
+      "from": "ground-stair-a-main",
+      "to": "floor-1-stair-a-main",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-ground-lift-core-floor-1-lift-core",
+      "from": "ground-lift-core",
+      "to": "floor-1-lift-core",
+      "distance": 5.0,
+      "type": "lift",
+      "accessible": true
+    },
+    {
+      "id": "e-ground-stair-a-east-floor-1-stair-a-east",
+      "from": "ground-stair-a-east",
+      "to": "floor-1-stair-a-east",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-1-door-101-floor-1-wp-b-west",
+      "from": "floor-1-door-101",
+      "to": "floor-1-wp-b-west",
+      "distance": 0.46,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-102-floor-1-wp-b-mid",
+      "from": "floor-1-door-102",
+      "to": "floor-1-wp-b-mid",
+      "distance": 0.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-103-floor-1-wp-m-west",
+      "from": "floor-1-door-103",
+      "to": "floor-1-wp-m-west",
+      "distance": 3.83,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-104-floor-1-wp-b-junc",
+      "from": "floor-1-door-104",
+      "to": "floor-1-wp-b-junc",
+      "distance": 2.33,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-105-floor-1-wp-m-mid",
+      "from": "floor-1-door-105",
+      "to": "floor-1-wp-m-mid",
+      "distance": 6.48,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-106-floor-1-wp-m-west",
+      "from": "floor-1-door-106",
+      "to": "floor-1-wp-m-west",
+      "distance": 2.78,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-106-a-floor-1-wp-m-mid",
+      "from": "floor-1-door-106-a",
+      "to": "floor-1-wp-m-mid",
+      "distance": 6.22,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-107-floor-1-wp-m-mid",
+      "from": "floor-1-door-107",
+      "to": "floor-1-wp-m-mid",
+      "distance": 1.62,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-108-floor-1-wp-m-mid",
+      "from": "floor-1-door-108",
+      "to": "floor-1-wp-m-mid",
+      "distance": 4.59,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-109-floor-1-wp-m-east",
+      "from": "floor-1-door-109",
+      "to": "floor-1-wp-m-east",
+      "distance": 2.48,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-111-floor-1-wp-a-stair",
+      "from": "floor-1-door-111",
+      "to": "floor-1-wp-a-stair",
+      "distance": 3.03,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-112-floor-1-wp-a-west",
+      "from": "floor-1-door-112",
+      "to": "floor-1-wp-a-west",
+      "distance": 4.26,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-door-113-floor-1-wp-a-mid",
+      "from": "floor-1-door-113",
+      "to": "floor-1-wp-a-mid",
+      "distance": 5.44,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-b-west-floor-2-wp-b-mid",
+      "from": "floor-2-wp-b-west",
+      "to": "floor-2-wp-b-mid",
+      "distance": 8.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-b-mid-floor-2-wp-b-junc",
+      "from": "floor-2-wp-b-mid",
+      "to": "floor-2-wp-b-junc",
+      "distance": 10.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-b-junc-floor-2-wp-m-west",
+      "from": "floor-2-wp-b-junc",
+      "to": "floor-2-wp-m-west",
+      "distance": 3.99,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-m-west-floor-2-wp-m-mid",
+      "from": "floor-2-wp-m-west",
+      "to": "floor-2-wp-m-mid",
+      "distance": 12.51,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-m-mid-floor-2-wp-m-east",
+      "from": "floor-2-wp-m-mid",
+      "to": "floor-2-wp-m-east",
+      "distance": 13.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-m-east-floor-2-wp-lift",
+      "from": "floor-2-wp-m-east",
+      "to": "floor-2-wp-lift",
+      "distance": 10.95,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-lift-floor-2-wp-a-stair",
+      "from": "floor-2-wp-lift",
+      "to": "floor-2-wp-a-stair",
+      "distance": 7.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-a-stair-floor-2-wp-a-west",
+      "from": "floor-2-wp-a-stair",
+      "to": "floor-2-wp-a-west",
+      "distance": 3.2,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-a-west-floor-2-wp-a-mid",
+      "from": "floor-2-wp-a-west",
+      "to": "floor-2-wp-a-mid",
+      "distance": 14.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-wp-a-mid-floor-2-wp-a-east",
+      "from": "floor-2-wp-a-mid",
+      "to": "floor-2-wp-a-east",
+      "distance": 14.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-stair-b-west-floor-2-wp-b-west",
+      "from": "floor-2-stair-b-west",
+      "to": "floor-2-wp-b-west",
+      "distance": 10.09,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-2-stair-b-junction-floor-2-wp-b-junc",
+      "from": "floor-2-stair-b-junction",
+      "to": "floor-2-wp-b-junc",
+      "distance": 6.04,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-2-stair-a-main-floor-2-wp-a-stair",
+      "from": "floor-2-stair-a-main",
+      "to": "floor-2-wp-a-stair",
+      "distance": 9.85,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-2-lift-core-floor-2-wp-lift",
+      "from": "floor-2-lift-core",
+      "to": "floor-2-wp-lift",
+      "distance": 2.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-stair-a-east-floor-2-wp-a-east",
+      "from": "floor-2-stair-a-east",
+      "to": "floor-2-wp-a-east",
+      "distance": 17.91,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-1-stair-b-west-floor-2-stair-b-west",
+      "from": "floor-1-stair-b-west",
+      "to": "floor-2-stair-b-west",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-1-stair-b-junction-floor-2-stair-b-junction",
+      "from": "floor-1-stair-b-junction",
+      "to": "floor-2-stair-b-junction",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-1-stair-a-main-floor-2-stair-a-main",
+      "from": "floor-1-stair-a-main",
+      "to": "floor-2-stair-a-main",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-1-lift-core-floor-2-lift-core",
+      "from": "floor-1-lift-core",
+      "to": "floor-2-lift-core",
+      "distance": 5.0,
+      "type": "lift",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-1-stair-a-east-floor-2-stair-a-east",
+      "from": "floor-1-stair-a-east",
+      "to": "floor-2-stair-a-east",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-2-door-201-floor-2-wp-b-west",
+      "from": "floor-2-door-201",
+      "to": "floor-2-wp-b-west",
+      "distance": 0.46,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-202-floor-2-wp-b-mid",
+      "from": "floor-2-door-202",
+      "to": "floor-2-wp-b-mid",
+      "distance": 0.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-203-floor-2-wp-m-west",
+      "from": "floor-2-door-203",
+      "to": "floor-2-wp-m-west",
+      "distance": 3.83,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-204-floor-2-wp-b-junc",
+      "from": "floor-2-door-204",
+      "to": "floor-2-wp-b-junc",
+      "distance": 2.33,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-205-floor-2-wp-m-mid",
+      "from": "floor-2-door-205",
+      "to": "floor-2-wp-m-mid",
+      "distance": 6.48,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-203-a-floor-2-wp-m-west",
+      "from": "floor-2-door-203-a",
+      "to": "floor-2-wp-m-west",
+      "distance": 3.32,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-206-floor-2-wp-m-mid",
+      "from": "floor-2-door-206",
+      "to": "floor-2-wp-m-mid",
+      "distance": 3.24,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-207-floor-2-wp-m-mid",
+      "from": "floor-2-door-207",
+      "to": "floor-2-wp-m-mid",
+      "distance": 3.23,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-208-floor-2-wp-m-east",
+      "from": "floor-2-door-208",
+      "to": "floor-2-wp-m-east",
+      "distance": 3.28,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-210-floor-2-wp-a-stair",
+      "from": "floor-2-door-210",
+      "to": "floor-2-wp-a-stair",
+      "distance": 3.03,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-211-floor-2-wp-a-west",
+      "from": "floor-2-door-211",
+      "to": "floor-2-wp-a-west",
+      "distance": 1.7,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-212-floor-2-wp-a-west",
+      "from": "floor-2-door-212",
+      "to": "floor-2-wp-a-west",
+      "distance": 6.82,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-213-floor-2-wp-a-mid",
+      "from": "floor-2-door-213",
+      "to": "floor-2-wp-a-mid",
+      "distance": 2.56,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-214-floor-2-wp-a-mid",
+      "from": "floor-2-door-214",
+      "to": "floor-2-wp-a-mid",
+      "distance": 2.56,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-215-floor-2-wp-a-east",
+      "from": "floor-2-door-215",
+      "to": "floor-2-wp-a-east",
+      "distance": 6.96,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-door-216-floor-2-wp-a-east",
+      "from": "floor-2-door-216",
+      "to": "floor-2-wp-a-east",
+      "distance": 1.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-b-west-floor-3-wp-b-mid",
+      "from": "floor-3-wp-b-west",
+      "to": "floor-3-wp-b-mid",
+      "distance": 8.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-b-mid-floor-3-wp-b-junc",
+      "from": "floor-3-wp-b-mid",
+      "to": "floor-3-wp-b-junc",
+      "distance": 10.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-b-junc-floor-3-wp-m-west",
+      "from": "floor-3-wp-b-junc",
+      "to": "floor-3-wp-m-west",
+      "distance": 3.99,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-m-west-floor-3-wp-m-mid",
+      "from": "floor-3-wp-m-west",
+      "to": "floor-3-wp-m-mid",
+      "distance": 12.51,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-m-mid-floor-3-wp-m-east",
+      "from": "floor-3-wp-m-mid",
+      "to": "floor-3-wp-m-east",
+      "distance": 13.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-m-east-floor-3-wp-lift",
+      "from": "floor-3-wp-m-east",
+      "to": "floor-3-wp-lift",
+      "distance": 10.95,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-lift-floor-3-wp-a-stair",
+      "from": "floor-3-wp-lift",
+      "to": "floor-3-wp-a-stair",
+      "distance": 7.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-a-stair-floor-3-wp-a-west",
+      "from": "floor-3-wp-a-stair",
+      "to": "floor-3-wp-a-west",
+      "distance": 3.2,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-a-west-floor-3-wp-a-mid",
+      "from": "floor-3-wp-a-west",
+      "to": "floor-3-wp-a-mid",
+      "distance": 14.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-wp-a-mid-floor-3-wp-a-east",
+      "from": "floor-3-wp-a-mid",
+      "to": "floor-3-wp-a-east",
+      "distance": 14.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-stair-b-west-floor-3-wp-b-west",
+      "from": "floor-3-stair-b-west",
+      "to": "floor-3-wp-b-west",
+      "distance": 10.09,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-3-stair-b-junction-floor-3-wp-b-junc",
+      "from": "floor-3-stair-b-junction",
+      "to": "floor-3-wp-b-junc",
+      "distance": 6.04,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-3-stair-a-main-floor-3-wp-a-stair",
+      "from": "floor-3-stair-a-main",
+      "to": "floor-3-wp-a-stair",
+      "distance": 9.85,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-3-lift-core-floor-3-wp-lift",
+      "from": "floor-3-lift-core",
+      "to": "floor-3-wp-lift",
+      "distance": 2.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-stair-a-east-floor-3-wp-a-east",
+      "from": "floor-3-stair-a-east",
+      "to": "floor-3-wp-a-east",
+      "distance": 17.91,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-2-stair-b-west-floor-3-stair-b-west",
+      "from": "floor-2-stair-b-west",
+      "to": "floor-3-stair-b-west",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-2-stair-b-junction-floor-3-stair-b-junction",
+      "from": "floor-2-stair-b-junction",
+      "to": "floor-3-stair-b-junction",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-2-stair-a-main-floor-3-stair-a-main",
+      "from": "floor-2-stair-a-main",
+      "to": "floor-3-stair-a-main",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-2-lift-core-floor-3-lift-core",
+      "from": "floor-2-lift-core",
+      "to": "floor-3-lift-core",
+      "distance": 5.0,
+      "type": "lift",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-2-stair-a-east-floor-3-stair-a-east",
+      "from": "floor-2-stair-a-east",
+      "to": "floor-3-stair-a-east",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-3-door-301-floor-3-wp-b-west",
+      "from": "floor-3-door-301",
+      "to": "floor-3-wp-b-west",
+      "distance": 0.46,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-302-floor-3-wp-b-mid",
+      "from": "floor-3-door-302",
+      "to": "floor-3-wp-b-mid",
+      "distance": 0.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-303-floor-3-wp-m-west",
+      "from": "floor-3-door-303",
+      "to": "floor-3-wp-m-west",
+      "distance": 3.83,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-304-floor-3-wp-b-junc",
+      "from": "floor-3-door-304",
+      "to": "floor-3-wp-b-junc",
+      "distance": 2.33,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-305-floor-3-wp-m-mid",
+      "from": "floor-3-door-305",
+      "to": "floor-3-wp-m-mid",
+      "distance": 6.48,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-303-a-floor-3-wp-m-west",
+      "from": "floor-3-door-303-a",
+      "to": "floor-3-wp-m-west",
+      "distance": 3.32,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-306-floor-3-wp-m-mid",
+      "from": "floor-3-door-306",
+      "to": "floor-3-wp-m-mid",
+      "distance": 3.24,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-307-floor-3-wp-m-mid",
+      "from": "floor-3-door-307",
+      "to": "floor-3-wp-m-mid",
+      "distance": 3.23,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-308-floor-3-wp-m-east",
+      "from": "floor-3-door-308",
+      "to": "floor-3-wp-m-east",
+      "distance": 3.28,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-310-floor-3-wp-a-stair",
+      "from": "floor-3-door-310",
+      "to": "floor-3-wp-a-stair",
+      "distance": 3.03,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-311-floor-3-wp-a-west",
+      "from": "floor-3-door-311",
+      "to": "floor-3-wp-a-west",
+      "distance": 1.7,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-312-floor-3-wp-a-west",
+      "from": "floor-3-door-312",
+      "to": "floor-3-wp-a-west",
+      "distance": 6.82,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-313-floor-3-wp-a-mid",
+      "from": "floor-3-door-313",
+      "to": "floor-3-wp-a-mid",
+      "distance": 2.56,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-314-floor-3-wp-a-mid",
+      "from": "floor-3-door-314",
+      "to": "floor-3-wp-a-mid",
+      "distance": 2.56,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-315-floor-3-wp-a-east",
+      "from": "floor-3-door-315",
+      "to": "floor-3-wp-a-east",
+      "distance": 6.32,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-316-floor-3-wp-a-east",
+      "from": "floor-3-door-316",
+      "to": "floor-3-wp-a-east",
+      "distance": 1.84,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-door-317-floor-3-wp-a-east",
+      "from": "floor-3-door-317",
+      "to": "floor-3-wp-a-east",
+      "distance": 0.72,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-b-west-floor-4-wp-b-mid",
+      "from": "floor-4-wp-b-west",
+      "to": "floor-4-wp-b-mid",
+      "distance": 8.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-b-mid-floor-4-wp-b-junc",
+      "from": "floor-4-wp-b-mid",
+      "to": "floor-4-wp-b-junc",
+      "distance": 10.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-b-junc-floor-4-wp-m-west",
+      "from": "floor-4-wp-b-junc",
+      "to": "floor-4-wp-m-west",
+      "distance": 3.99,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-m-west-floor-4-wp-m-mid",
+      "from": "floor-4-wp-m-west",
+      "to": "floor-4-wp-m-mid",
+      "distance": 12.51,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-m-mid-floor-4-wp-m-east",
+      "from": "floor-4-wp-m-mid",
+      "to": "floor-4-wp-m-east",
+      "distance": 13.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-m-east-floor-4-wp-lift",
+      "from": "floor-4-wp-m-east",
+      "to": "floor-4-wp-lift",
+      "distance": 10.95,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-lift-floor-4-wp-a-stair",
+      "from": "floor-4-wp-lift",
+      "to": "floor-4-wp-a-stair",
+      "distance": 7.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-a-stair-floor-4-wp-a-west",
+      "from": "floor-4-wp-a-stair",
+      "to": "floor-4-wp-a-west",
+      "distance": 3.2,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-a-west-floor-4-wp-a-mid",
+      "from": "floor-4-wp-a-west",
+      "to": "floor-4-wp-a-mid",
+      "distance": 14.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-wp-a-mid-floor-4-wp-a-east",
+      "from": "floor-4-wp-a-mid",
+      "to": "floor-4-wp-a-east",
+      "distance": 14.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-stair-b-west-floor-4-wp-b-west",
+      "from": "floor-4-stair-b-west",
+      "to": "floor-4-wp-b-west",
+      "distance": 10.09,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-4-stair-b-junction-floor-4-wp-b-junc",
+      "from": "floor-4-stair-b-junction",
+      "to": "floor-4-wp-b-junc",
+      "distance": 6.04,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-4-stair-a-main-floor-4-wp-a-stair",
+      "from": "floor-4-stair-a-main",
+      "to": "floor-4-wp-a-stair",
+      "distance": 9.85,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-4-lift-core-floor-4-wp-lift",
+      "from": "floor-4-lift-core",
+      "to": "floor-4-wp-lift",
+      "distance": 2.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-stair-a-east-floor-4-wp-a-east",
+      "from": "floor-4-stair-a-east",
+      "to": "floor-4-wp-a-east",
+      "distance": 17.91,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-3-stair-b-west-floor-4-stair-b-west",
+      "from": "floor-3-stair-b-west",
+      "to": "floor-4-stair-b-west",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-3-stair-b-junction-floor-4-stair-b-junction",
+      "from": "floor-3-stair-b-junction",
+      "to": "floor-4-stair-b-junction",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-3-stair-a-main-floor-4-stair-a-main",
+      "from": "floor-3-stair-a-main",
+      "to": "floor-4-stair-a-main",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-3-lift-core-floor-4-lift-core",
+      "from": "floor-3-lift-core",
+      "to": "floor-4-lift-core",
+      "distance": 5.0,
+      "type": "lift",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-3-stair-a-east-floor-4-stair-a-east",
+      "from": "floor-3-stair-a-east",
+      "to": "floor-4-stair-a-east",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-4-door-401-floor-4-wp-b-west",
+      "from": "floor-4-door-401",
+      "to": "floor-4-wp-b-west",
+      "distance": 0.9,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-402-403-floor-4-wp-b-mid",
+      "from": "floor-4-door-402-403",
+      "to": "floor-4-wp-b-mid",
+      "distance": 3.46,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-404-floor-4-wp-b-junc",
+      "from": "floor-4-door-404",
+      "to": "floor-4-wp-b-junc",
+      "distance": 2.33,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-405-floor-4-wp-m-mid",
+      "from": "floor-4-door-405",
+      "to": "floor-4-wp-m-mid",
+      "distance": 6.48,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-403-a-floor-4-wp-m-west",
+      "from": "floor-4-door-403-a",
+      "to": "floor-4-wp-m-west",
+      "distance": 2.78,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-406-a-floor-4-wp-m-mid",
+      "from": "floor-4-door-406-a",
+      "to": "floor-4-wp-m-mid",
+      "distance": 5.4,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-406-b-floor-4-wp-m-mid",
+      "from": "floor-4-door-406-b",
+      "to": "floor-4-wp-m-mid",
+      "distance": 1.62,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-407-floor-4-wp-m-mid",
+      "from": "floor-4-door-407",
+      "to": "floor-4-wp-m-mid",
+      "distance": 3.78,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-408-floor-4-wp-m-east",
+      "from": "floor-4-door-408",
+      "to": "floor-4-wp-m-east",
+      "distance": 3.01,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-410-floor-4-wp-a-stair",
+      "from": "floor-4-door-410",
+      "to": "floor-4-wp-a-stair",
+      "distance": 3.03,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-411-412-floor-4-wp-a-west",
+      "from": "floor-4-door-411-412",
+      "to": "floor-4-wp-a-west",
+      "distance": 4.26,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-413-floor-4-wp-a-mid",
+      "from": "floor-4-door-413",
+      "to": "floor-4-wp-a-mid",
+      "distance": 2.56,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-414-floor-4-wp-a-mid",
+      "from": "floor-4-door-414",
+      "to": "floor-4-wp-a-mid",
+      "distance": 1.92,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-415-floor-4-wp-a-mid",
+      "from": "floor-4-door-415",
+      "to": "floor-4-wp-a-mid",
+      "distance": 6.4,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-416-floor-4-wp-a-east",
+      "from": "floor-4-door-416",
+      "to": "floor-4-wp-a-east",
+      "distance": 3.44,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-door-417-floor-4-wp-a-east",
+      "from": "floor-4-door-417",
+      "to": "floor-4-wp-a-east",
+      "distance": 0.09,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-b-west-floor-5-wp-b-mid",
+      "from": "floor-5-wp-b-west",
+      "to": "floor-5-wp-b-mid",
+      "distance": 8.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-b-mid-floor-5-wp-b-junc",
+      "from": "floor-5-wp-b-mid",
+      "to": "floor-5-wp-b-junc",
+      "distance": 10.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-b-junc-floor-5-wp-m-west",
+      "from": "floor-5-wp-b-junc",
+      "to": "floor-5-wp-m-west",
+      "distance": 3.99,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-m-west-floor-5-wp-m-mid",
+      "from": "floor-5-wp-m-west",
+      "to": "floor-5-wp-m-mid",
+      "distance": 12.51,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-m-mid-floor-5-wp-m-east",
+      "from": "floor-5-wp-m-mid",
+      "to": "floor-5-wp-m-east",
+      "distance": 13.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-m-east-floor-5-wp-lift",
+      "from": "floor-5-wp-m-east",
+      "to": "floor-5-wp-lift",
+      "distance": 10.95,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-lift-floor-5-wp-a-stair",
+      "from": "floor-5-wp-lift",
+      "to": "floor-5-wp-a-stair",
+      "distance": 7.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-a-stair-floor-5-wp-a-west",
+      "from": "floor-5-wp-a-stair",
+      "to": "floor-5-wp-a-west",
+      "distance": 3.2,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-a-west-floor-5-wp-a-mid",
+      "from": "floor-5-wp-a-west",
+      "to": "floor-5-wp-a-mid",
+      "distance": 14.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-wp-a-mid-floor-5-wp-a-east",
+      "from": "floor-5-wp-a-mid",
+      "to": "floor-5-wp-a-east",
+      "distance": 14.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-stair-b-west-floor-5-wp-b-west",
+      "from": "floor-5-stair-b-west",
+      "to": "floor-5-wp-b-west",
+      "distance": 10.09,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-5-stair-b-junction-floor-5-wp-b-junc",
+      "from": "floor-5-stair-b-junction",
+      "to": "floor-5-wp-b-junc",
+      "distance": 6.04,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-5-stair-a-main-floor-5-wp-a-stair",
+      "from": "floor-5-stair-a-main",
+      "to": "floor-5-wp-a-stair",
+      "distance": 9.85,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-5-lift-core-floor-5-wp-lift",
+      "from": "floor-5-lift-core",
+      "to": "floor-5-wp-lift",
+      "distance": 2.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-stair-a-east-floor-5-wp-a-east",
+      "from": "floor-5-stair-a-east",
+      "to": "floor-5-wp-a-east",
+      "distance": 17.91,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-4-stair-b-west-floor-5-stair-b-west",
+      "from": "floor-4-stair-b-west",
+      "to": "floor-5-stair-b-west",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-4-stair-b-junction-floor-5-stair-b-junction",
+      "from": "floor-4-stair-b-junction",
+      "to": "floor-5-stair-b-junction",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-4-stair-a-main-floor-5-stair-a-main",
+      "from": "floor-4-stair-a-main",
+      "to": "floor-5-stair-a-main",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-4-lift-core-floor-5-lift-core",
+      "from": "floor-4-lift-core",
+      "to": "floor-5-lift-core",
+      "distance": 5.0,
+      "type": "lift",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-4-stair-a-east-floor-5-stair-a-east",
+      "from": "floor-4-stair-a-east",
+      "to": "floor-5-stair-a-east",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-5-door-507-floor-5-wp-b-west",
+      "from": "floor-5-door-507",
+      "to": "floor-5-wp-b-west",
+      "distance": 0.46,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-502-floor-5-wp-b-mid",
+      "from": "floor-5-door-502",
+      "to": "floor-5-wp-b-mid",
+      "distance": 0.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-503-floor-5-wp-m-west",
+      "from": "floor-5-door-503",
+      "to": "floor-5-wp-m-west",
+      "distance": 3.83,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-504-floor-5-wp-b-junc",
+      "from": "floor-5-door-504",
+      "to": "floor-5-wp-b-junc",
+      "distance": 6.21,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-505-floor-5-wp-m-west",
+      "from": "floor-5-door-505",
+      "to": "floor-5-wp-m-west",
+      "distance": 3.32,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-506-floor-5-wp-m-mid",
+      "from": "floor-5-door-506",
+      "to": "floor-5-wp-m-mid",
+      "distance": 3.24,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-501-floor-5-wp-m-mid",
+      "from": "floor-5-door-501",
+      "to": "floor-5-wp-m-mid",
+      "distance": 3.23,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-508-floor-5-wp-m-east",
+      "from": "floor-5-door-508",
+      "to": "floor-5-wp-m-east",
+      "distance": 3.28,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-509-floor-5-wp-a-stair",
+      "from": "floor-5-door-509",
+      "to": "floor-5-wp-a-stair",
+      "distance": 3.03,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-510-floor-5-wp-a-west",
+      "from": "floor-5-door-510",
+      "to": "floor-5-wp-a-west",
+      "distance": 2.02,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-511-floor-5-wp-a-mid",
+      "from": "floor-5-door-511",
+      "to": "floor-5-wp-a-mid",
+      "distance": 7.04,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-512-floor-5-wp-a-mid",
+      "from": "floor-5-door-512",
+      "to": "floor-5-wp-a-mid",
+      "distance": 1.6,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-513-floor-5-wp-a-mid",
+      "from": "floor-5-door-513",
+      "to": "floor-5-wp-a-mid",
+      "distance": 3.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-514-floor-5-wp-a-east",
+      "from": "floor-5-door-514",
+      "to": "floor-5-wp-a-east",
+      "distance": 6.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-515-floor-5-wp-a-east",
+      "from": "floor-5-door-515",
+      "to": "floor-5-wp-a-east",
+      "distance": 2.48,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-door-516-floor-5-wp-a-east",
+      "from": "floor-5-door-516",
+      "to": "floor-5-wp-a-east",
+      "distance": 0.4,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-b-west-floor-6-wp-b-mid",
+      "from": "floor-6-wp-b-west",
+      "to": "floor-6-wp-b-mid",
+      "distance": 8.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-b-mid-floor-6-wp-b-junc",
+      "from": "floor-6-wp-b-mid",
+      "to": "floor-6-wp-b-junc",
+      "distance": 10.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-b-junc-floor-6-wp-m-west",
+      "from": "floor-6-wp-b-junc",
+      "to": "floor-6-wp-m-west",
+      "distance": 3.99,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-m-west-floor-6-wp-m-mid",
+      "from": "floor-6-wp-m-west",
+      "to": "floor-6-wp-m-mid",
+      "distance": 12.51,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-m-mid-floor-6-wp-m-east",
+      "from": "floor-6-wp-m-mid",
+      "to": "floor-6-wp-m-east",
+      "distance": 13.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-m-east-floor-6-wp-lift",
+      "from": "floor-6-wp-m-east",
+      "to": "floor-6-wp-lift",
+      "distance": 10.95,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-lift-floor-6-wp-a-stair",
+      "from": "floor-6-wp-lift",
+      "to": "floor-6-wp-a-stair",
+      "distance": 7.52,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-a-stair-floor-6-wp-a-west",
+      "from": "floor-6-wp-a-stair",
+      "to": "floor-6-wp-a-west",
+      "distance": 3.2,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-a-west-floor-6-wp-a-mid",
+      "from": "floor-6-wp-a-west",
+      "to": "floor-6-wp-a-mid",
+      "distance": 14.5,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-wp-a-mid-floor-6-wp-a-east",
+      "from": "floor-6-wp-a-mid",
+      "to": "floor-6-wp-a-east",
+      "distance": 14.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-stair-b-west-floor-6-wp-b-west",
+      "from": "floor-6-stair-b-west",
+      "to": "floor-6-wp-b-west",
+      "distance": 10.09,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-6-stair-b-junction-floor-6-wp-b-junc",
+      "from": "floor-6-stair-b-junction",
+      "to": "floor-6-wp-b-junc",
+      "distance": 6.04,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-6-stair-a-main-floor-6-wp-a-stair",
+      "from": "floor-6-stair-a-main",
+      "to": "floor-6-wp-a-stair",
+      "distance": 9.85,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-6-lift-core-floor-6-wp-lift",
+      "from": "floor-6-lift-core",
+      "to": "floor-6-wp-lift",
+      "distance": 2.0,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-stair-a-east-floor-6-wp-a-east",
+      "from": "floor-6-stair-a-east",
+      "to": "floor-6-wp-a-east",
+      "distance": 17.91,
+      "type": "corridor",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-5-stair-b-west-floor-6-stair-b-west",
+      "from": "floor-5-stair-b-west",
+      "to": "floor-6-stair-b-west",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-5-stair-b-junction-floor-6-stair-b-junction",
+      "from": "floor-5-stair-b-junction",
+      "to": "floor-6-stair-b-junction",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-5-stair-a-main-floor-6-stair-a-main",
+      "from": "floor-5-stair-a-main",
+      "to": "floor-6-stair-a-main",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-5-lift-core-floor-6-lift-core",
+      "from": "floor-5-lift-core",
+      "to": "floor-6-lift-core",
+      "distance": 5.0,
+      "type": "lift",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-5-stair-a-east-floor-6-stair-a-east",
+      "from": "floor-5-stair-a-east",
+      "to": "floor-6-stair-a-east",
+      "distance": 7.2,
+      "type": "stair",
+      "accessible": false
+    },
+    {
+      "id": "e-floor-6-door-601-floor-6-wp-b-west",
+      "from": "floor-6-door-601",
+      "to": "floor-6-wp-b-west",
+      "distance": 1.34,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-602-floor-6-wp-b-mid",
+      "from": "floor-6-door-602",
+      "to": "floor-6-wp-b-mid",
+      "distance": 3.68,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-603-604-floor-6-wp-b-junc",
+      "from": "floor-6-door-603-604",
+      "to": "floor-6-wp-b-junc",
+      "distance": 5.95,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-602-a-floor-6-wp-m-west",
+      "from": "floor-6-door-602-a",
+      "to": "floor-6-wp-m-west",
+      "distance": 2.24,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-605-floor-6-wp-m-mid",
+      "from": "floor-6-door-605",
+      "to": "floor-6-wp-m-mid",
+      "distance": 6.22,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-606-floor-6-wp-m-mid",
+      "from": "floor-6-door-606",
+      "to": "floor-6-wp-m-mid",
+      "distance": 2.7,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-607-floor-6-wp-m-mid",
+      "from": "floor-6-door-607",
+      "to": "floor-6-wp-m-mid",
+      "distance": 1.08,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-608-floor-6-wp-m-mid",
+      "from": "floor-6-door-608",
+      "to": "floor-6-wp-m-mid",
+      "distance": 4.85,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-609-floor-6-wp-m-east",
+      "from": "floor-6-door-609",
+      "to": "floor-6-wp-m-east",
+      "distance": 3.01,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-611-floor-6-wp-a-stair",
+      "from": "floor-6-door-611",
+      "to": "floor-6-wp-a-stair",
+      "distance": 3.03,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-612-floor-6-wp-a-west",
+      "from": "floor-6-door-612",
+      "to": "floor-6-wp-a-west",
+      "distance": 4.26,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-613-floor-6-wp-a-mid",
+      "from": "floor-6-door-613",
+      "to": "floor-6-wp-a-mid",
+      "distance": 2.56,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-614-floor-6-wp-a-mid",
+      "from": "floor-6-door-614",
+      "to": "floor-6-wp-a-mid",
+      "distance": 2.56,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-615-floor-6-wp-a-east",
+      "from": "floor-6-door-615",
+      "to": "floor-6-wp-a-east",
+      "distance": 6.96,
+      "type": "corridor",
+      "accessible": true
+    },
+    {
+      "id": "e-floor-6-door-616-floor-6-wp-a-east",
+      "from": "floor-6-door-616",
+      "to": "floor-6-wp-a-east",
+      "distance": 1.52,
+      "type": "corridor",
+      "accessible": true
+    }
+  ]
+}

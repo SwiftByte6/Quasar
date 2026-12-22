@@ -1,0 +1,44 @@
+[
+  {
+    "id": "painted_wooden_bench",
+    "path": "/models/props/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+    "sizeKB": 1943,
+    "source": "https://polyhaven.com/a/painted_wooden_bench",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "id": "street_lamp_01",
+    "path": "/models/props/street_lamp_01/street_lamp_01_1k.gltf",
+    "sizeKB": 2115,
+    "source": "https://polyhaven.com/a/street_lamp_01",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "id": "potted_plant_02",
+    "path": "/models/props/potted_plant_02/potted_plant_02_1k.gltf",
+    "sizeKB": 2572,
+    "source": "https://polyhaven.com/a/potted_plant_02",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "id": "planter_pot_clay",
+    "path": "/models/props/planter_pot_clay/planter_pot_clay_1k.gltf",
+    "sizeKB": 1755,
+    "source": "https://polyhaven.com/a/planter_pot_clay",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "id": "fire_hydrant",
+    "path": "/models/props/fire_hydrant/fire_hydrant_1k.gltf",
+    "sizeKB": 5392,
+    "source": "https://polyhaven.com/a/fire_hydrant",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  },
+  {
+    "id": "shrub_02",
+    "path": "/models/props/shrub_02/shrub_02_1k.gltf",
+    "sizeKB": 1920,
+    "source": "https://polyhaven.com/a/shrub_02",
+    "license": "CC0 1.0 Universal (Public Domain)"
+  }
+]

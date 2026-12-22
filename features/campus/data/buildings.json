@@ -1,0 +1,151 @@
+[
+  {
+    "id": "vppcoe-main",
+    "name": "Vasantdada Patil Pratishthan's College of Engineering & Visual Arts",
+    "shortName": "VPPCOE&VA",
+    "address": "Eastern Express Highway, Padmabhushan Vasantdada Patil Marg, Sion, Mumbai \u2013 400022",
+    "totalAreaSqm": 8934.49,
+    "floorCount": 7,
+    "floorHeight": 3.6,
+    "wings": [
+      "A-Wing",
+      "B-Wing",
+      "Connecting Wing"
+    ],
+    "footprint": {
+      "bWing": {
+        "x": -29.5,
+        "z": 13.5,
+        "w": 22.0,
+        "d": 9.2,
+        "rotY": 0.0,
+        "corridorSide": "north"
+      },
+      "midOrigin": [
+        -22.0,
+        4.0
+      ],
+      "midAngle": -0.5410520681182421,
+      "midNorth": {
+        "origin": [
+          -22.0,
+          4.0
+        ],
+        "uStart": 0.0,
+        "uLen": 27.0,
+        "vCenter": -4.6,
+        "d": 8.6,
+        "angle": -0.5410520681182421
+      },
+      "midCorridor": {
+        "origin": [
+          -22.0,
+          4.0
+        ],
+        "uStart": -1.5,
+        "uLen": 31.0,
+        "vCenter": 0.9,
+        "d": 2.3,
+        "angle": -0.5410520681182421
+      },
+      "midSouthOrigin": [
+        -14.5,
+        16.0
+      ],
+      "midSouth": {
+        "origin": [
+          -14.5,
+          16.0
+        ],
+        "uStart": 0.0,
+        "uLen": 13.5,
+        "vCenter": -3.2,
+        "d": 7.6,
+        "angle": -0.5410520681182421
+      },
+      "aWingRooms": {
+        "x": 27.5,
+        "z": -1.0,
+        "w": 32.0,
+        "d": 11.8,
+        "rotY": 0.0
+      },
+      "aWingCorridor": {
+        "x": 27.5,
+        "z": 6.05,
+        "w": 32.0,
+        "d": 2.3,
+        "rotY": 0.0
+      },
+      "coreHub": {
+        "x": 6.8,
+        "z": -1.8,
+        "w": 11.5,
+        "d": 11.0,
+        "rotY": 0.0
+      }
+    },
+    "verticalConnectors": [
+      {
+        "id": "stair-b-west",
+        "type": "stair",
+        "label": "B-Wing West Staircase",
+        "x": -27.2,
+        "z": 5.2,
+        "w": 3.4,
+        "d": 4.4,
+        "rotY": 0.5410520681182421,
+        "accessible": false,
+        "evidence": "PDF-P7..P13"
+      },
+      {
+        "id": "stair-b-junction",
+        "type": "stair",
+        "label": "B-Wing Junction Staircase",
+        "x": -16.8,
+        "z": 13.4,
+        "w": 3.4,
+        "d": 4.8,
+        "rotY": 0.0,
+        "accessible": false,
+        "evidence": "PDF-P7..P13"
+      },
+      {
+        "id": "stair-a-main",
+        "type": "stair",
+        "label": "A-Wing Main Staircase",
+        "x": 9.8,
+        "z": -3.8,
+        "w": 3.8,
+        "d": 5.2,
+        "rotY": 0.0,
+        "accessible": false,
+        "evidence": "PDF-P7..P13"
+      },
+      {
+        "id": "lift-core",
+        "type": "lift",
+        "label": "Main Elevators (2 Lifts)",
+        "x": 3.6,
+        "z": -0.2,
+        "w": 3.4,
+        "d": 2.8,
+        "rotY": 0.5410520681182421,
+        "accessible": true,
+        "evidence": "PDF-P7..P13"
+      },
+      {
+        "id": "stair-a-east",
+        "type": "stair",
+        "label": "A-Wing East MS Staircase",
+        "x": 31.8,
+        "z": -9.0,
+        "w": 3.4,
+        "d": 3.8,
+        "rotY": 0.0,
+        "accessible": false,
+        "evidence": "PDF-P13 (secondary/external)"
+      }
+    ]
+  }
+]

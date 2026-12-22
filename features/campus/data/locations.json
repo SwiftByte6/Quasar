@@ -1,0 +1,3110 @@
+[
+  {
+    "id": "main-entrance",
+    "roomNumber": "GATE",
+    "name": "Main Entrance (A-Wing Porch)",
+    "type": "Entrance",
+    "floorId": "ground",
+    "wing": "A",
+    "areaSqm": 0,
+    "nodeId": "main-entrance",
+    "position": [
+      33.5,
+      0.0,
+      8.2
+    ],
+    "doorPosition": [
+      33.5,
+      0.0,
+      7.2
+    ],
+    "size": [
+      4.0,
+      2.0
+    ],
+    "rotY": 0.0,
+    "description": "Primary student entrance under the blue canopy facing the campus lawn.",
+    "evidence": "PHOTO-1, PHOTO-2",
+    "isVirtual": true
+  },
+  {
+    "id": "room-001",
+    "roomNumber": "001",
+    "name": "Workshop",
+    "type": "Workshop",
+    "floorId": "ground",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 200.0,
+    "nodeId": "ground-door-001",
+    "position": [
+      -29.5,
+      0.0,
+      13.5
+    ],
+    "doorPosition": [
+      -29.5,
+      0.0,
+      8.85
+    ],
+    "size": [
+      19.65,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Workshop (200.0 sq.m) located in Wing B on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-003",
+    "roomNumber": "003",
+    "name": "Exam Section",
+    "type": "Admin",
+    "floorId": "ground",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 48.0,
+    "nodeId": "ground-door-003",
+    "position": [
+      -12.91,
+      0.0,
+      11.31
+    ],
+    "doorPosition": [
+      -14.89,
+      0.0,
+      8.01
+    ],
+    "size": [
+      6.87,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "Exam Section (48.0 sq.m) located in Wing B on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-004",
+    "roomNumber": "004",
+    "name": "Tutorial Room",
+    "type": "Tutorial",
+    "floorId": "ground",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 33.0,
+    "nodeId": "ground-door-004",
+    "position": [
+      -7.35,
+      0.0,
+      7.97
+    ],
+    "doorPosition": [
+      -9.34,
+      0.0,
+      4.67
+    ],
+    "size": [
+      5.79,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "Tutorial Room (33.0 sq.m) located in Wing B on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-002",
+    "roomNumber": "002",
+    "name": "Central Stores",
+    "type": "Admin",
+    "floorId": "ground",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 30.0,
+    "nodeId": "ground-door-002",
+    "position": [
+      -21.13,
+      0.0,
+      -1.89
+    ],
+    "doorPosition": [
+      -18.89,
+      0.0,
+      1.84
+    ],
+    "size": [
+      4.71,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Central Stores (30.0 sq.m) located in Wing B on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-005",
+    "roomNumber": "005",
+    "name": "Laboratory 005",
+    "type": "Laboratory",
+    "floorId": "ground",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 84.0,
+    "nodeId": "ground-door-005",
+    "position": [
+      -16.04,
+      0.0,
+      -4.95
+    ],
+    "doorPosition": [
+      -13.8,
+      0.0,
+      -1.22
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 005 (84.0 sq.m) located in Wing B on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-006-a",
+    "roomNumber": "006-A",
+    "name": "Language Lab",
+    "type": "Laboratory",
+    "floorId": "ground",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 35.0,
+    "nodeId": "ground-door-006-a",
+    "position": [
+      -11.41,
+      0.0,
+      -7.73
+    ],
+    "doorPosition": [
+      -9.17,
+      0.0,
+      -4.0
+    ],
+    "size": [
+      4.17,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Language Lab (35.0 sq.m) located in Wing B on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-006-b",
+    "roomNumber": "006-B",
+    "name": "Canteen & Kitchen",
+    "type": "Amenity",
+    "floorId": "ground",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 133.0,
+    "nodeId": "ground-door-006-b",
+    "position": [
+      -5.39,
+      0.0,
+      -11.35
+    ],
+    "doorPosition": [
+      -3.15,
+      0.0,
+      -7.62
+    ],
+    "size": [
+      9.03,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Canteen & Kitchen (133.0 sq.m) located in Wing B on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-009-a",
+    "roomNumber": "009-A",
+    "name": "Boys Common Room",
+    "type": "Amenity",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "core",
+    "areaSqm": 34.0,
+    "nodeId": "ground-door-009-a",
+    "position": [
+      5.3,
+      0.0,
+      -5.0
+    ],
+    "doorPosition": [
+      5.3,
+      0.0,
+      -2.5
+    ],
+    "size": [
+      6.2,
+      4.8
+    ],
+    "rotY": 0.0,
+    "description": "Boys Common Room (34.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-010",
+    "roomNumber": "010",
+    "name": "Principal Office & PA",
+    "type": "Admin",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 40.0,
+    "nodeId": "ground-door-010",
+    "position": [
+      14.7,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      14.7,
+      0.0,
+      4.95
+    ],
+    "size": [
+      5.61,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Principal Office & PA (40.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-011",
+    "roomNumber": "011",
+    "name": "Admin Cabin",
+    "type": "Admin",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 22.0,
+    "nodeId": "ground-door-011",
+    "position": [
+      19.18,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      19.18,
+      0.0,
+      4.95
+    ],
+    "size": [
+      3.37,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Admin Cabin (22.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-012",
+    "roomNumber": "012",
+    "name": "Administration Office",
+    "type": "Admin",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 26.0,
+    "nodeId": "ground-door-012",
+    "position": [
+      22.7,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      22.7,
+      0.0,
+      4.95
+    ],
+    "size": [
+      3.37,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Administration Office (26.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-013",
+    "roomNumber": "013",
+    "name": "Registrar Cabin",
+    "type": "Admin",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 20.0,
+    "nodeId": "ground-door-013",
+    "position": [
+      25.9,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      25.9,
+      0.0,
+      4.95
+    ],
+    "size": [
+      3.05,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Registrar Cabin (20.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-014",
+    "roomNumber": "014",
+    "name": "Accounts Office",
+    "type": "Admin",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 25.0,
+    "nodeId": "ground-door-014",
+    "position": [
+      29.1,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      29.1,
+      0.0,
+      4.95
+    ],
+    "size": [
+      3.05,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Accounts Office (25.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-015",
+    "roomNumber": "015",
+    "name": "Board Room",
+    "type": "Admin",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 50.0,
+    "nodeId": "ground-door-015",
+    "position": [
+      32.3,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      32.3,
+      0.0,
+      4.95
+    ],
+    "size": [
+      3.69,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Board Room (50.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-016",
+    "roomNumber": "016",
+    "name": "Reception & Waiting Area",
+    "type": "Entrance",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 32.0,
+    "nodeId": "ground-door-016",
+    "position": [
+      35.5,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      35.5,
+      0.0,
+      4.95
+    ],
+    "size": [
+      3.05,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Reception & Waiting Area (32.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-018",
+    "roomNumber": "018",
+    "name": "First Aid Room",
+    "type": "Amenity",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 10.0,
+    "nodeId": "ground-door-018",
+    "position": [
+      37.74,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      37.74,
+      0.0,
+      4.95
+    ],
+    "size": [
+      2.4,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "First Aid Room (10.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-019",
+    "roomNumber": "019",
+    "name": "Computer Centre",
+    "type": "Laboratory",
+    "floorId": "ground",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 152.0,
+    "nodeId": "ground-door-019",
+    "position": [
+      40.94,
+      0.0,
+      -1.0
+    ],
+    "doorPosition": [
+      40.94,
+      0.0,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Computer Centre (152.0 sq.m) located in Wing A on the Ground Floor.",
+    "evidence": "PDF-P7"
+  },
+  {
+    "id": "room-101",
+    "roomNumber": "101",
+    "name": "Laboratory 101",
+    "type": "Laboratory",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 66.0,
+    "nodeId": "floor-1-door-101",
+    "position": [
+      -36.54,
+      3.6,
+      13.5
+    ],
+    "doorPosition": [
+      -36.54,
+      3.6,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 101 (66.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-102",
+    "roomNumber": "102",
+    "name": "Laboratory 102",
+    "type": "Laboratory",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 66.0,
+    "nodeId": "floor-1-door-102",
+    "position": [
+      -29.5,
+      3.6,
+      13.5
+    ],
+    "doorPosition": [
+      -29.5,
+      3.6,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 102 (66.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-103",
+    "roomNumber": "103",
+    "name": "Laboratory 103",
+    "type": "Laboratory",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 69.0,
+    "nodeId": "floor-1-door-103",
+    "position": [
+      -22.46,
+      3.6,
+      13.5
+    ],
+    "doorPosition": [
+      -22.46,
+      3.6,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 103 (69.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-104",
+    "roomNumber": "104",
+    "name": "HOD & Dept. Office",
+    "type": "Admin",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 20.0,
+    "nodeId": "floor-1-door-104",
+    "position": [
+      -13.6,
+      3.6,
+      11.73
+    ],
+    "doorPosition": [
+      -15.59,
+      3.6,
+      8.43
+    ],
+    "size": [
+      4.71,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "HOD & Dept. Office (20.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-105",
+    "roomNumber": "105",
+    "name": "Laboratory 105",
+    "type": "Laboratory",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 66.0,
+    "nodeId": "floor-1-door-105",
+    "position": [
+      -8.28,
+      3.6,
+      8.53
+    ],
+    "doorPosition": [
+      -10.26,
+      3.6,
+      5.23
+    ],
+    "size": [
+      7.68,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 105 (66.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-106",
+    "roomNumber": "106",
+    "name": "Faculty Room 106",
+    "type": "Admin",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 20.0,
+    "nodeId": "floor-1-door-106",
+    "position": [
+      -21.13,
+      3.6,
+      -1.89
+    ],
+    "doorPosition": [
+      -18.89,
+      3.6,
+      1.84
+    ],
+    "size": [
+      4.17,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Faculty Room 106 (20.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-106-a",
+    "roomNumber": "106-A",
+    "name": "Server / Maintenance Room",
+    "type": "Admin",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 12.0,
+    "nodeId": "floor-1-door-106-a",
+    "position": [
+      -18.12,
+      3.6,
+      -3.7
+    ],
+    "doorPosition": [
+      -15.88,
+      3.6,
+      0.03
+    ],
+    "size": [
+      2.8,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Server / Maintenance Room (12.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-107",
+    "roomNumber": "107",
+    "name": "Laboratory 107",
+    "type": "Laboratory",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-1-door-107",
+    "position": [
+      -14.19,
+      3.6,
+      -6.06
+    ],
+    "doorPosition": [
+      -11.95,
+      3.6,
+      -2.33
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 107 (69.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-108",
+    "roomNumber": "108",
+    "name": "Laboratory 108",
+    "type": "Laboratory",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-1-door-108",
+    "position": [
+      -8.86,
+      3.6,
+      -9.26
+    ],
+    "doorPosition": [
+      -6.62,
+      3.6,
+      -5.53
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 108 (69.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-109",
+    "roomNumber": "109",
+    "name": "Laboratory 109",
+    "type": "Laboratory",
+    "floorId": "floor-1",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 70.0,
+    "nodeId": "floor-1-door-109",
+    "position": [
+      -3.77,
+      3.6,
+      -12.32
+    ],
+    "doorPosition": [
+      -1.53,
+      3.6,
+      -8.59
+    ],
+    "size": [
+      5.79,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 109 (70.0 sq.m) located in Wing B on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-111",
+    "roomNumber": "111",
+    "name": "Faculty Room 111",
+    "type": "Admin",
+    "floorId": "floor-1",
+    "wing": "A",
+    "zone": "core",
+    "areaSqm": 45.0,
+    "nodeId": "floor-1-door-111",
+    "position": [
+      5.6,
+      3.6,
+      -0.2
+    ],
+    "doorPosition": [
+      5.6,
+      3.6,
+      2.3
+    ],
+    "size": [
+      6.2,
+      4.8
+    ],
+    "rotY": 0.0,
+    "description": "Faculty Room 111 (45.0 sq.m) located in Wing A on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-112",
+    "roomNumber": "112",
+    "name": "Laboratory 112",
+    "type": "Laboratory",
+    "floorId": "floor-1",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-1-door-112",
+    "position": [
+      17.26,
+      3.6,
+      -1.0
+    ],
+    "doorPosition": [
+      17.26,
+      3.6,
+      4.95
+    ],
+    "size": [
+      9.45,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 112 (66.0 sq.m) located in Wing A on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-113",
+    "roomNumber": "113",
+    "name": "Library & Reading Room",
+    "type": "Library",
+    "floorId": "floor-1",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 404.0,
+    "nodeId": "floor-1-door-113",
+    "position": [
+      32.94,
+      3.6,
+      -1.0
+    ],
+    "doorPosition": [
+      32.94,
+      3.6,
+      4.95
+    ],
+    "size": [
+      20.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Library & Reading Room (404.0 sq.m) located in Wing A on the First Floor.",
+    "evidence": "PDF-P8"
+  },
+  {
+    "id": "room-201",
+    "roomNumber": "201",
+    "name": "Laboratory 201",
+    "type": "Laboratory",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 66.0,
+    "nodeId": "floor-2-door-201",
+    "position": [
+      -36.54,
+      7.2,
+      13.5
+    ],
+    "doorPosition": [
+      -36.54,
+      7.2,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 201 (66.0 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-202",
+    "roomNumber": "202",
+    "name": "Classroom 202",
+    "type": "Classroom",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 67.0,
+    "nodeId": "floor-2-door-202",
+    "position": [
+      -29.5,
+      7.2,
+      13.5
+    ],
+    "doorPosition": [
+      -29.5,
+      7.2,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 202 (67.0 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-203",
+    "roomNumber": "203",
+    "name": "Classroom 203",
+    "type": "Classroom",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 67.0,
+    "nodeId": "floor-2-door-203",
+    "position": [
+      -22.46,
+      7.2,
+      13.5
+    ],
+    "doorPosition": [
+      -22.46,
+      7.2,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 203 (67.0 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-204",
+    "roomNumber": "204",
+    "name": "HOD & Dept. Office",
+    "type": "Admin",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 20.0,
+    "nodeId": "floor-2-door-204",
+    "position": [
+      -13.6,
+      7.2,
+      11.73
+    ],
+    "doorPosition": [
+      -15.59,
+      7.2,
+      8.43
+    ],
+    "size": [
+      4.71,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "HOD & Dept. Office (20.0 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-205",
+    "roomNumber": "205",
+    "name": "Laboratory 205",
+    "type": "Laboratory",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 66.0,
+    "nodeId": "floor-2-door-205",
+    "position": [
+      -8.28,
+      7.2,
+      8.53
+    ],
+    "doorPosition": [
+      -10.26,
+      7.2,
+      5.23
+    ],
+    "size": [
+      7.68,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 205 (66.0 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-203-a",
+    "roomNumber": "203-A",
+    "name": "Faculty / Girls Common",
+    "type": "Admin",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 39.3,
+    "nodeId": "floor-2-door-203-a",
+    "position": [
+      -20.67,
+      7.2,
+      -2.17
+    ],
+    "doorPosition": [
+      -18.43,
+      7.2,
+      1.56
+    ],
+    "size": [
+      5.25,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Faculty / Girls Common (39.3 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-206",
+    "roomNumber": "206",
+    "name": "Mechanics Laboratory",
+    "type": "Laboratory",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-2-door-206",
+    "position": [
+      -15.57,
+      7.2,
+      -5.23
+    ],
+    "doorPosition": [
+      -13.33,
+      7.2,
+      -1.5
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Mechanics Laboratory (69.0 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-207",
+    "roomNumber": "207",
+    "name": "Physics Laboratory",
+    "type": "Laboratory",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-2-door-207",
+    "position": [
+      -10.02,
+      7.2,
+      -8.56
+    ],
+    "doorPosition": [
+      -7.78,
+      7.2,
+      -4.84
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Physics Laboratory (69.0 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-208",
+    "roomNumber": "208",
+    "name": "Classroom 208",
+    "type": "Classroom",
+    "floorId": "floor-2",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-2-door-208",
+    "position": [
+      -4.47,
+      7.2,
+      -11.9
+    ],
+    "doorPosition": [
+      -2.23,
+      7.2,
+      -8.17
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Classroom 208 (69.0 sq.m) located in Wing B on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-210",
+    "roomNumber": "210",
+    "name": "Faculty Room 210",
+    "type": "Admin",
+    "floorId": "floor-2",
+    "wing": "A",
+    "zone": "core",
+    "areaSqm": 45.0,
+    "nodeId": "floor-2-door-210",
+    "position": [
+      5.6,
+      7.2,
+      -0.2
+    ],
+    "doorPosition": [
+      5.6,
+      7.2,
+      2.3
+    ],
+    "size": [
+      6.2,
+      4.8
+    ],
+    "rotY": 0.0,
+    "description": "Faculty Room 210 (45.0 sq.m) located in Wing A on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-211",
+    "roomNumber": "211",
+    "name": "Classroom 211",
+    "type": "Classroom",
+    "floorId": "floor-2",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-2-door-211",
+    "position": [
+      14.7,
+      7.2,
+      -1.0
+    ],
+    "doorPosition": [
+      14.7,
+      7.2,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 211 (66.0 sq.m) located in Wing A on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-212",
+    "roomNumber": "212",
+    "name": "Classroom 212",
+    "type": "Classroom",
+    "floorId": "floor-2",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 67.0,
+    "nodeId": "floor-2-door-212",
+    "position": [
+      19.82,
+      7.2,
+      -1.0
+    ],
+    "doorPosition": [
+      19.82,
+      7.2,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 212 (67.0 sq.m) located in Wing A on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-213",
+    "roomNumber": "213",
+    "name": "Classroom 213",
+    "type": "Classroom",
+    "floorId": "floor-2",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-2-door-213",
+    "position": [
+      24.94,
+      7.2,
+      -1.0
+    ],
+    "doorPosition": [
+      24.94,
+      7.2,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 213 (66.0 sq.m) located in Wing A on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-214",
+    "roomNumber": "214",
+    "name": "Classroom 214",
+    "type": "Classroom",
+    "floorId": "floor-2",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-2-door-214",
+    "position": [
+      30.06,
+      7.2,
+      -1.0
+    ],
+    "doorPosition": [
+      30.06,
+      7.2,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 214 (66.0 sq.m) located in Wing A on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-215",
+    "roomNumber": "215",
+    "name": "Placement Office",
+    "type": "Admin",
+    "floorId": "floor-2",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 54.0,
+    "nodeId": "floor-2-door-215",
+    "position": [
+      34.54,
+      7.2,
+      -1.0
+    ],
+    "doorPosition": [
+      34.54,
+      7.2,
+      4.95
+    ],
+    "size": [
+      3.69,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Placement Office (54.0 sq.m) located in Wing A on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-216",
+    "roomNumber": "216",
+    "name": "Seminar Hall",
+    "type": "Seminar",
+    "floorId": "floor-2",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 146.0,
+    "nodeId": "floor-2-door-216",
+    "position": [
+      39.98,
+      7.2,
+      -1.0
+    ],
+    "doorPosition": [
+      39.98,
+      7.2,
+      4.95
+    ],
+    "size": [
+      6.89,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Seminar Hall (146.0 sq.m) located in Wing A on the Second Floor.",
+    "evidence": "PDF-P9"
+  },
+  {
+    "id": "room-301",
+    "roomNumber": "301",
+    "name": "Laboratory 301",
+    "type": "Laboratory",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 66.0,
+    "nodeId": "floor-3-door-301",
+    "position": [
+      -36.54,
+      10.8,
+      13.5
+    ],
+    "doorPosition": [
+      -36.54,
+      10.8,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 301 (66.0 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-302",
+    "roomNumber": "302",
+    "name": "Laboratory 302",
+    "type": "Laboratory",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 67.0,
+    "nodeId": "floor-3-door-302",
+    "position": [
+      -29.5,
+      10.8,
+      13.5
+    ],
+    "doorPosition": [
+      -29.5,
+      10.8,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 302 (67.0 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-303",
+    "roomNumber": "303",
+    "name": "Laboratory 303",
+    "type": "Laboratory",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 66.0,
+    "nodeId": "floor-3-door-303",
+    "position": [
+      -22.46,
+      10.8,
+      13.5
+    ],
+    "doorPosition": [
+      -22.46,
+      10.8,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 303 (66.0 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-304",
+    "roomNumber": "304",
+    "name": "HOD & Dept. Office",
+    "type": "Admin",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 20.0,
+    "nodeId": "floor-3-door-304",
+    "position": [
+      -13.6,
+      10.8,
+      11.73
+    ],
+    "doorPosition": [
+      -15.59,
+      10.8,
+      8.43
+    ],
+    "size": [
+      4.71,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "HOD & Dept. Office (20.0 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-305",
+    "roomNumber": "305",
+    "name": "Laboratory 305",
+    "type": "Laboratory",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 66.0,
+    "nodeId": "floor-3-door-305",
+    "position": [
+      -8.28,
+      10.8,
+      8.53
+    ],
+    "doorPosition": [
+      -10.26,
+      10.8,
+      5.23
+    ],
+    "size": [
+      7.68,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 305 (66.0 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-303-a",
+    "roomNumber": "303-A",
+    "name": "Tutorial Room 303-A",
+    "type": "Tutorial",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 37.6,
+    "nodeId": "floor-3-door-303-a",
+    "position": [
+      -20.67,
+      10.8,
+      -2.17
+    ],
+    "doorPosition": [
+      -18.43,
+      10.8,
+      1.56
+    ],
+    "size": [
+      5.25,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Tutorial Room 303-A (37.6 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-306",
+    "roomNumber": "306",
+    "name": "Laboratory 306",
+    "type": "Laboratory",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-3-door-306",
+    "position": [
+      -15.57,
+      10.8,
+      -5.23
+    ],
+    "doorPosition": [
+      -13.33,
+      10.8,
+      -1.5
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 306 (69.0 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-307",
+    "roomNumber": "307",
+    "name": "Laboratory 307",
+    "type": "Laboratory",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-3-door-307",
+    "position": [
+      -10.02,
+      10.8,
+      -8.56
+    ],
+    "doorPosition": [
+      -7.78,
+      10.8,
+      -4.84
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 307 (69.0 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-308",
+    "roomNumber": "308",
+    "name": "Classroom 308",
+    "type": "Classroom",
+    "floorId": "floor-3",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-3-door-308",
+    "position": [
+      -4.47,
+      10.8,
+      -11.9
+    ],
+    "doorPosition": [
+      -2.23,
+      10.8,
+      -8.17
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Classroom 308 (69.0 sq.m) located in Wing B on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-310",
+    "roomNumber": "310",
+    "name": "Office All Inclusive",
+    "type": "Admin",
+    "floorId": "floor-3",
+    "wing": "A",
+    "zone": "core",
+    "areaSqm": 45.0,
+    "nodeId": "floor-3-door-310",
+    "position": [
+      5.6,
+      10.8,
+      -0.2
+    ],
+    "doorPosition": [
+      5.6,
+      10.8,
+      2.3
+    ],
+    "size": [
+      6.2,
+      4.8
+    ],
+    "rotY": 0.0,
+    "description": "Office All Inclusive (45.0 sq.m) located in Wing A on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-311",
+    "roomNumber": "311",
+    "name": "Classroom 311",
+    "type": "Classroom",
+    "floorId": "floor-3",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-3-door-311",
+    "position": [
+      14.7,
+      10.8,
+      -1.0
+    ],
+    "doorPosition": [
+      14.7,
+      10.8,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 311 (66.0 sq.m) located in Wing A on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-312",
+    "roomNumber": "312",
+    "name": "Classroom 312",
+    "type": "Classroom",
+    "floorId": "floor-3",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 67.0,
+    "nodeId": "floor-3-door-312",
+    "position": [
+      19.82,
+      10.8,
+      -1.0
+    ],
+    "doorPosition": [
+      19.82,
+      10.8,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 312 (67.0 sq.m) located in Wing A on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-313",
+    "roomNumber": "313",
+    "name": "Classroom 313",
+    "type": "Classroom",
+    "floorId": "floor-3",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-3-door-313",
+    "position": [
+      24.94,
+      10.8,
+      -1.0
+    ],
+    "doorPosition": [
+      24.94,
+      10.8,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 313 (66.0 sq.m) located in Wing A on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-314",
+    "roomNumber": "314",
+    "name": "Workshop / Studio 314",
+    "type": "Studio",
+    "floorId": "floor-3",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-3-door-314",
+    "position": [
+      30.06,
+      10.8,
+      -1.0
+    ],
+    "doorPosition": [
+      30.06,
+      10.8,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Workshop / Studio 314 (66.0 sq.m) located in Wing A on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-315",
+    "roomNumber": "315",
+    "name": "Girls Common Room",
+    "type": "Amenity",
+    "floorId": "floor-3",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 64.0,
+    "nodeId": "floor-3-door-315",
+    "position": [
+      35.18,
+      10.8,
+      -1.0
+    ],
+    "doorPosition": [
+      35.18,
+      10.8,
+      4.95
+    ],
+    "size": [
+      4.33,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Girls Common Room (64.0 sq.m) located in Wing A on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-316",
+    "roomNumber": "316",
+    "name": "Laboratory 316",
+    "type": "Laboratory",
+    "floorId": "floor-3",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 68.0,
+    "nodeId": "floor-3-door-316",
+    "position": [
+      39.66,
+      10.8,
+      -1.0
+    ],
+    "doorPosition": [
+      39.66,
+      10.8,
+      4.95
+    ],
+    "size": [
+      3.69,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 316 (68.0 sq.m) located in Wing A on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-317",
+    "roomNumber": "317",
+    "name": "Laboratory 317",
+    "type": "Laboratory",
+    "floorId": "floor-3",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 68.0,
+    "nodeId": "floor-3-door-317",
+    "position": [
+      42.22,
+      10.8,
+      -1.0
+    ],
+    "doorPosition": [
+      42.22,
+      10.8,
+      4.95
+    ],
+    "size": [
+      3.05,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 317 (68.0 sq.m) located in Wing A on the Third Floor.",
+    "evidence": "PDF-P10"
+  },
+  {
+    "id": "room-401",
+    "roomNumber": "401",
+    "name": "Laboratory 401",
+    "type": "Laboratory",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 67.0,
+    "nodeId": "floor-4-door-401",
+    "position": [
+      -36.1,
+      14.4,
+      13.5
+    ],
+    "doorPosition": [
+      -36.1,
+      14.4,
+      8.85
+    ],
+    "size": [
+      7.33,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Laboratory 401 (67.0 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-402-403",
+    "roomNumber": "402-403",
+    "name": "Drawing Hall (402 & 403)",
+    "type": "Studio",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 135.0,
+    "nodeId": "floor-4-door-402-403",
+    "position": [
+      -25.54,
+      14.4,
+      13.5
+    ],
+    "doorPosition": [
+      -25.54,
+      14.4,
+      8.85
+    ],
+    "size": [
+      13.49,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Drawing Hall (402 & 403) (135.0 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-404",
+    "roomNumber": "404",
+    "name": "HOD & Dept. Office",
+    "type": "Admin",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 23.0,
+    "nodeId": "floor-4-door-404",
+    "position": [
+      -13.6,
+      14.4,
+      11.73
+    ],
+    "doorPosition": [
+      -15.59,
+      14.4,
+      8.43
+    ],
+    "size": [
+      4.71,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "HOD & Dept. Office (23.0 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-405",
+    "roomNumber": "405",
+    "name": "Workshop / Studio 405",
+    "type": "Studio",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 66.0,
+    "nodeId": "floor-4-door-405",
+    "position": [
+      -8.28,
+      14.4,
+      8.53
+    ],
+    "doorPosition": [
+      -10.26,
+      14.4,
+      5.23
+    ],
+    "size": [
+      7.68,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "Workshop / Studio 405 (66.0 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-403-a",
+    "roomNumber": "403-A",
+    "name": "Tutorial / Faculty Room",
+    "type": "Tutorial",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 37.6,
+    "nodeId": "floor-4-door-403-a",
+    "position": [
+      -21.13,
+      14.4,
+      -1.89
+    ],
+    "doorPosition": [
+      -18.89,
+      14.4,
+      1.84
+    ],
+    "size": [
+      4.71,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Tutorial / Faculty Room (37.6 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-406-a",
+    "roomNumber": "406-A",
+    "name": "Language Lab 406-A",
+    "type": "Laboratory",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 33.0,
+    "nodeId": "floor-4-door-406-a",
+    "position": [
+      -17.43,
+      14.4,
+      -4.11
+    ],
+    "doorPosition": [
+      -15.19,
+      14.4,
+      -0.39
+    ],
+    "size": [
+      3.63,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Language Lab 406-A (33.0 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-406-b",
+    "roomNumber": "406-B",
+    "name": "Tutorial Room 406-B",
+    "type": "Tutorial",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 33.0,
+    "nodeId": "floor-4-door-406-b",
+    "position": [
+      -14.19,
+      14.4,
+      -6.06
+    ],
+    "doorPosition": [
+      -11.95,
+      14.4,
+      -2.33
+    ],
+    "size": [
+      3.63,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Tutorial Room 406-B (33.0 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-407",
+    "roomNumber": "407",
+    "name": "Laboratory 407",
+    "type": "Laboratory",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 70.0,
+    "nodeId": "floor-4-door-407",
+    "position": [
+      -9.56,
+      14.4,
+      -8.84
+    ],
+    "doorPosition": [
+      -7.32,
+      14.4,
+      -5.11
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Laboratory 407 (70.0 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-408",
+    "roomNumber": "408",
+    "name": "Classroom 408",
+    "type": "Classroom",
+    "floorId": "floor-4",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 70.0,
+    "nodeId": "floor-4-door-408",
+    "position": [
+      -4.23,
+      14.4,
+      -12.04
+    ],
+    "doorPosition": [
+      -1.99,
+      14.4,
+      -8.31
+    ],
+    "size": [
+      5.79,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Classroom 408 (70.0 sq.m) located in Wing B on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-410",
+    "roomNumber": "410",
+    "name": "Faculty Room 410",
+    "type": "Admin",
+    "floorId": "floor-4",
+    "wing": "A",
+    "zone": "core",
+    "areaSqm": 45.0,
+    "nodeId": "floor-4-door-410",
+    "position": [
+      5.6,
+      14.4,
+      -0.2
+    ],
+    "doorPosition": [
+      5.6,
+      14.4,
+      2.3
+    ],
+    "size": [
+      6.2,
+      4.8
+    ],
+    "rotY": 0.0,
+    "description": "Faculty Room 410 (45.0 sq.m) located in Wing A on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-411-412",
+    "roomNumber": "411-412",
+    "name": "Studio / Display Room",
+    "type": "Studio",
+    "floorId": "floor-4",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 133.0,
+    "nodeId": "floor-4-door-411-412",
+    "position": [
+      17.26,
+      14.4,
+      -1.0
+    ],
+    "doorPosition": [
+      17.26,
+      14.4,
+      4.95
+    ],
+    "size": [
+      10.09,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Studio / Display Room (133.0 sq.m) located in Wing A on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-413",
+    "roomNumber": "413",
+    "name": "Applied Art Classroom",
+    "type": "Classroom",
+    "floorId": "floor-4",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-4-door-413",
+    "position": [
+      24.94,
+      14.4,
+      -1.0
+    ],
+    "doorPosition": [
+      24.94,
+      14.4,
+      4.95
+    ],
+    "size": [
+      4.33,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Applied Art Classroom (66.0 sq.m) located in Wing A on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-414",
+    "roomNumber": "414",
+    "name": "Fine Art Classroom",
+    "type": "Classroom",
+    "floorId": "floor-4",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-4-door-414",
+    "position": [
+      29.42,
+      14.4,
+      -1.0
+    ],
+    "doorPosition": [
+      29.42,
+      14.4,
+      4.95
+    ],
+    "size": [
+      4.33,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Fine Art Classroom (66.0 sq.m) located in Wing A on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-415",
+    "roomNumber": "415",
+    "name": "Craft Center",
+    "type": "Studio",
+    "floorId": "floor-4",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-4-door-415",
+    "position": [
+      33.9,
+      14.4,
+      -1.0
+    ],
+    "doorPosition": [
+      33.9,
+      14.4,
+      4.95
+    ],
+    "size": [
+      4.33,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Craft Center (66.0 sq.m) located in Wing A on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-416",
+    "roomNumber": "416",
+    "name": "Workshop / Studio 416",
+    "type": "Studio",
+    "floorId": "floor-4",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 68.0,
+    "nodeId": "floor-4-door-416",
+    "position": [
+      38.06,
+      14.4,
+      -1.0
+    ],
+    "doorPosition": [
+      38.06,
+      14.4,
+      4.95
+    ],
+    "size": [
+      4.01,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Workshop / Studio 416 (68.0 sq.m) located in Wing A on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-417",
+    "roomNumber": "417",
+    "name": "Fine Art Classroom 417",
+    "type": "Classroom",
+    "floorId": "floor-4",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 68.0,
+    "nodeId": "floor-4-door-417",
+    "position": [
+      41.58,
+      14.4,
+      -1.0
+    ],
+    "doorPosition": [
+      41.58,
+      14.4,
+      4.95
+    ],
+    "size": [
+      4.01,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Fine Art Classroom 417 (68.0 sq.m) located in Wing A on the Fourth Floor.",
+    "evidence": "PDF-P11"
+  },
+  {
+    "id": "room-507",
+    "roomNumber": "507",
+    "name": "Workshop / Studio 507",
+    "type": "Studio",
+    "floorId": "floor-5",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 67.0,
+    "nodeId": "floor-5-door-507",
+    "position": [
+      -36.54,
+      18.0,
+      13.5
+    ],
+    "doorPosition": [
+      -36.54,
+      18.0,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Workshop / Studio 507 (67.0 sq.m) located in Wing B on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-502",
+    "roomNumber": "502",
+    "name": "Applied Art Classroom 502",
+    "type": "Classroom",
+    "floorId": "floor-5",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 67.0,
+    "nodeId": "floor-5-door-502",
+    "position": [
+      -29.5,
+      18.0,
+      13.5
+    ],
+    "doorPosition": [
+      -29.5,
+      18.0,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Applied Art Classroom 502 (67.0 sq.m) located in Wing B on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-503",
+    "roomNumber": "503",
+    "name": "Applied Art Classroom 503",
+    "type": "Classroom",
+    "floorId": "floor-5",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 67.0,
+    "nodeId": "floor-5-door-503",
+    "position": [
+      -22.46,
+      18.0,
+      13.5
+    ],
+    "doorPosition": [
+      -22.46,
+      18.0,
+      8.85
+    ],
+    "size": [
+      6.89,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Applied Art Classroom 503 (67.0 sq.m) located in Wing B on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-504",
+    "roomNumber": "504",
+    "name": "Common Workshop / Studio",
+    "type": "Studio",
+    "floorId": "floor-5",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 89.7,
+    "nodeId": "floor-5-door-504",
+    "position": [
+      -10.13,
+      18.0,
+      9.64
+    ],
+    "doorPosition": [
+      -12.11,
+      18.0,
+      6.34
+    ],
+    "size": [
+      12.0,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "Common Workshop / Studio (89.7 sq.m) located in Wing B on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-505",
+    "roomNumber": "505",
+    "name": "Tutorial Room 505",
+    "type": "Tutorial",
+    "floorId": "floor-5",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 34.0,
+    "nodeId": "floor-5-door-505",
+    "position": [
+      -20.67,
+      18.0,
+      -2.17
+    ],
+    "doorPosition": [
+      -18.43,
+      18.0,
+      1.56
+    ],
+    "size": [
+      5.25,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Tutorial Room 505 (34.0 sq.m) located in Wing B on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-506",
+    "roomNumber": "506",
+    "name": "Workshop / Studio 506",
+    "type": "Studio",
+    "floorId": "floor-5",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.0,
+    "nodeId": "floor-5-door-506",
+    "position": [
+      -15.57,
+      18.0,
+      -5.23
+    ],
+    "doorPosition": [
+      -13.33,
+      18.0,
+      -1.5
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Workshop / Studio 506 (69.0 sq.m) located in Wing B on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-501",
+    "roomNumber": "501",
+    "name": "Applied Art Classroom 501",
+    "type": "Classroom",
+    "floorId": "floor-5",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 67.0,
+    "nodeId": "floor-5-door-501",
+    "position": [
+      -10.02,
+      18.0,
+      -8.56
+    ],
+    "doorPosition": [
+      -7.78,
+      18.0,
+      -4.84
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Applied Art Classroom 501 (67.0 sq.m) located in Wing B on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-508",
+    "roomNumber": "508",
+    "name": "Applied Art Classroom 508",
+    "type": "Classroom",
+    "floorId": "floor-5",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 71.0,
+    "nodeId": "floor-5-door-508",
+    "position": [
+      -4.47,
+      18.0,
+      -11.9
+    ],
+    "doorPosition": [
+      -2.23,
+      18.0,
+      -8.17
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Applied Art Classroom 508 (71.0 sq.m) located in Wing B on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-509",
+    "roomNumber": "509",
+    "name": "Office All Inclusive",
+    "type": "Admin",
+    "floorId": "floor-5",
+    "wing": "A",
+    "zone": "core",
+    "areaSqm": 45.0,
+    "nodeId": "floor-5-door-509",
+    "position": [
+      5.6,
+      18.0,
+      -0.2
+    ],
+    "doorPosition": [
+      5.6,
+      18.0,
+      2.3
+    ],
+    "size": [
+      6.2,
+      4.8
+    ],
+    "rotY": 0.0,
+    "description": "Office All Inclusive (45.0 sq.m) located in Wing A on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-510",
+    "roomNumber": "510",
+    "name": "Applied Art Classroom 510",
+    "type": "Classroom",
+    "floorId": "floor-5",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-5-door-510",
+    "position": [
+      15.02,
+      18.0,
+      -1.0
+    ],
+    "doorPosition": [
+      15.02,
+      18.0,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Applied Art Classroom 510 (66.0 sq.m) located in Wing A on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-511",
+    "roomNumber": "511",
+    "name": "Applied Art Classroom 511",
+    "type": "Classroom",
+    "floorId": "floor-5",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-5-door-511",
+    "position": [
+      20.46,
+      18.0,
+      -1.0
+    ],
+    "doorPosition": [
+      20.46,
+      18.0,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Applied Art Classroom 511 (66.0 sq.m) located in Wing A on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-512",
+    "roomNumber": "512",
+    "name": "Applied Art Classroom 512",
+    "type": "Classroom",
+    "floorId": "floor-5",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 67.0,
+    "nodeId": "floor-5-door-512",
+    "position": [
+      25.9,
+      18.0,
+      -1.0
+    ],
+    "doorPosition": [
+      25.9,
+      18.0,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Applied Art Classroom 512 (67.0 sq.m) located in Wing A on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-513",
+    "roomNumber": "513",
+    "name": "Classroom 513",
+    "type": "Classroom",
+    "floorId": "floor-5",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-5-door-513",
+    "position": [
+      31.02,
+      18.0,
+      -1.0
+    ],
+    "doorPosition": [
+      31.02,
+      18.0,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 513 (66.0 sq.m) located in Wing A on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-514",
+    "roomNumber": "514",
+    "name": "Department Office 514",
+    "type": "Admin",
+    "floorId": "floor-5",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 40.0,
+    "nodeId": "floor-5-door-514",
+    "position": [
+      35.5,
+      18.0,
+      -1.0
+    ],
+    "doorPosition": [
+      35.5,
+      18.0,
+      4.95
+    ],
+    "size": [
+      3.69,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Department Office 514 (40.0 sq.m) located in Wing A on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-515",
+    "roomNumber": "515",
+    "name": "Applied Art Studio 515",
+    "type": "Studio",
+    "floorId": "floor-5",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 70.6,
+    "nodeId": "floor-5-door-515",
+    "position": [
+      39.02,
+      18.0,
+      -1.0
+    ],
+    "doorPosition": [
+      39.02,
+      18.0,
+      4.95
+    ],
+    "size": [
+      3.69,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Applied Art Studio 515 (70.6 sq.m) located in Wing A on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-516",
+    "roomNumber": "516",
+    "name": "Fine Art Painting Studio",
+    "type": "Studio",
+    "floorId": "floor-5",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 70.6,
+    "nodeId": "floor-5-door-516",
+    "position": [
+      41.9,
+      18.0,
+      -1.0
+    ],
+    "doorPosition": [
+      41.9,
+      18.0,
+      4.95
+    ],
+    "size": [
+      3.05,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Fine Art Painting Studio (70.6 sq.m) located in Wing A on the Fifth Floor.",
+    "evidence": "PDF-P12"
+  },
+  {
+    "id": "room-601",
+    "roomNumber": "601",
+    "name": "Classroom 601",
+    "type": "Classroom",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 66.4,
+    "nodeId": "floor-6-door-601",
+    "position": [
+      -35.66,
+      21.6,
+      13.5
+    ],
+    "doorPosition": [
+      -35.66,
+      21.6,
+      8.85
+    ],
+    "size": [
+      7.77,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 601 (66.4 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-602",
+    "roomNumber": "602",
+    "name": "Seminar Hall 602",
+    "type": "Seminar",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "b",
+    "areaSqm": 132.8,
+    "nodeId": "floor-6-door-602",
+    "position": [
+      -25.32,
+      21.6,
+      13.5
+    ],
+    "doorPosition": [
+      -25.32,
+      21.6,
+      8.85
+    ],
+    "size": [
+      13.05,
+      9.2
+    ],
+    "rotY": 0.0,
+    "description": "Seminar Hall 602 (132.8 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-603-604",
+    "roomNumber": "603-604",
+    "name": "Boys Common Room",
+    "type": "Amenity",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "ms",
+    "areaSqm": 89.7,
+    "nodeId": "floor-6-door-603-604",
+    "position": [
+      -10.36,
+      21.6,
+      9.78
+    ],
+    "doorPosition": [
+      -12.35,
+      21.6,
+      6.48
+    ],
+    "size": [
+      12.27,
+      7.6
+    ],
+    "rotY": 0.5411,
+    "description": "Boys Common Room (89.7 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-602-a",
+    "roomNumber": "602-A",
+    "name": "Tutorial Room 602-A",
+    "type": "Tutorial",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 40.5,
+    "nodeId": "floor-6-door-602-a",
+    "position": [
+      -21.59,
+      21.6,
+      -1.61
+    ],
+    "doorPosition": [
+      -19.35,
+      21.6,
+      2.12
+    ],
+    "size": [
+      4.17,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Tutorial Room 602-A (40.5 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-605",
+    "roomNumber": "605",
+    "name": "Tutorial Room 605",
+    "type": "Tutorial",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 33.2,
+    "nodeId": "floor-6-door-605",
+    "position": [
+      -18.12,
+      21.6,
+      -3.7
+    ],
+    "doorPosition": [
+      -15.88,
+      21.6,
+      0.03
+    ],
+    "size": [
+      3.36,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Tutorial Room 605 (33.2 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-606",
+    "roomNumber": "606",
+    "name": "Language Room 606",
+    "type": "Classroom",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 33.2,
+    "nodeId": "floor-6-door-606",
+    "position": [
+      -15.11,
+      21.6,
+      -5.51
+    ],
+    "doorPosition": [
+      -12.87,
+      21.6,
+      -1.78
+    ],
+    "size": [
+      3.36,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Language Room 606 (33.2 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-607",
+    "roomNumber": "607",
+    "name": "Computer Centre 607",
+    "type": "Laboratory",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 35.3,
+    "nodeId": "floor-6-door-607",
+    "position": [
+      -11.87,
+      21.6,
+      -7.45
+    ],
+    "doorPosition": [
+      -9.63,
+      21.6,
+      -3.72
+    ],
+    "size": [
+      3.63,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Computer Centre 607 (35.3 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-608",
+    "roomNumber": "608",
+    "name": "Staff Lounge 608",
+    "type": "Amenity",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 35.3,
+    "nodeId": "floor-6-door-608",
+    "position": [
+      -8.63,
+      21.6,
+      -9.4
+    ],
+    "doorPosition": [
+      -6.39,
+      21.6,
+      -5.67
+    ],
+    "size": [
+      3.63,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Staff Lounge 608 (35.3 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-609",
+    "roomNumber": "609",
+    "name": "Classroom 609",
+    "type": "Classroom",
+    "floorId": "floor-6",
+    "wing": "B",
+    "zone": "mn",
+    "areaSqm": 69.2,
+    "nodeId": "floor-6-door-609",
+    "position": [
+      -4.23,
+      21.6,
+      -12.04
+    ],
+    "doorPosition": [
+      -1.99,
+      21.6,
+      -8.31
+    ],
+    "size": [
+      6.33,
+      8.6
+    ],
+    "rotY": 0.5411,
+    "description": "Classroom 609 (69.2 sq.m) located in Wing B on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-611",
+    "roomNumber": "611",
+    "name": "Law Office 611",
+    "type": "Admin",
+    "floorId": "floor-6",
+    "wing": "A",
+    "zone": "core",
+    "areaSqm": 45.0,
+    "nodeId": "floor-6-door-611",
+    "position": [
+      5.6,
+      21.6,
+      -0.2
+    ],
+    "doorPosition": [
+      5.6,
+      21.6,
+      2.3
+    ],
+    "size": [
+      6.2,
+      4.8
+    ],
+    "rotY": 0.0,
+    "description": "Law Office 611 (45.0 sq.m) located in Wing A on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-612",
+    "roomNumber": "612",
+    "name": "Classroom 612",
+    "type": "Classroom",
+    "floorId": "floor-6",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 132.8,
+    "nodeId": "floor-6-door-612",
+    "position": [
+      17.26,
+      21.6,
+      -1.0
+    ],
+    "doorPosition": [
+      17.26,
+      21.6,
+      4.95
+    ],
+    "size": [
+      9.45,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 612 (132.8 sq.m) located in Wing A on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-613",
+    "roomNumber": "613",
+    "name": "Classroom 613",
+    "type": "Classroom",
+    "floorId": "floor-6",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 66.0,
+    "nodeId": "floor-6-door-613",
+    "position": [
+      24.94,
+      21.6,
+      -1.0
+    ],
+    "doorPosition": [
+      24.94,
+      21.6,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 613 (66.0 sq.m) located in Wing A on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-614",
+    "roomNumber": "614",
+    "name": "Classroom 614",
+    "type": "Classroom",
+    "floorId": "floor-6",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 67.0,
+    "nodeId": "floor-6-door-614",
+    "position": [
+      30.06,
+      21.6,
+      -1.0
+    ],
+    "doorPosition": [
+      30.06,
+      21.6,
+      4.95
+    ],
+    "size": [
+      4.97,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Classroom 614 (67.0 sq.m) located in Wing A on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-615",
+    "roomNumber": "615",
+    "name": "Principal Cabin 615",
+    "type": "Admin",
+    "floorId": "floor-6",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 29.5,
+    "nodeId": "floor-6-door-615",
+    "position": [
+      34.54,
+      21.6,
+      -1.0
+    ],
+    "doorPosition": [
+      34.54,
+      21.6,
+      4.95
+    ],
+    "size": [
+      3.69,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Principal Cabin 615 (29.5 sq.m) located in Wing A on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  },
+  {
+    "id": "room-616",
+    "roomNumber": "616",
+    "name": "Library & Digital Library",
+    "type": "Library",
+    "floorId": "floor-6",
+    "wing": "A",
+    "zone": "a",
+    "areaSqm": 151.0,
+    "nodeId": "floor-6-door-616",
+    "position": [
+      39.98,
+      21.6,
+      -1.0
+    ],
+    "doorPosition": [
+      39.98,
+      21.6,
+      4.95
+    ],
+    "size": [
+      6.89,
+      11.8
+    ],
+    "rotY": 0.0,
+    "description": "Library & Digital Library (151.0 sq.m) located in Wing A on the Sixth Floor.",
+    "evidence": "PDF-P13"
+  }
+]
