@@ -49,6 +49,28 @@ const VOICE_STATES = {
   ERROR: 'Error',
 };
 
+function pickSupportedAudioMimeType() {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+    return '';
+  }
+  const candidates = [
+    'audio/webm;codecs=opus',
+    'audio/webm',
+    'audio/mp4',
+    'audio/ogg;codecs=opus',
+    'audio/ogg',
+  ];
+  return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || '';
+}
+
+function getExtensionFromMime(mimeType = '') {
+  const lower = String(mimeType).toLowerCase();
+  if (lower.includes('mp4')) return 'mp4';
+  if (lower.includes('ogg')) return 'ogg';
+  if (lower.includes('wav')) return 'wav';
+  return 'webm';
+}
+
 function GuidedNavigateInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -62,6 +84,7 @@ function GuidedNavigateInner() {
   const prefs = useAppSelector((s) => s.prefs);
 
   const [voiceStatus, setVoiceStatus] = useState(VOICE_STATES.IDLE);
+  const [listeningMode, setListeningMode] = useState(null); // 'web-speech' | 'recorder' | null
   const [sessionInfo, setSessionInfo] = useState(null); // { configured, mode, message }
   const [transcriptInput, setTranscriptInput] = useState('');
   const [lastHeard, setLastHeard] = useState('');
@@ -77,6 +100,9 @@ function GuidedNavigateInner() {
   const mediaRecorderRef = useRef(null);
   const mediaStreamRef = useRef(null);
   const speechRecRef = useRef(null);
+  const transcriptBufferRef = useRef('');
+  const suppressRecEndRef = useRef(false);
+  const suppressRecorderSubmitRef = useRef(false);
   const autoVoiceHandledRef = useRef(false);
 
   const startLocation = useMemo(() => getLocationById(startLocationId), [startLocationId]);
@@ -86,7 +112,16 @@ function GuidedNavigateInner() {
   );
   const touchpoints = useMemo(() => getTouchpointsAlongRoute(route), [route]);
 
+  const releaseMediaStream = useCallback(() => {
+    if (mediaStreamRef.current) {
+      mediaStreamRef.current.getTracks().forEach((t) => t.stop());
+      mediaStreamRef.current = null;
+    }
+  }, []);
+
   const stopAllSpeechAndListening = useCallback(() => {
+    suppressRecEndRef.current = true;
+    suppressRecorderSubmitRef.current = true;
     if (ttsAbortRef.current) {
       ttsAbortRef.current.abort();
       ttsAbortRef.current = null;
@@ -96,12 +131,13 @@ function GuidedNavigateInner() {
       audioRef.current.src = '';
     }
     if (speechRecRef.current) {
+      const rec = speechRecRef.current;
+      speechRecRef.current = null;
       try {
-        speechRecRef.current.stop();
+        rec.abort();
       } catch {
         // ignore
       }
-      speechRecRef.current = null;
     }
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
       try {
@@ -110,14 +146,14 @@ function GuidedNavigateInner() {
         // ignore
       }
     }
-  }, []);
+    mediaRecorderRef.current = null;
+    releaseMediaStream();
+    setListeningMode(null);
+  }, [releaseMediaStream]);
 
   useEffect(() => {
     return () => {
       stopAllSpeechAndListening();
-      if (mediaStreamRef.current) {
-        mediaStreamRef.current.getTracks().forEach((t) => t.stop());
-      }
     };
   }, [stopAllSpeechAndListening]);
 
@@ -284,16 +320,17 @@ function GuidedNavigateInner() {
     [speakViaElevenLabs, stopAllSpeechAndListening]
   );
 
-  // Start real microphone listening (supports Web Speech transcript + ElevenLabs STT audio upload)
-  const startListening = useCallback(async () => {
-    // Interrupt any currently playing voice immediately
-    stopAllSpeechAndListening();
-    setErrorNote('');
-
+  // Record audio via MediaRecorder and transcribe via ElevenLabs STT (/api/elevenlabs/stt)
+  const startMediaRecorderSTT = useCallback(async () => {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
       setVoiceStatus(VOICE_STATES.ERROR);
       setErrorNote('Microphone API is unavailable in this browser. Use text input below.');
-      return;
+      return false;
+    }
+    if (typeof MediaRecorder === 'undefined') {
+      setVoiceStatus(VOICE_STATES.ERROR);
+      setErrorNote('Audio recording is not supported in this browser. Use Chrome, Edge, or Safari.');
+      return false;
     }
 
     let stream;
@@ -303,84 +340,253 @@ function GuidedNavigateInner() {
     } catch {
       setVoiceStatus(VOICE_STATES.PERMISSION_DENIED);
       setErrorNote('Microphone permission denied. Enable mic access in browser settings or type below.');
-      return;
+      return false;
     }
 
-    const sess = await ensureSession();
+    const mimeType = pickSupportedAudioMimeType();
+    let mr;
+    try {
+      mr = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+    } catch {
+      mr = new MediaRecorder(stream);
+    }
+
+    const chunks = [];
+    suppressRecorderSubmitRef.current = false;
+    mediaRecorderRef.current = mr;
+    setListeningMode('recorder');
     setVoiceStatus(VOICE_STATES.LISTENING);
 
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    mr.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+
+    mr.onstop = async () => {
+      const shouldSkip = suppressRecorderSubmitRef.current;
+      mediaRecorderRef.current = null;
+      setListeningMode(null);
+      releaseMediaStream();
+
+      if (shouldSkip) return;
+      if (chunks.length === 0) {
+        setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
+        setErrorNote('No audio captured. Tap the mic and speak clearly.');
+        return;
+      }
+
+      const finalMime = mr.mimeType || mimeType || 'audio/webm';
+      const ext = getExtensionFromMime(finalMime);
+      const blob = new Blob(chunks, { type: finalMime });
+      const form = new FormData();
+      form.append('audio', blob, `recording.${ext}`);
+      form.append('language_code', prefs.language || 'en');
+
+      setVoiceStatus(VOICE_STATES.PROCESSING);
+      try {
+        const sttRes = await fetch('/api/elevenlabs/stt', { method: 'POST', body: form });
+        const sttData = await sttRes.json().catch(() => ({}));
+        if (!sttRes.ok) {
+          setVoiceStatus(VOICE_STATES.ERROR);
+          setErrorNote(sttData.error || 'Could not transcribe audio. Try again or type below.');
+          return;
+        }
+        const text = String(sttData.text || '').trim();
+        if (text) {
+          setLastHeard(text);
+          setTranscriptInput(text);
+          await submitUtterance(text);
+        } else {
+          setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
+          setErrorNote('No speech detected. Tap the mic and try again.');
+        }
+      } catch {
+        setVoiceStatus(VOICE_STATES.ERROR);
+        setErrorNote('Could not reach speech-to-text service. Try again.');
+      }
+    };
+
+    mr.onerror = () => {
+      mediaRecorderRef.current = null;
+      setListeningMode(null);
+      releaseMediaStream();
+      setVoiceStatus(VOICE_STATES.ERROR);
+      setErrorNote('Microphone recording error. Try again or type below.');
+    };
+
+    mr.start();
+    return true;
+  }, [prefs.language, releaseMediaStream, submitUtterance]);
+
+  // Stop active listening and transcribe/submit whatever was spoken so far
+  const stopListeningAndSubmit = useCallback(() => {
+    if (speechRecRef.current) {
+      const rec = speechRecRef.current;
+      try {
+        rec.stop();
+      } catch {
+        const text = transcriptBufferRef.current.trim();
+        speechRecRef.current = null;
+        setListeningMode(null);
+        if (text) submitUtterance(text);
+        else setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
+      }
+      return;
+    }
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+      suppressRecorderSubmitRef.current = false;
+      try {
+        mediaRecorderRef.current.stop();
+      } catch {
+        mediaRecorderRef.current = null;
+        setListeningMode(null);
+        releaseMediaStream();
+        setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
+      }
+      return;
+    }
+    stopAllSpeechAndListening();
+    setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
+  }, [releaseMediaStream, stopAllSpeechAndListening, submitUtterance]);
+
+  // Start real microphone speech-to-text (Web Speech API live transcript, with automatic ElevenLabs STT fallback)
+  const startListening = useCallback(async () => {
+    // Interrupt any currently playing voice immediately
+    stopAllSpeechAndListening();
+    setErrorNote('');
+    transcriptBufferRef.current = '';
+    suppressRecEndRef.current = false;
+    suppressRecorderSubmitRef.current = false;
+
+    const SpeechRec =
+      typeof window !== 'undefined'
+        ? window.SpeechRecognition || window.webkitSpeechRecognition
+        : null;
+
+    const tryFallbackToRecorder = async (reasonMsg) => {
+      const sess = await ensureSession();
+      if (sess?.sttAvailable && typeof MediaRecorder !== 'undefined') {
+        await startMediaRecorderSTT();
+        return;
+      }
+      setVoiceStatus(VOICE_STATES.ERROR);
+      setErrorNote(
+        reasonMsg ||
+          'Voice recognition is unavailable here. Use Chrome/Edge/Safari or type below.'
+      );
+    };
+
+    // Start Web Speech API WITHOUT holding a separate getUserMedia lock
     if (SpeechRec) {
+      let handedOffToFallback = false;
       try {
         const rec = new SpeechRec();
         rec.lang = prefs.language === 'hi' ? 'hi-IN' : prefs.language === 'mr' ? 'mr-IN' : 'en-IN';
+        rec.continuous = false;
         rec.interimResults = true;
         rec.maxAlternatives = 1;
+
         let finalTranscript = '';
+
+        rec.onstart = () => {
+          setListeningMode('web-speech');
+          setVoiceStatus(VOICE_STATES.LISTENING);
+        };
 
         rec.onresult = (event) => {
           let interim = '';
           for (let i = event.resultIndex; i < event.results.length; i++) {
-            const tr = event.results[i][0].transcript;
-            if (event.results[i].isFinal) finalTranscript += tr + ' ';
-            else interim += tr;
+            const tr = event.results[i][0]?.transcript || '';
+            if (event.results[i].isFinal) {
+              finalTranscript += tr + ' ';
+            } else {
+              interim += tr;
+            }
           }
-          setLastHeard((finalTranscript + interim).trim());
+          const combined = (finalTranscript + interim).trim();
+          transcriptBufferRef.current = combined;
+          if (combined) {
+            setLastHeard(combined);
+            setTranscriptInput(combined);
+          }
+        };
+
+        rec.onerror = async (event) => {
+          const code = event?.error || '';
+          if (code === 'aborted' && suppressRecEndRef.current) return;
+
+          speechRecRef.current = null;
+          setListeningMode(null);
+
+          if (code === 'not-allowed') {
+            suppressRecEndRef.current = true;
+            setVoiceStatus(VOICE_STATES.PERMISSION_DENIED);
+            setErrorNote(
+              'Microphone permission denied. Allow microphone access in browser settings or type below.'
+            );
+            return;
+          }
+
+          if (code === 'no-speech') {
+            suppressRecEndRef.current = true;
+            setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
+            setErrorNote('No speech detected. Tap the mic and speak clearly.');
+            return;
+          }
+
+          // Common Chrome/Edge/Brave error when Google Speech service is unavailable -> fall back to ElevenLabs STT
+          if (
+            code === 'network' ||
+            code === 'service-not-allowed' ||
+            code === 'audio-capture' ||
+            code === 'language-not-supported'
+          ) {
+            handedOffToFallback = true;
+            suppressRecEndRef.current = true;
+            await tryFallbackToRecorder(
+              'Browser speech recognition could not connect. Enable ElevenLabs or use text input below.'
+            );
+            return;
+          }
+
+          suppressRecEndRef.current = true;
+          setVoiceStatus(VOICE_STATES.ERROR);
+          setErrorNote(`Speech recognition error (${code || 'unknown'}). Try again or type below.`);
         };
 
         rec.onend = () => {
-          stream.getTracks().forEach((t) => t.stop());
-          if (finalTranscript.trim()) {
-            submitUtterance(finalTranscript.trim());
+          if (speechRecRef.current === rec) speechRecRef.current = null;
+          setListeningMode(null);
+
+          if (handedOffToFallback || suppressRecEndRef.current) {
+            suppressRecEndRef.current = false;
+            return;
+          }
+
+          const spoken = (finalTranscript.trim() || transcriptBufferRef.current.trim());
+          transcriptBufferRef.current = '';
+          if (spoken) {
+            submitUtterance(spoken);
           } else {
             setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
           }
         };
 
-        rec.onerror = () => {
-          stream.getTracks().forEach((t) => t.stop());
-          setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
-        };
-
         speechRecRef.current = rec;
+        setListeningMode('web-speech');
+        setVoiceStatus(VOICE_STATES.LISTENING);
         rec.start();
         return;
       } catch {
+        speechRecRef.current = null;
+        setListeningMode(null);
         // Fall through to MediaRecorder + ElevenLabs STT
       }
     }
 
-    // Fallback: record audio and send to ElevenLabs STT (/api/elevenlabs/stt)
-    if (sess?.sttAvailable && typeof MediaRecorder !== 'undefined') {
-      const chunks = [];
-      const mr = new MediaRecorder(stream);
-      mediaRecorderRef.current = mr;
-      mr.ondataavailable = (e) => {
-        if (e.data.size > 0) chunks.push(e.data);
-      };
-      mr.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        if (chunks.length === 0) return;
-        const blob = new Blob(chunks, { type: 'audio/webm' });
-        const form = new FormData();
-        form.append('audio', blob);
-        setVoiceStatus(VOICE_STATES.PROCESSING);
-        try {
-          const sttRes = await fetch('/api/elevenlabs/stt', { method: 'POST', body: form });
-          const sttData = await sttRes.json();
-          if (sttData.text) submitUtterance(sttData.text);
-          else setVoiceStatus(getAppState().navActive ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
-        } catch {
-          setVoiceStatus(VOICE_STATES.ERROR);
-        }
-      };
-      mr.start();
-    } else {
-      stream.getTracks().forEach((t) => t.stop());
-      setVoiceStatus(VOICE_STATES.IDLE);
-      setErrorNote('Voice recognition requires Chrome/Safari Speech API or an ElevenLabs server key. Use text input below.');
-    }
-  }, [ensureSession, prefs.language, stopAllSpeechAndListening, submitUtterance]);
+    await tryFallbackToRecorder(
+      'Voice recognition requires Chrome/Edge/Safari or an ElevenLabs server key. Use text input below.'
+    );
+  }, [ensureSession, prefs.language, startMediaRecorderSTT, stopAllSpeechAndListening, submitUtterance]);
 
   useEffect(() => {
     if (searchParams.get('autovoice') === '1' && !autoVoiceHandledRef.current) {
@@ -555,17 +761,16 @@ function GuidedNavigateInner() {
             <button
               type="button"
               onClick={() => {
-                if (voiceStatus === VOICE_STATES.LISTENING || voiceStatus === VOICE_STATES.SPEAKING) {
-                  stopAllSpeechAndListening();
-                  setVoiceStatus(route?.ok ? VOICE_STATES.NAV_ACTIVE : VOICE_STATES.IDLE);
+                if (voiceStatus === VOICE_STATES.LISTENING) {
+                  stopListeningAndSubmit();
                 } else {
                   startListening();
                 }
               }}
-              aria-label={voiceStatus === VOICE_STATES.LISTENING ? 'Stop listening' : 'Speak to Campus Guide'}
+              aria-label={voiceStatus === VOICE_STATES.LISTENING ? 'Stop listening and transcribe' : 'Speak to Campus Guide'}
               className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-sm transition ${
                 voiceStatus === VOICE_STATES.LISTENING
-                  ? 'bg-emerald-600 text-white ring-4 ring-emerald-200'
+                  ? 'animate-pulse bg-emerald-600 text-white ring-4 ring-emerald-200'
                   : voiceStatus === VOICE_STATES.SPEAKING
                   ? 'bg-[#2563eb] text-white'
                   : 'bg-[#14161b] text-white hover:bg-black'
@@ -578,6 +783,17 @@ function GuidedNavigateInner() {
               )}
             </button>
           </div>
+
+          {voiceStatus === VOICE_STATES.LISTENING && (
+            <div className="mt-2.5 flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald-600" />
+              <span>
+                {listeningMode === 'recorder'
+                  ? 'Listening… tap the mic button again to convert speech to text.'
+                  : 'Listening… speak now. Your words will appear below as you talk.'}
+              </span>
+            </div>
+          )}
 
           {errorNote && (
             <div className="mt-2.5 flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7s Kinetic Typography — Light Mode</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #F8FAFC;
+      font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Subtle drifting sky-blue light wash (100% Light Mode) */
+    #wash {
+      position: absolute;
+      width: 1200px;
+      height: 1200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(219, 234, 254, 0.72) 0%, rgba(219, 234, 254, 0) 68%);
+      pointer-events: none;
+      transform: translate(-180px, -120px);
+      will-change: transform, opacity;
+    }
+
+    #wash2 {
+      position: absolute;
+      width: 900px;
+      height: 900px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.45) 0%, rgba(186, 230, 253, 0) 70%);
+      pointer-events: none;
+      transform: translate(320px, 210px);
+      will-change: transform, opacity;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 110px;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity, filter;
+    }
+
+    .hero-xl {
+      font-size: 138px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: #0F172A;
+    }
+
+    .hero-lg {
+      font-size: 112px;
+      font-weight: 300;
+      letter-spacing: -0.028em;
+      line-height: 1.08;
+      color: #0F172A;
+    }
+
+    .hero-md {
+      font-size: 104px;
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: #0F172A;
+    }
+
+    .blue { color: #2563EB; }
+    .sky { color: #0284C7; }
+
+    /* Typewriter cursor */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      margin-left: 8px;
+      vertical-align: -0.08em;
+      border-radius: 2px;
+      background: #2563EB;
+    }
+
+    /* Subtle white flash between beats (LangEase whip-cut) */
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="wash"></div>
+    <div id="wash2"></div>
+
+    <!-- 1. One campus. (0.00 - 1.35s) -->
+    <div id="s1" class="scene">
+      <div class="hero-xl">
+        <span>One </span><span class="blue">campus.</span>
+      </div>
+    </div>
+
+    <!-- 2. One unified navigation system. (1.35 - 3.15s) -->
+    <div id="s2" class="scene">
+      <div class="hero-lg">
+        <span>One </span><span class="blue">unified</span>
+      </div>
+      <div class="hero-lg">
+        <span>navigation </span><span class="blue">system.</span>
+      </div>
+    </div>
+
+    <!-- 3. Find your way. (3.15 - 4.55s) — Typewriter -->
+    <div id="s3" class="scene">
+      <div class="hero-xl">
+        <span id="s3-text"></span><span id="s3-cursor" class="cursor"></span>
+      </div>
+    </div>
+
+    <!-- 4a. Explore with confidence. (4.55 - 5.75s) -->
+    <div id="s4a" class="scene">
+      <div class="hero-md">
+        <span>Explore with </span><span class="sky">confidence.</span>
+      </div>
+    </div>
+
+    <!-- 4b. Navigate without barriers! (5.75 - 7.00s) -->
+    <div id="s4b" class="scene">
+      <div class="hero-lg">
+        <span>Navigate</span>
+      </div>
+      <div class="hero-xl blue">
+        without barriers!
+      </div>
+    </div>
+
+    <div id="flash"></div>
+  </div>
+
+  <script>
+    const DURATION = 7.0;
+    const TYPE_STR = "Find your way.";
+
+    const s1 = document.getElementById("s1");
+    const s2 = document.getElementById("s2");
+    const s3 = document.getElementById("s3");
+    const s3Text = document.getElementById("s3-text");
+    const s3Cursor = document.getElementById("s3-cursor");
+    const s4a = document.getElementById("s4a");
+    const s4b = document.getElementById("s4b");
+    const wash = document.getElementById("wash");
+    const wash2 = document.getElementById("wash2");
+    const flash = document.getElementById("flash");
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function prog(t, a, b) { return clamp01((t - a) / (b - a)); }
+    function easeOutExpo(x) { return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInCubic(x) { return x * x * x; }
+
+    function setScene(el, opacity, tx, ty, scale, blurPx) {
+      el.style.opacity = opacity.toFixed(4);
+      el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      el.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : "none";
+    }
+
+    function renderAt(rawT) {
+      const t = Math.max(0, Math.min(DURATION, rawT));
+
+      // Ambient drifting light washes
+      wash.style.transform = `translate(${(-200 + Math.sin(t * 0.7) * 140).toFixed(1)}px, ${(-140 + Math.cos(t * 0.55) * 90).toFixed(1)}px)`;
+      wash2.style.transform = `translate(${(300 - Math.sin(t * 0.6) * 130).toFixed(1)}px, ${(200 - Math.cos(t * 0.8) * 80).toFixed(1)}px)`;
+
+      // Brief crisp white whip-cut flash at major transitions
+      let fl = 0;
+      if (t >= 1.30 && t <= 1.44) fl = Math.sin(prog(t, 1.30, 1.44) * Math.PI) * 0.45;
+      if (t >= 4.50 && t <= 4.64) fl = Math.sin(prog(t, 4.50, 4.64) * Math.PI) * 0.55;
+      if (t >= 5.70 && t <= 5.83) fl = Math.sin(prog(t, 5.70, 5.83) * Math.PI) * 0.40;
+      flash.style.opacity = fl.toFixed(3);
+
+      // 1. "One campus." (0.00 - 1.35s) — Snap zoom punch (Dropbox 3D beat cut)
+      if (t < 1.35) {
+        const enter = easeOutExpo(prog(t, 0.0, 0.28));
+        const drift = prog(t, 0.28, 1.15) * 0.05;
+        const exit = easeInCubic(prog(t, 1.12, 1.35));
+        const scale = (0.84 + 0.16 * enter + drift) + exit * 0.18;
+        const opacity = enter * (1 - exit);
+        const blur = (1 - enter) * 10 + exit * 12;
+        setScene(s1, opacity, 0, (1 - enter) * 24 - exit * 14, scale, blur);
+      } else {
+        setScene(s1, 0, 0, 0, 1, 0);
+      }
+
+      // 2. "One unified navigation system." (1.35 - 3.15s) — Blur wipe + macro zoom (LangEase)
+      if (t >= 1.35 && t < 3.15) {
+        const enter = easeOutExpo(prog(t, 1.35, 1.68));
+        const drift = prog(t, 1.68, 2.90) * 0.07;
+        const exit = easeInCubic(prog(t, 2.90, 3.15));
+        const tx = (1 - enter) * 140 - exit * 120;
+        const scale = 0.96 + 0.04 * enter + drift + exit * 0.08;
+        const blur = (1 - enter) * 14 + exit * 14;
+        setScene(s2, enter * (1 - exit), tx, 0, scale, blur);
+      } else {
+        setScene(s2, 0, 0, 0, 1, 0);
+      }
+
+      // 3. "Find your way." (3.15 - 4.55s) — Typewriter + cursor + snap zoom out (Lovio)
+      if (t >= 3.15 && t < 4.55) {
+        const enter = easeOutCubic(prog(t, 3.15, 3.28));
+        const exit = easeInCubic(prog(t, 4.30, 4.55));
+        const typeP = prog(t, 3.20, 4.02);
+        const charCount = Math.floor(typeP * TYPE_STR.length);
+        s3Text.textContent = TYPE_STR.slice(0, charCount);
+        const blink = Math.floor(t * 7) % 2 === 0 || charCount < TYPE_STR.length;
+        s3Cursor.style.opacity = blink ? "1" : "0.15";
+        const scale = 1.0 + prog(t, 3.20, 4.30) * 0.04 - exit * 0.10;
+        const blur = exit * 10;
+        setScene(s3, enter * (1 - exit), 0, 0, scale, blur);
+      } else {
+        setScene(s3, 0, 0, 0, 1, 0);
+      }
+
+      // 4a. "Explore with confidence." (4.55 - 5.75s) — Fast blur lift + zoom (LangEase)
+      if (t >= 4.55 && t < 5.75) {
+        const enter = easeOutExpo(prog(t, 4.55, 4.82));
+        const exit = easeInCubic(prog(t, 5.52, 5.75));
+        const scale = 0.92 + 0.08 * enter + prog(t, 4.82, 5.55) * 0.05 + exit * 0.12;
+        const ty = (1 - enter) * 34 - exit * 26;
+        const blur = (1 - enter) * 12 + exit * 10;
+        setScene(s4a, enter * (1 - exit), 0, ty, scale, blur);
+      } else {
+        setScene(s4a, 0, 0, 0, 1, 0);
+      }
+
+      // 4b. "Navigate without barriers!" (5.75 - 7.00s) — Strong zoom-in punch & hold (Dropbox 3D + LangEase)
+      if (t >= 5.75) {
+        const enter = easeOutExpo(prog(t, 5.75, 6.08));
+        const holdDrift = prog(t, 6.08, 7.00) * 0.025;
+        const scale = 1.24 - 0.24 * enter + holdDrift;
+        const blur = (1 - enter) * 14;
+        setScene(s4b, enter, 0, (1 - enter) * -10, scale, blur);
+      } else {
+        setScene(s4b, 0, 0, 0, 1, 0);
+      }
+    }
+
+    // Expose deterministic seek hook for headless renderer
+    window.__seekTo = (t) => renderAt(t);
+    window.__duration = DURATION;
+
+    // Live browser preview loop
+    if (!window.__HEADLESS_RENDER__) {
+      const start = performance.now();
+      function loop(now) {
+        const elapsed = ((now - start) / 1000) % (DURATION + 0.5);
+        renderAt(Math.min(DURATION, elapsed));
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    } else {
+      renderAt(0);
+    }
+  </script>
+</body>
+</html>

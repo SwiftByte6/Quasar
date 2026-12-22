@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1" />
+<title>VPPCOE&amp;VA Smart Campus Navigator — Light Mode Launch</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --bg-alt: #F5F7FF;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --blue: #2563EB;
+    --sky: #38BDF8;
+    --blue-soft: #DBEAFE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #F8FAFC 0%, #F5F7FF 55%, #EFF6FF 100%);
+  }
+  /* Soft ambient light-mode sky washes */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+    will-change: transform;
+  }
+  #orb1 {
+    width: 760px; height: 760px;
+    background: radial-gradient(circle, rgba(147,197,253,0.45), rgba(219,234,254,0));
+    left: -120px; top: -180px;
+  }
+  #orb2 {
+    width: 680px; height: 680px;
+    background: radial-gradient(circle, rgba(56,189,248,0.22), rgba(219,234,254,0));
+    right: -120px; bottom: -200px;
+  }
+  /* Subtle architectural dot grid */
+  #grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(15,23,42,0.055) 1.5px, transparent 1.5px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  .layer {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    will-change: transform, opacity, filter;
+  }
+  .hero {
+    font-size: 134px;
+    font-weight: 300;
+    letter-spacing: -0.032em;
+    line-height: 1.04;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero-md {
+    font-size: 88px;
+    font-weight: 300;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+    text-align: center;
+  }
+  .hero-sm {
+    font-size: 62px;
+    font-weight: 300;
+    letter-spacing: -0.024em;
+    line-height: 1.1;
+  }
+  .blue { color: var(--blue); }
+  .sky { color: var(--sky); }
+  .ink { color: var(--ink); }
+  .muted { color: var(--muted); }
+  .card-stack-3d {
+    position: relative;
+    perspective: 1400px;
+  }
+  .ref-card {
+    border-radius: 36px;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+      0 30px 70px rgba(15, 23, 42, 0.22),
+      0 12px 26px rgba(79, 70, 229, 0.18),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
+    overflow: hidden;
+    position: relative;
+  }
+  .ref-card-ribbed {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.08) 0px,
+        rgba(255, 255, 255, 0.08) 1.5px,
+        rgba(15, 23, 42, 0.06) 1.5px,
+        rgba(15, 23, 42, 0.06) 3.5px
+      ),
+      linear-gradient(135deg, #818CF8 0%, #6366F1 45%, #4F46E5 100%);
+  }
+  .ref-card-lavender {
+    background: linear-gradient(145deg, #E0E7FF 0%, #A5B4FC 48%, #6366F1 100%);
+    border-color: rgba(255, 255, 255, 0.78);
+  }
+  .ref-card-obsidian {
+    background: linear-gradient(145deg, #475569 0%, #1E293B 42%, #090D16 100%);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow:
+      0 34px 80px rgba(2, 6, 23, 0.34),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.32);
+  }
+  .ref-card-frost {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(99, 102, 241, 0.05) 0px,
+        rgba(99, 102, 241, 0.05) 1.5px,
+        transparent 1.5px,
+        transparent 4px
+      ),
+      linear-gradient(135deg, rgba(165, 180, 252, 0.92) 0%, rgba(129, 140, 248, 0.88) 55%, rgba(79, 70, 229, 0.92) 100%);
+  }
+  .ref-mini-card {
+    width: 340px;
+    height: 224px;
+    border-radius: 34px;
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ref-chip {
+    width: 48px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14));
+  }
+  .card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.68), rgba(255,255,255,0.44));
+    backdrop-filter: blur(28px) saturate(165%);
+    -webkit-backdrop-filter: blur(28px) saturate(165%);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 40px;
+    box-shadow:
+      0 34px 90px rgba(15, 23, 42, 0.08),
+      0 10px 28px rgba(37, 99, 235, 0.09),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+  .phone {
+    width: 310px; height: 610px;
+    border-radius: 48px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.72), rgba(248,250,252,0.48));
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    border: 1.5px solid rgba(255,255,255,0.9);
+    box-shadow:
+      0 38px 90px rgba(15, 23, 42, 0.09),
+      0 12px 32px rgba(37, 99, 235, 0.12),
+      inset 0 1px 0 rgba(255,255,255,0.95);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .phone-notch {
+    width: 96px; height: 20px; border-radius: 14px;
+    background: rgba(15,23,42,0.08); margin: 16px auto 12px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(255,255,255,0.46));
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    border: 1px solid rgba(255,255,255,0.92);
+    border-radius: 999px;
+    padding: 16px 34px 16px 18px;
+    font-size: 46px; font-weight: 300; letter-spacing: -0.02em; color: var(--ink);
+    box-shadow:
+      0 22px 54px rgba(37, 99, 235, 0.12),
+      0 4px 16px rgba(15, 23, 42, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+  .pill-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(37,99,235,0.92), rgba(56,189,248,0.88));
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px rgba(37,99,235,0.28);
+    flex-shrink: 0;
+  }
+  .cursor-arrow {
+    position: absolute;
+    width: 44px; height: 44px;
+    z-index: 50;
+    filter: drop-shadow(0 8px 16px rgba(15,23,42,0.22));
+    pointer-events: none;
+  }
+  #flash {
+    position: absolute; inset: 0;
+    background: #FFFFFF;
+    opacity: 0; pointer-events: none; z-index: 90;
+  }
+  #phase-chip {
+    position: absolute;
+    top: 38px; left: 48px;
+    font-size: 18px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(15,23,42,0.34);
+    z-index: 80;
+  }
+  #time-chip {
+    position: absolute;
+    top: 38px; right: 48px;
+    font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;
+    color: rgba(15,23,42,0.28);
+    z-index: 80;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+  /* Subtle confetti particle */
+  .confetti {
+    position: absolute; border-radius: 4px;
+  }
+  /* Logo mark */
+  .logo-box {
+    width: 112px; height: 112px; border-radius: 30px;
+    background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 24px 60px rgba(37,99,235,0.28);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="orb1" class="orb"></div>
+  <div id="orb2" class="orb"></div>
+  <div id="grid"></div>
+  <div id="scene"></div>
+  <div id="flash"></div>
+  <div id="phase-chip"></div>
+  <div id="time-chip"></div>
+</div>
+
+<script>
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, s, e) => clamp((t - s) / Math.max(0.0001, e - s));
+// Smooth ease-out expo approximating cubic-bezier(0.22, 1, 0.36, 1)
+const eo = (x) => x >= 1 ? 1 : 1 - Math.pow(1 - x, 3.6);
+const ei = (x) => Math.pow(x, 2.4);
+const eio = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const LOGO_SVG = `
+<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+  <path d="M32 10C21.5 10 13 18.5 13 29C13 42.6 32 56 32 56C32 56 51 42.6 51 29C51 18.5 42.5 10 32 10Z" fill="white" fill-opacity="0.96"/>
+  <circle cx="32" cy="28" r="7.5" fill="#2563EB"/>
+</svg>`;
+
+const CURSOR_SVG = `
+<svg class="cursor-arrow" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M7 4L28 18L17.5 20.5L13.5 31L7 4Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>`;
+
+function fmtTime(t) {
+  const m = Math.floor(t / 60);
+  const s = (t % 60).toFixed(1).padStart(4, "0");
+  return `${String(m).padStart(2, "0")}:${s}`;
+}
+
+function phaseName(t) {
+  if (t < 13) return "PHASE 1 · OPENING & REVEAL";
+  if (t < 25) return "PHASE 2 · VOICE GUIDE";
+  if (t < 37) return "PHASE 3 · LIVE 2D MAP";
+  if (t < 49) return "PHASE 4 · QR, PLANS & 3D";
+  return "PHASE 5 · PLATFORM & OUTRO";
+}
+
+function miniPhone(title, subtitle, accent = "#2563EB", bodyHtml = "") {
+  return `
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div style="padding: 10px 24px 0;">
+      <div style="font-size:12px;font-weight:500;color:${accent};letter-spacing:0.14em;text-transform:uppercase;opacity:0.9;">VPPCOE&amp;VA</div>
+      <div style="font-size:28px;font-weight:300;color:#0F172A;margin-top:6px;letter-spacing:-0.02em;">${title}</div>
+      <div style="font-size:15px;font-weight:400;color:#64748B;margin-top:4px;">${subtitle}</div>
+    </div>
+    <div style="flex:1;padding:22px 24px;">${bodyHtml}</div>
+  </div>`;
+}
+
+// ---------- PHASE 1: 00:00 – 00:13 (10 Parts) ----------
+function renderPhase1(t) {
+  let html = "";
+  let flash = 0;
+
+  // Part 1: 0.0 - 0.8 "Lost?"
+  if (t >= 0 && t < 0.85) {
+    const p = eo(prog(t, 0, 0.28));
+    const o = t > 0.72 ? 1 - prog(t, 0.72, 0.85) : 1;
+    html += `<div class="layer" style="opacity:${p * o};transform:scale(${lerp(0.88, 1.0, p)});">
+      <div class="hero blue">Lost?</div>
+    </div>`;
+  }
+  // Part 2: 0.8 - 1.6 "Again?"
+  if (t >= 0.8 && t < 1.65) {
+    const p = eo(prog(t, 0.8, 1.08));
+    const o = t > 1.50 ? 1 - prog(t, 1.50, 1.65) : 1;
+    html += `<div class="layer" style="opacity:${p * o};transform:translateY(${lerp(28, 0, p)}px);">
+      <div class="hero ink">Again?</div>
+    </div>`;
+  }
+  // Part 3: 1.6 - 2.6 "Big campus."
+  if (t >= 1.6 && t < 2.65) {
+    const p = eo(prog(t, 1.6, 1.92));
+    const blur = lerp(18, 0, p);
+    const o = t > 2.48 ? 1 - prog(t, 2.48, 2.65) : 1;
+    html += `<div class="layer" style="opacity:${p * o};filter:blur(${blur}px);transform:translateX(${lerp(80, 0, p)}px);">
+      <div class="hero"><span class="blue">Big</span> <span class="ink">campus.</span></div>
+    </div>`;
+  }
+  // Part 4: 2.6 - 3.6 "Clear path." (clean thin typography, NO underline)
+  if (t >= 2.6 && t < 3.65) {
+    const p = eo(prog(t, 2.6, 2.92));
+    const o = t > 3.48 ? 1 - prog(t, 3.48, 3.65) : 1;
+    html += `<div class="layer" style="opacity:${p * o};transform:translateY(${lerp(26, 0, p)}px) scale(${lerp(0.95, 1.03, prog(t, 2.6, 3.65))});filter:blur(${lerp(12, 0, p)}px);">
+      <div class="hero"><span class="ink">Clear</span> <span class="blue">path.</span></div>
+    </div>`;
+  }
+  // Part 5: 3.6 - 4.8 "Find [anywhere] fast." — modern frosted glass icon pill
+  if (t >= 3.6 && t < 4.85) {
+    const p = eo(prog(t, 3.6, 4.0));
+    const split = eo(prog(t, 3.75, 4.3));
+    const o = t > 4.68 ? 1 - prog(t, 4.68, 4.85) : 1;
+    html += `<div class="layer" style="opacity:${p * o};gap:${Math.round(lerp(10, 34, split))}px;">
+      <div class="hero-md ink" style="transform:translateX(${lerp(40, 0, split)}px);">Find</div>
+      <div class="pill" style="transform:scale(${lerp(0.45, 1, split)}) translateY(${lerp(-36, 0, split)}px);opacity:${split};">
+        <span class="pill-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/>
+            <circle cx="12" cy="11" r="2.2"/>
+          </svg>
+        </span>
+        <span>anywhere</span>
+      </div>
+      <div class="hero-md sky" style="transform:translateX(${lerp(-40, 0, split)}px);">fast.</div>
+    </div>`;
+  }
+  // Part 6: 4.8 - 6.2 "Just ask." + modern translucent glass card + sleek mic pill + typewriter
+  if (t >= 4.8 && t < 6.25) {
+    const p = eo(prog(t, 4.8, 5.2));
+    const sheet = eo(prog(t, 4.95, 5.42));
+    const stretch = eo(prog(t, 5.15, 5.55));
+    const msg = "Where do I go?";
+    const chars = Math.floor(prog(t, 5.25, 6.0) * msg.length);
+    const o = t > 6.08 ? 1 - prog(t, 6.08, 6.25) : 1;
+    html += `<div class="layer" style="flex-direction:column;gap:48px;opacity:${o};">
+      <div class="hero-md ink" style="opacity:${p};transform:translateY(${lerp(20, 0, p)}px);">Just <span class="blue">ask.</span></div>
+      <div class="card" style="width:980px;height:154px;display:flex;align-items:center;padding:0 30px;gap:30px;transform:translateY(${lerp(160, 0, sheet)}px) scale(${lerp(0.95, 1, sheet)});opacity:${sheet};">
+        <div style="width:${Math.round(lerp(76, 178, stretch))}px;height:76px;border-radius:999px;background:linear-gradient(135deg,rgba(37,99,235,0.92),rgba(56,189,248,0.86));box-shadow:0 14px 32px rgba(37,99,235,0.28),inset 0 1px 0 rgba(255,255,255,0.45);display:flex;align-items:center;justify-content:center;gap:10px;color:#FFF;font-size:21px;font-weight:400;letter-spacing:0.06em;overflow:hidden;white-space:nowrap;flex-shrink:0;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <rect x="9" y="3" width="6" height="11" rx="3"/>
+            <path d="M5 11a7 7 0 0 0 14 0"/>
+            <path d="M12 18v3"/>
+          </svg>
+          ${stretch > 0.62 ? `<span>LISTENING</span>` : ""}
+        </div>
+        <div style="font-size:48px;font-weight:300;color:#0F172A;letter-spacing:-0.02em;flex:1;">${msg.slice(0, chars)}<span style="display:inline-block;width:3px;height:48px;border-radius:2px;background:#2563EB;vertical-align:middle;margin-left:5px;opacity:${Math.floor(t*5)%2===0?1:0.15};"></span></div>
+      </div>
+    </div>`;
+  }
+  // Part 7: 6.2 - 7.6 "Voice. Map. Plans."
+  if (t >= 6.2 && t < 7.65) {
+    const w1 = eo(prog(t, 6.2, 6.5));
+    const w2 = eo(prog(t, 6.58, 6.88));
+    const w3 = eo(prog(t, 6.96, 7.26));
+    const o = t > 7.46 ? 1 - prog(t, 7.46, 7.65) : 1;
+    html += `<div class="layer" style="gap:48px;opacity:${o};">
+      <div class="hero blue" style="opacity:${w1};filter:blur(${lerp(12,0,w1)}px);transform:translateY(${lerp(24,0,w1)}px);">Voice.</div>
+      <div class="hero sky" style="opacity:${w2};filter:blur(${lerp(12,0,w2)}px);transform:translateY(${lerp(24,0,w2)}px);">Map.</div>
+      <div class="hero ink" style="opacity:${w3};filter:blur(${lerp(12,0,w3)}px);transform:translateY(${lerp(24,0,w3)}px);">Plans.</div>
+    </div>`;
+  }
+  // Part 8: 7.6 - 9.2 "Scan. Walk. Arrive." + white flash + minimal path draw
+  if (t >= 7.6 && t < 9.25) {
+    flash = Math.max(0, 1 - prog(t, 7.6, 7.9)) * 0.85;
+    const p = eo(prog(t, 7.68, 8.05));
+    const draw = eo(prog(t, 7.85, 8.95));
+    const o = t > 9.05 ? 1 - prog(t, 9.05, 9.25) : 1;
+    const dashLen = 1040;
+    html += `<div class="layer" style="flex-direction:column;gap:48px;opacity:${p * o};">
+      <div class="hero-md" style="display:flex;gap:48px;">
+        <span class="ink">Scan.</span>
+        <span class="blue">Walk.</span>
+        <span class="sky">Arrive.</span>
+      </div>
+      <svg width="1080" height="90" viewBox="0 0 1080 90">
+        <path d="M40 45 H1040" stroke="rgba(15,23,42,0.08)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 45 H1040" stroke="#2563EB" stroke-width="5" stroke-linecap="round"
+          stroke-dasharray="${dashLen}" stroke-dashoffset="${Math.round(dashLen * (1 - draw))}"/>
+        <circle cx="40" cy="45" r="14" fill="#2563EB"/>
+        <circle cx="540" cy="45" r="${draw > 0.5 ? 13 : 8}" fill="${draw > 0.5 ? '#38BDF8' : 'rgba(15,23,42,0.16)'}"/>
+        <circle cx="1040" cy="45" r="${draw > 0.92 ? 15 : 9}" fill="${draw > 0.92 ? '#2563EB' : 'rgba(15,23,42,0.16)'}"/>
+      </svg>
+    </div>`;
+  }
+  // Part 9: 9.2 - 11.0 3D Fanned Layered Cards (reference style) + "One campus. Connected."
+  if (t >= 9.2 && t < 11.08) {
+    const p = eo(prog(t, 9.2, 9.75));
+    const out = prog(t, 10.75, 11.08);
+    const fan = eo(prog(t, 9.3, 10.1));
+    const dx = lerp(340, 0, p) + out * 320;
+    const dy = lerp(220, 0, p) + out * 180;
+    html += `
+      <div class="layer" style="opacity:${p * (1 - out)};perspective:1600px;">
+        <!-- Top-Left: Ribbed Periwinkle Card -->
+        <div class="ref-card ref-card-ribbed ref-mini-card" style="position:absolute;left:90px;top:110px;transform:translate(${-dx}px,${-dy}px) rotate(${lerp(-6, -13, fan)}deg) rotateY(14deg);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:400;letter-spacing:0.16em;color:rgba(255,255,255,0.82);text-transform:uppercase;">VPPCOE&amp;VA</span>
+            <div class="ref-chip"></div>
+          </div>
+          <div>
+            <div style="font-size:32px;font-weight:300;color:#FFFFFF;letter-spacing:-0.02em;">Voice Guide</div>
+            <div style="font-size:15px;font-weight:300;color:rgba(255,255,255,0.78);margin-top:4px;">Ask naturally</div>
+          </div>
+        </div>
+        <!-- Top-Right: Lavender Metallic Card -->
+        <div class="ref-card ref-card-lavender ref-mini-card" style="position:absolute;right:90px;top:110px;transform:translate(${dx}px,${-dy}px) rotate(${lerp(6, 12, fan)}deg) rotateY(-14deg);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:400;letter-spacing:0.16em;color:rgba(15,23,42,0.58);text-transform:uppercase;">VPPCOE&amp;VA</span>
+            <div class="ref-chip" style="border-color:rgba(255,255,255,0.75);"></div>
+          </div>
+          <div>
+            <div style="font-size:32px;font-weight:300;color:#0F172A;letter-spacing:-0.02em;">Live Map</div>
+            <div style="font-size:15px;font-weight:300;color:rgba(15,23,42,0.68);margin-top:4px;">Fastest route</div>
+          </div>
+        </div>
+        <!-- Bottom-Left: Frost Indigo Card -->
+        <div class="ref-card ref-card-frost ref-mini-card" style="position:absolute;left:110px;bottom:105px;transform:translate(${-dx}px,${dy}px) rotate(${lerp(5, 10, fan)}deg) rotateY(14deg);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:400;letter-spacing:0.16em;color:rgba(255,255,255,0.82);text-transform:uppercase;">VPPCOE&amp;VA</span>
+            <div class="ref-chip"></div>
+          </div>
+          <div>
+            <div style="font-size:32px;font-weight:300;color:#FFFFFF;letter-spacing:-0.02em;">Campus Plans</div>
+            <div style="font-size:15px;font-weight:300;color:rgba(255,255,255,0.8);margin-top:4px;">Architectural view</div>
+          </div>
+        </div>
+        <!-- Bottom-Right: Obsidian Dark Metallic Card -->
+        <div class="ref-card ref-card-obsidian ref-mini-card" style="position:absolute;right:110px;bottom:105px;transform:translate(${dx}px,${dy}px) rotate(${lerp(-5, -11, fan)}deg) rotateY(-14deg);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:400;letter-spacing:0.16em;color:rgba(255,255,255,0.58);text-transform:uppercase;">VPPCOE&amp;VA</span>
+            <div class="ref-chip" style="border-color:rgba(255,255,255,0.32);"></div>
+          </div>
+          <div>
+            <div style="font-size:32px;font-weight:300;color:#FFFFFF;letter-spacing:-0.02em;">3D Campus</div>
+            <div style="font-size:15px;font-weight:300;color:rgba(255,255,255,0.68);margin-top:4px;">Interactive model</div>
+          </div>
+        </div>
+        <div class="hero-md" style="flex-direction:column;display:flex;gap:8px;transform:scale(${lerp(0.92,1,p)});position:relative;z-index:5;">
+          <span class="ink">One campus.</span>
+          <span class="blue">Connected.</span>
+        </div>
+      </div>`;
+  }
+  // Part 10: 11.0 - 13.0 Brand Reveal (pure typography — NO icon)
+  if (t >= 11.0) {
+    const p = eo(prog(t, 11.0, 11.55));
+    const drift = prog(t, 11.55, 13.0) * 0.035;
+    html += `<div class="layer" style="flex-direction:column;gap:14px;opacity:${p};filter:blur(${lerp(14, 0, p)}px);transform:scale(${lerp(0.94, 1.0, p) + drift});">
+      <div style="font-size:30px;font-weight:400;letter-spacing:0.22em;color:#2563EB;text-transform:uppercase;">VPPCOE&amp;VA</div>
+      <div style="font-size:84px;font-weight:300;letter-spacing:-0.032em;color:#0F172A;line-height:1.06;text-align:center;">Smart Campus Navigator</div>
+    </div>`;
+  }
+
+  return { html, flash };
+}
+
+// ---------- PHASE 2: 00:13 – 00:25 (Voice Guide) ----------
+function renderPhase2(t) {
+  const lt = t - 13;
+  let html = "";
+  let flash = 0;
+
+  // 0.0 - 1.2 "Just speak."
+  if (lt < 1.25) {
+    const p = eo(prog(lt, 0, 0.35));
+    const o = lt > 1.05 ? 1 - prog(lt, 1.05, 1.25) : 1;
+    html += `<div class="layer" style="opacity:${p*o};transform:translateY(${lerp(30,0,p)}px);">
+      <div class="hero"><span class="ink">Just</span> <span class="blue">speak.</span></div>
+    </div>`;
+  }
+  // 1.2 - 2.8 Home button zoom + cursor tap
+  if (lt >= 1.2 && lt < 2.85) {
+    const p = eo(prog(lt, 1.2, 1.6));
+    const curT = eo(prog(lt, 1.45, 2.2));
+    const click = lt > 2.28 && lt < 2.55 ? 0.94 : 1.0;
+    const ripple = eo(prog(lt, 2.28, 2.8));
+    html += `<div class="layer" style="opacity:${p};transform:scale(${lerp(0.95, 1.06, p)});">
+      <div class="card" style="width:920px;padding:56px 64px;display:flex;flex-direction:column;gap:28px;position:relative;">
+        <div style="font-size:24px;font-weight:700;color:#2563EB;letter-spacing:0.08em;text-transform:uppercase;">VPPCOE&amp;VA · Smart Campus</div>
+        <div style="font-size:58px;font-weight:700;color:#0F172A;letter-spacing:-0.03em;">Where do you want to go?</div>
+        <div style="height:86px;border-radius:24px;background:#F8FAFC;border:1.5px solid #E2E8F0;display:flex;align-items:center;padding:0 28px;font-size:30px;color:#94A3B8;">Search destinations, departments, or facilities</div>
+        <div style="position:relative;align-self:flex-start;">
+          <div style="position:absolute;inset:-14px;border-radius:999px;border:4px solid rgba(37,99,235,${(1-ripple)*0.6});transform:scale(${lerp(0.9,1.25,ripple)});opacity:${lt>2.28?1:0};"></div>
+          <div style="background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#FFF;padding:26px 46px;border-radius:999px;font-size:32px;font-weight:600;box-shadow:0 18px 40px rgba(37,99,235,0.28);transform:scale(${click});">
+            Talk to Campus Guide
+          </div>
+        </div>
+        <div style="position:absolute;left:${lerp(660, 230, curT)}px;top:${lerp(420, 325, curT)}px;">${CURSOR_SVG}</div>
+      </div>
+    </div>`;
+  }
+  // 2.8 - 6.0 Listening + waveform + speech quote
+  if (lt >= 2.8 && lt < 6.05) {
+    const p = eo(prog(lt, 2.8, 3.25));
+    const q = "“Take me to the library.”";
+    const chars = Math.floor(prog(lt, 4.1, 5.25) * q.length);
+    const o = lt > 5.85 ? 1 - prog(lt, 5.85, 6.05) : 1;
+    let bars = "";
+    for (let i = 0; i < 15; i++) {
+      const h = 24 + Math.abs(Math.sin(lt * 7.5 + i * 0.55)) * 78 * p;
+      bars += `<div style="width:12px;height:${h.toFixed(1)}px;border-radius:99px;background:linear-gradient(180deg,#2563EB,#38BDF8);"></div>`;
+    }
+    html += `<div class="layer" style="flex-direction:column;gap:40px;opacity:${p*o};">
+      <div style="font-size:28px;font-weight:700;color:#2563EB;letter-spacing:0.12em;text-transform:uppercase;">Listening…</div>
+      <div class="card" style="width:780px;height:210px;display:flex;align-items:center;justify-content:center;gap:16px;">
+        ${bars}
+      </div>
+      <div class="pill" style="opacity:${lt>4.0?1:0};min-width:520px;justify-content:center;font-size:40px;">
+        ${q.slice(0, chars)}
+      </div>
+    </div>`;
+  }
+  // 6.0 - 7.4 "Got it." + top progress line
+  if (lt >= 6.0 && lt < 7.45) {
+    const p = eo(prog(lt, 6.0, 6.32));
+    const bar = eo(prog(lt, 6.1, 6.9));
+    const o = lt > 7.25 ? 1 - prog(lt, 7.25, 7.45) : 1;
+    html += `<div class="layer" style="flex-direction:column;gap:36px;opacity:${p*o};">
+      <div style="width:760px;height:12px;border-radius:99px;background:#E2E8F0;overflow:hidden;">
+        <div style="width:${Math.round(bar*100)}%;height:100%;background:linear-gradient(90deg,#2563EB,#38BDF8);"></div>
+      </div>
+      <div class="hero blue">Got it.</div>
+    </div>`;
+  }
+  // 7.4 - 10.6 Single step instruction swap
+  if (lt >= 7.4 && lt < 10.65) {
+    const step2 = lt >= 9.0;
+    const p = step2 ? eo(prog(lt, 9.0, 9.35)) : eo(prog(lt, 7.4, 7.8));
+    const label = step2 ? "Turn right ahead." : "Walk straight ahead.";
+    const sub = step2 ? "Next cue ready" : "Follow the main corridor";
+    const arrowRot = step2 ? "90deg" : "0deg";
+    html += `<div class="layer">
+      <div class="card" style="width:940px;padding:48px 56px;display:flex;align-items:center;gap:40px;opacity:${p};transform:translateY(${lerp(28,0,p)}px);">
+        <div style="width:116px;height:116px;border-radius:30px;background:linear-gradient(135deg,#2563EB,#38BDF8);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(${arrowRot});">
+            <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:24px;font-weight:700;color:#2563EB;text-transform:uppercase;letter-spacing:0.08em;">${sub}</div>
+          <div style="font-size:66px;font-weight:700;color:#0F172A;letter-spacing:-0.035em;margin-top:6px;">${label}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+  // 10.6 - 12.0 "Calm. Clear. Guided."
+  if (lt >= 10.6) {
+    const w1 = eo(prog(lt, 10.6, 10.9));
+    const w2 = eo(prog(lt, 10.95, 11.25));
+    const w3 = eo(prog(lt, 11.3, 11.6));
+    html += `<div class="layer" style="gap:44px;">
+      <div class="hero ink" style="opacity:${w1};filter:blur(${lerp(12,0,w1)}px);">Calm.</div>
+      <div class="hero sky" style="opacity:${w2};filter:blur(${lerp(12,0,w2)}px);">Clear.</div>
+      <div class="hero blue" style="opacity:${w3};filter:blur(${lerp(12,0,w3)}px);">Guided.</div>
+    </div>`;
+  }
+  return { html, flash };
+}
+
+// ---------- PHASE 3: 00:25 – 00:37 (Live 2D Map & Accessible Routing) ----------
+function renderPhase3(t) {
+  const lt = t - 25;
+  let html = "";
+  let flash = 0;
+
+  if (lt < 1.25) {
+    flash = Math.max(0, 1 - prog(lt, 0, 0.25)) * 0.85;
+    const p = eo(prog(lt, 0.08, 0.42));
+    html += `<div class="layer" style="opacity:${p};"><div class="hero"><span class="ink">See</span> <span class="blue">every turn.</span></div></div>`;
+  } else if (lt < 9.6) {
+    const isLift = lt >= 5.2;
+    const draw = isLift ? eo(prog(lt, 5.2, 6.7)) : eo(prog(lt, 1.2, 3.8));
+    const toggleSlide = eo(prog(lt, 4.9, 5.25));
+    const title = isLift ? "Step-free routing." : "Shortest path.";
+    const pathD = isLift
+      ? "M 180 430 L 180 280 L 420 280 L 420 140 L 820 140"
+      : "M 180 430 L 520 430 L 520 240 L 820 240 L 820 140";
+    const len = 1150;
+    const dotX = isLift ? lerp(180, 820, draw) : lerp(180, 820, draw);
+    const dotY = isLift ? lerp(430, 140, draw) : lerp(430, 140, draw);
+
+    html += `<div class="layer" style="flex-direction:column;gap:30px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;width:1120px;">
+        <div class="hero-sm"><span class="ink">${title.split(" ")[0]}</span> <span class="blue">${title.split(" ").slice(1).join(" ")}</span></div>
+        <div style="background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:999px;padding:8px;display:flex;gap:8px;box-shadow:0 10px 30px rgba(37,99,235,0.08);position:relative;">
+          <div style="position:absolute;top:8px;bottom:8px;width:170px;border-radius:999px;background:#2563EB;left:${Math.round(lerp(8, 186, toggleSlide))}px;"></div>
+          <div style="width:170px;padding:12px 0;text-align:center;font-size:24px;font-weight:600;position:relative;z-index:2;color:${toggleSlide < 0.5 ? '#FFF' : '#64748B'};">Fastest</div>
+          <div style="width:170px;padding:12px 0;text-align:center;font-size:24px;font-weight:600;position:relative;z-index:2;color:${toggleSlide >= 0.5 ? '#FFF' : '#64748B'};">Lift-Only</div>
+        </div>
+      </div>
+      <div class="card" style="width:1120px;height:560px;position:relative;overflow:hidden;padding:30px;">
+        <svg width="1060" height="500" viewBox="0 0 1060 500">
+          <!-- Floor blocks -->
+          <rect x="60" y="60" width="940" height="390" rx="26" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="220" y="100" width="260" height="140" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+          <rect x="560" y="280" width="380" height="130" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+          <rect x="220" y="310" width="260" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+          <rect x="560" y="90" width="180" height="120" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+          <!-- Route line -->
+          <path d="${pathD}" fill="none" stroke="${isLift ? '#38BDF8' : '#2563EB'}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"
+            stroke-dasharray="${len}" stroke-dashoffset="${Math.round(len * (1 - draw))}"/>
+          <!-- Lift badge -->
+          ${isLift ? `<g transform="translate(420,280)"><circle r="24" fill="#2563EB"/><text y="7" text-anchor="middle" fill="#FFF" font-size="16" font-weight="700">LIFT</text></g>` : ''}
+          <!-- Start & Destination Pins -->
+          <circle cx="180" cy="430" r="18" fill="#0F172A"/>
+          <circle cx="820" cy="140" r="22" fill="#2563EB" stroke="#DBEAFE" stroke-width="8"/>
+          <text x="180" y="472" text-anchor="middle" fill="#64748B" font-size="20" font-weight="600">Entrance</text>
+          <text x="820" y="98" text-anchor="middle" fill="#0F172A" font-size="22" font-weight="700">Destination</text>
+        </svg>
+        <div style="position:absolute;bottom:28px;left:36px;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:999px;padding:10px 24px;font-size:22px;font-weight:700;color:#2563EB;">
+          ${isLift ? "Step-free accessible route active" : "Shortest corridor route active"}
+        </div>
+      </div>
+    </div>`;
+  } else if (lt < 10.8) {
+    const num = Math.min(100, Math.round(lerp(72, 100, eo(prog(lt, 9.6, 10.5)))));
+    html += `<div class="layer" style="flex-direction:column;gap:34px;">
+      <div class="hero tabular"><span class="blue">${num}%</span> <span class="ink">in sync.</span></div>
+      <div style="width:760px;height:42px;border-radius:999px;background:#E2E8F0;padding:6px;">
+        <div style="width:${num}%;height:100%;border-radius:999px;background:linear-gradient(90deg,#2563EB,#38BDF8);"></div>
+      </div>
+    </div>`;
+  } else {
+    const p = eo(prog(lt, 10.8, 11.2));
+    let flecks = "";
+    const colors = ["#2563EB", "#38BDF8", "#93C5FD", "#60A5FA"];
+    for (let i = 0; i < 16; i++) {
+      const ang = (i / 16) * Math.PI * 2;
+      const dist = lerp(40, 260, p);
+      flecks += `<div class="confetti" style="width:16px;height:10px;background:${colors[i%4]};left:${960 + Math.cos(ang)*dist}px;top:${500 + Math.sin(ang)*dist}px;transform:rotate(${i*35 + p*120}deg);opacity:${1-p*0.4};"></div>`;
+    }
+    html += `<div class="layer" style="flex-direction:column;gap:28px;">
+      ${flecks}
+      <div style="width:164px;height:164px;border-radius:50%;background:linear-gradient(135deg,#DBEAFE,#EFF6FF);border:4px solid #2563EB;display:flex;align-items:center;justify-content:center;transform:scale(${lerp(0.6,1,p)});box-shadow:0 24px 60px rgba(37,99,235,0.22);">
+        <svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <div class="hero blue">Arrived.</div>
+    </div>`;
+  }
+  return { html, flash };
+}
+
+// ---------- PHASE 4: 00:37 – 00:49 (QR, Plans & 3D Campus) ----------
+function renderPhase4(t) {
+  const lt = t - 37;
+  let html = "";
+  let flash = 0;
+
+  // 0 - 4.4 QR Signage Scan & Anchor Confirmation
+  if (lt < 4.5) {
+    const p = eo(prog(lt, 0, 0.45));
+    const scanY = (lt * 220) % 210;
+    const confirmed = lt >= 3.0;
+    const toastP = eo(prog(lt, 3.0, 3.35));
+    html += `<div class="layer" style="gap:96px;opacity:${p};">
+      <div style="width:460px;">
+        <div class="hero-sm" style="color:#0F172A;">${confirmed ? "Starting point" : "Scan to"}</div>
+        <div class="hero-sm blue">${confirmed ? "set." : "anchor."}</div>
+        <div style="font-size:28px;color:#64748B;margin-top:20px;line-height:1.45;">Scan any campus QR sign to start right where you stand.</div>
+      </div>
+      <div class="card" style="width:360px;height:440px;padding:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:20px;">
+        <div style="font-size:18px;font-weight:700;color:#2563EB;letter-spacing:0.1em;">VPPCOE&amp;VA SIGNAGE</div>
+        <div style="width:220px;height:220px;border-radius:20px;background:#FFFFFF;border:3px solid #2563EB;padding:18px;position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
+          ${[1,1,1,0,1, 1,0,1,1,0, 1,1,1,0,1, 0,1,0,1,1, 1,0,1,1,1].map(v => `<div style="background:${v?'#0F172A':'#F1F5F9'};border-radius:3px;"></div>`).join("")}
+          ${!confirmed ? `<div style="position:absolute;left:0;right:0;top:${scanY}px;height:5px;background:#2563EB;box-shadow:0 0 18px #38BDF8;"></div>` : ""}
+        </div>
+        <div style="font-size:20px;font-weight:600;color:#64748B;">Scan to navigate</div>
+        ${confirmed ? `<div style="position:absolute;top:-28px;left:24px;right:24px;background:#2563EB;color:#FFF;padding:14px 20px;border-radius:18px;font-size:20px;font-weight:700;text-align:center;box-shadow:0 16px 34px rgba(37,99,235,0.3);transform:translateY(${lerp(-24,0,toastP)}px);opacity:${toastP};">✓ Location Confirmed</div>` : ""}
+      </div>
+    </div>`;
+  }
+  // 4.5 - 8.2 Architectural Plans -> 3D Y-axis Flip
+  else if (lt < 8.4) {
+    const flip = eio(prog(lt, 6.2, 7.1));
+    const deg = lerp(0, 180, flip);
+    const show3D = flip >= 0.5;
+    html += `<div class="layer" style="flex-direction:column;gap:34px;perspective:1600px;">
+      <div class="hero-sm">${show3D ? `<span class="ink">See it</span> <span class="blue">in 3D.</span>` : `<span class="ink">Every plan.</span> <span class="blue">Clear.</span>`}</div>
+      <div class="card" style="width:980px;height:500px;transform:rotateY(${show3D ? deg - 180 : deg}deg);display:flex;align-items:center;justify-content:center;padding:34px;background:${show3D ? 'linear-gradient(135deg,#EFF6FF,#FFFFFF)' : '#FFFFFF'};">
+        ${show3D ? `
+          <svg width="860" height="400" viewBox="0 0 860 400">
+            <!-- Isometric light-mode 3D campus model -->
+            <polygon points="430,360 140,220 430,90 720,220" fill="#E0F2FE" stroke="#93C5FD" stroke-width="2"/>
+            <!-- Wing A block -->
+            <polygon points="240,180 390,110 470,150 320,220" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+            <polygon points="240,180 320,220 320,270 240,230" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+            <polygon points="320,220 470,150 470,200 320,270" fill="#BFDBFE" stroke="#2563EB" stroke-width="2"/>
+            <!-- Wing B block -->
+            <polygon points="440,210 590,140 660,175 510,245" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+            <polygon points="440,210 510,245 510,295 440,260" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+            <polygon points="510,245 660,175 660,225 510,295" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/>
+            <!-- 3D Route glow -->
+            <polyline points="200,260 320,240 430,220 530,250" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="530" cy="250" r="14" fill="#2563EB" stroke="#FFFFFF" stroke-width="4"/>
+            <!-- Kiosk stand indicator -->
+            <rect x="392" y="290" width="20" height="44" rx="4" fill="#0F172A"/>
+            <rect x="386" y="276" width="32" height="22" rx="4" fill="#2563EB"/>
+            <text x="432" y="314" fill="#0F172A" font-size="18" font-weight="700">Floor Directory Kiosk</text>
+          </svg>
+        ` : `
+          <svg width="860" height="400" viewBox="0 0 860 400">
+            <rect x="20" y="20" width="820" height="360" rx="16" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/>
+            <line x1="20" y1="150" x2="840" y2="150" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="20" y1="250" x2="840" y2="250" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="280" y1="20" x2="280" y2="380" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="560" y1="20" x2="560" y2="380" stroke="#CBD5E1" stroke-width="2"/>
+            <rect x="44" y="44" width="212" height="84" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+            <rect x="304" y="272" width="232" height="84" rx="8" fill="#EFF6FF" stroke="#38BDF8" stroke-width="2"/>
+            <text x="150" y="92" text-anchor="middle" fill="#2563EB" font-size="20" font-weight="700">Architectural Plan</text>
+            <text x="420" y="320" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="600">Wing Layout</text>
+          </svg>
+        `}
+      </div>
+    </div>`;
+  }
+  // 8.4 - 12.0 "Physical meets digital." -> "All connected."
+  else {
+    const p = eo(prog(lt, 8.4, 8.9));
+    const phaseEnd = lt >= 10.6;
+    html += `<div class="layer" style="opacity:${p};">
+      <div class="hero">${phaseEnd ? `<span class="blue">All connected.</span>` : `<span class="ink">Physical meets</span> <span class="blue">digital.</span>`}</div>
+    </div>`;
+  }
+  return { html, flash };
+}
+
+// ---------- PHASE 5: 00:49 – 01:00 (Platform, PWA & Outro) ----------
+function renderPhase5(t) {
+  const lt = t - 49;
+  let html = "";
+  let flash = 0;
+
+  // 0 - 3.6 Staggered Light Bento Grid
+  if (lt < 3.6) {
+    const cards = [
+      { title: "Brand Identity", sub: "Cohesive colors & type", color: "#2563EB" },
+      { title: "Signage System", sub: "Gateway to room level", color: "#38BDF8" },
+      { title: "Voice Guide", sub: "Calm turn-by-turn help", color: "#2563EB" },
+      { title: "Installable PWA", sub: "Mobile ready instantly", color: "#0F172A" },
+    ];
+    html += `<div class="layer" style="flex-direction:column;gap:42px;">
+      <div class="hero-md"><span class="ink">One identity.</span> <span class="blue">One system.</span></div>
+      <div style="display:grid;grid-template-columns:repeat(2, 460px);gap:28px;">
+        ${cards.map((c, i) => {
+          const p = eo(prog(lt, 0.25 + i * 0.22, 0.85 + i * 0.22));
+          return `<div class="card" style="padding:36px 40px;opacity:${p};transform:translateY(${lerp(36,0,p)}px);border-color:${i===3?'#BFDBFE':'#E2E8F0'};">
+            <div style="width:18px;height:18px;border-radius:6px;background:${c.color};margin-bottom:18px;"></div>
+            <div style="font-size:36px;font-weight:700;color:#0F172A;letter-spacing:-0.025em;">${c.title}</div>
+            <div style="font-size:22px;color:#64748B;margin-top:8px;">${c.sub}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`;
+  }
+  // 3.6 - 5.4 "Built to grow."
+  else if (lt < 5.4) {
+    const p = eo(prog(lt, 3.6, 4.1));
+    html += `<div class="layer" style="flex-direction:column;gap:18px;opacity:${p};">
+      <div class="hero"><span class="ink">Built</span> <span class="blue">to grow.</span></div>
+      <div style="font-size:34px;color:#64748B;font-weight:500;">Designed for one campus — or many.</div>
+    </div>`;
+  }
+  // 5.4 - 7.0 "Open Navigator" button morph -> star arc
+  else if (lt < 7.0) {
+    const p = eo(prog(lt, 5.4, 5.8));
+    const arc = eio(prog(lt, 6.1, 6.95));
+    if (lt < 6.15) {
+      html += `<div class="layer" style="opacity:${p};">
+        <div style="padding:28px 64px;border-radius:999px;background:linear-gradient(135deg,#2563EB,#38BDF8);color:#FFF;font-size:40px;font-weight:700;box-shadow:0 24px 60px rgba(37,99,235,0.28);transform:scale(${lerp(0.88,1,p)});">Open Navigator</div>
+      </div>`;
+    } else {
+      const sx = lerp(960, 1280, arc);
+      const sy = lerp(540, 480, arc) - Math.sin(arc * Math.PI) * 160;
+      html += `<div class="layer">
+        <div style="position:absolute;left:${sx}px;top:${sy}px;width:62px;height:62px;background:linear-gradient(135deg,#2563EB,#38BDF8);border-radius:18px;transform:translate(-50%,-50%) rotate(${arc*180}deg);box-shadow:0 16px 40px rgba(37,99,235,0.3);"></div>
+      </div>`;
+    }
+  }
+  // 7.0 - 8.6 "Ask. Follow. Arrive."
+  else if (lt < 8.6) {
+    const w1 = eo(prog(lt, 7.0, 7.3));
+    const w2 = eo(prog(lt, 7.3, 7.6));
+    const w3 = eo(prog(lt, 7.6, 7.9));
+    html += `<div class="layer" style="gap:44px;">
+      <div class="hero blue" style="opacity:${w1};">Ask.</div>
+      <div class="hero sky" style="opacity:${w2};">Follow.</div>
+      <div class="hero ink" style="opacity:${w3};">Arrive.</div>
+    </div>`;
+  }
+  // 8.6 - 11.0 Final Light-Mode Brand Hold
+  else {
+    const p = eo(prog(lt, 8.6, 9.2));
+    const drift = lerp(1.0, 1.02, prog(lt, 9.2, 11.0));
+    html += `<div class="layer" style="flex-direction:column;gap:30px;opacity:${p};transform:scale(${drift});">
+      <div style="display:flex;align-items:center;gap:38px;">
+        <div class="logo-box">${LOGO_SVG}</div>
+        <div>
+          <div style="font-size:32px;font-weight:700;letter-spacing:0.14em;color:#2563EB;text-transform:uppercase;">VPPCOE&amp;VA</div>
+          <div style="font-size:70px;font-weight:700;letter-spacing:-0.035em;color:#0F172A;line-height:1.05;">Smart Campus Navigator</div>
+        </div>
+      </div>
+      <div style="font-size:30px;color:#64748B;font-weight:500;letter-spacing:-0.01em;">One Campus. Clear Direction.</div>
+    </div>`;
+  }
+  return { html, flash };
+}
+
+window.renderAt = function(t) {
+  // Drift soft sky washes smoothly
+  document.getElementById("orb1").style.transform = `translate(${Math.sin(t*0.25)*60}px, ${Math.cos(t*0.2)*40}px)`;
+  document.getElementById("orb2").style.transform = `translate(${Math.cos(t*0.22)*55}px, ${Math.sin(t*0.18)*45}px)`;
+  document.getElementById("phase-chip").textContent = phaseName(t);
+  document.getElementById("time-chip").textContent = `${fmtTime(t)} / 01:00.0`;
+
+  let res;
+  if (t < 13) res = renderPhase1(t);
+  else if (t < 25) res = renderPhase2(t);
+  else if (t < 37) res = renderPhase3(t);
+  else if (t < 49) res = renderPhase4(t);
+  else res = renderPhase5(t);
+
+  document.getElementById("scene").innerHTML = res.html;
+  document.getElementById("flash").style.opacity = res.flash.toFixed(3);
+};
+
+window.renderAt(0);
+</script>
+</body>
+</html>
