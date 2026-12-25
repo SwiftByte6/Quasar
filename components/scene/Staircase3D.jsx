@@ -81,7 +81,6 @@ export default function Staircase3D({ connector, floorCount = 7, exploded = fals
           key={`col-${idx}`}
           position={[cx, totalSpanH / 2 + 1.4, cz]}
           geometry={geos.colGeo}
-          castShadow
           material={isSteel ? materials.steelStair : materials.mullion}
         />
       ))}
@@ -106,7 +105,6 @@ export default function Staircase3D({ connector, floorCount = 7, exploded = fals
               position={[0, SLAB_THICKNESS / 2, entryLandingZ]}
               geometry={geos.entryLandingGeo}
               receiveShadow
-              castShadow
               material={stepMat}
             />
 
@@ -115,7 +113,6 @@ export default function Staircase3D({ connector, floorCount = 7, exploded = fals
               position={[0, rise + 0.08, midLandingZ]}
               geometry={geos.midLandingGeo}
               receiveShadow
-              castShadow
               material={stepMat}
             />
 
@@ -124,8 +121,6 @@ export default function Staircase3D({ connector, floorCount = 7, exploded = fals
               position={[leftCenterX, rise * 0.5 + 0.06, f1MidZ]}
               rotation={[slopeAngle, 0, 0]}
               geometry={geos.waistGeo}
-              castShadow
-              receiveShadow
               material={stepMat}
             />
 
@@ -139,8 +134,6 @@ export default function Staircase3D({ connector, floorCount = 7, exploded = fals
                   zFront - (s + 0.5) * treadD,
                 ]}
                 geometry={geos.treadGeo}
-                castShadow
-                receiveShadow
                 material={stepMat}
               />
             ))}
@@ -150,8 +143,6 @@ export default function Staircase3D({ connector, floorCount = 7, exploded = fals
               position={[rightCenterX, rise * 1.5 + 0.06, f1MidZ]}
               rotation={[-slopeAngle, 0, 0]}
               geometry={geos.waistGeo}
-              castShadow
-              receiveShadow
               material={stepMat}
             />
 
@@ -165,8 +156,6 @@ export default function Staircase3D({ connector, floorCount = 7, exploded = fals
                   zBack + (s + 0.5) * treadD,
                 ]}
                 geometry={geos.treadGeo}
-                castShadow
-                receiveShadow
                 material={stepMat}
               />
             ))}

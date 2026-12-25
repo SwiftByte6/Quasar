@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96">
+  <rect width="320" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="12" y="8" width="80" height="80" rx="16" fill="#f0fdfa"/>
+  <g transform="translate(12, 8)"><path d="M22 58 V38 A18 18 0 0 1 58 38 V58" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><path d="M28 52 L40 38 L52 52" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="52" r="4" fill="#0f766e"/><circle cx="40" cy="38" r="4" fill="#0f766e"/><circle cx="52" cy="52" r="4" fill="#0f766e"/></g>
+  <rect x="106" y="18" width="42" height="18" rx="5" fill="#0f766e"/>
+  <text x="127" y="31" fill="#ffffff" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">LAB</text>
+  <text x="106" y="54" fill="#1c232d" font-family="system-ui, sans-serif" font-size="14" font-weight="800">Computing &amp; Laboratory Hub</text>
+  <text x="106" y="72" fill="#475569" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Ground–Floor 6 Labs</text>
+</svg>

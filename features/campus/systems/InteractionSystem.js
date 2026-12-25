@@ -45,18 +45,6 @@ const STATIC_LANDMARKS = [
     actionLabel: '[E] Inspect Facility',
   },
   {
-    id: 'landmark-temple',
-    type: 'landmark',
-    displayName: 'Saraswati Temple Gazebo',
-    subtitle: 'Campus Courtyard Landmark · Ground Floor',
-    floorId: 'ground',
-    position: [24.5, 0, 28.5],
-    distance: 5.2,
-    locationId: null,
-    description: 'White marble octagonal gazebo shrine on the main front lawn.',
-    actionLabel: '[E] Inspect Landmark',
-  },
-  {
     id: 'landmark-visual-arts',
     type: 'landmark',
     displayName: 'Visual Arts Mural & Ramp',

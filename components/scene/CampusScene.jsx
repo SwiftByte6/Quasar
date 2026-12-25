@@ -13,8 +13,10 @@ import FloorGroup from '@/components/scene/FloorGroup';
 import RouteOverlay from '@/components/scene/RouteOverlay';
 import CameraRig from '@/components/scene/CameraRig';
 import PlayerController from '@/components/scene/PlayerController';
+import CinematicCameraController from '@/components/scene/CinematicCameraController';
+import { useCinematicSelector } from '@/features/campus/cinematic/cinematicStore';
 
-export default function CampusScene({ onSelectRoom, onSelectKiosk }) {
+export default function CampusScene({ onSelectRoom, onSelectKiosk, onFilmComplete }) {
   const building = useMemo(() => getBuildingInfo(), []);
   const floors = useMemo(() => getAllFloors(), []);
   const materials = useMemo(() => createCampusMaterials(), []);
@@ -31,6 +33,8 @@ export default function CampusScene({ onSelectRoom, onSelectKiosk }) {
   const focusTarget = useGameSelector((s) => s.focusTarget);
   const resetSignal = useGameSelector((s) => s.resetSignal);
   const cameraMode = useGameSelector((s) => s.cameraMode);
+  const cinematicPlaying = useCinematicSelector((s) => s.playing);
+  const directorOpen = useCinematicSelector((s) => s.directorOpen);
 
   useEffect(() => {
     return () => {
@@ -62,7 +66,7 @@ export default function CampusScene({ onSelectRoom, onSelectKiosk }) {
 
   return (
     <>
-      <CampusLighting />
+      <CampusLighting materials={materials} />
 
       {/* Campus surroundings & iconic landmarks (Gate, Turf, Temple, Visual Arts Mural) */}
       <CampusLandscape materials={materials} />
@@ -98,7 +102,7 @@ export default function CampusScene({ onSelectRoom, onSelectKiosk }) {
               nearPlayerRoomId={cameraMode === 'fp' ? nearPlayerRoomId : null}
               nearKioskId={cameraMode === 'fp' ? nearKioskId : null}
               routeTargetIds={routeTargetIds}
-              showRoomLabels={cameraMode === 'fp' ? false : showLabels && activeFloor === floor.id}
+              showRoomLabels={cameraMode === 'fp' || cinematicPlaying || directorOpen ? false : showLabels && activeFloor === floor.id}
               onSelectRoom={onSelectRoom}
               onSelectKiosk={onSelectKiosk}
             />
@@ -113,11 +117,12 @@ export default function CampusScene({ onSelectRoom, onSelectKiosk }) {
         activeFloor={activeFloor}
       />
 
-      {/* Camera Controller: Orbit Overview/Inspection vs First-Person Exploration */}
-      {cameraMode === 'fp' ? (
+      {/* Camera Controller: Cinematic Director vs First-Person Walk vs Orbit Overview */}
+      <CinematicCameraController onFilmComplete={onFilmComplete} />
+      {cameraMode === 'fp' && !cinematicPlaying && !directorOpen ? (
         <PlayerController building={building} roomsOnFloor={currentFloorRooms} />
       ) : (
-        <CameraRig focusTarget={focusTarget} resetSignal={resetSignal} />
+        <CameraRig focusTarget={focusTarget} resetSignal={resetSignal} enabled={!cinematicPlaying && !directorOpen} />
       )}
     </>
   );

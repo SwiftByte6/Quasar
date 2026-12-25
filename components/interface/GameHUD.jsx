@@ -6,6 +6,9 @@ import {
   AlertTriangle,
   ArrowLeft,
   Bot,
+  Camera,
+  Clapperboard,
+  Cloud,
   Compass,
   Eye,
   FileImage,
@@ -15,11 +18,14 @@ import {
   Maximize,
   Maximize2,
   MessageSquare,
+  Moon,
   Pause,
   QrCode,
   RotateCcw,
   Route as RouteIcon,
   Settings,
+  Sun,
+  Sunset,
   Tag,
 } from 'lucide-react';
 import { getAllFloors, getBuildingInfo } from '@/features/campus/services/locationService';
@@ -32,12 +38,15 @@ import {
   setGameState,
   subscribeTelemetry,
   transitionGameState,
+  updateSettings,
   useGameSelector,
 } from '@/features/campus/systems/GameStore';
 import SearchPanel from '@/components/interface/SearchPanel';
 import LocationPanel from '@/components/interface/LocationPanel';
 import RouteOverlayPanel from '@/components/interface/RouteOverlay';
 import Campus2DMap from '@/components/interface/Campus2DMap';
+import { CAMERA_VIEW_PRESETS } from '@/components/scene/CameraRig';
+import { setCinematicState, useCinematicSelector } from '@/features/campus/cinematic/cinematicStore';
 
 export default function GameHUD({
   onSelectLocation,
@@ -67,12 +76,15 @@ export default function GameHUD({
   const interaction = useGameSelector((s) => s.interactionTarget);
   const pointerLocked = useGameSelector((s) => s.pointerLocked);
   const highContrast = useGameSelector((s) => s.settings.highContrast);
+  const atmosphere = useGameSelector((s) => s.settings.atmosphere);
   const floorTransition = useGameSelector((s) => s.floorTransition);
   const tourActive = useGameSelector((s) => s.tour.active);
   const showAssistant = useGameSelector((s) => s.showAssistant);
 
   const [navProgress, setNavProgress] = useState(null);
   const [floorDrawerOpen, setFloorDrawerOpen] = useState(false);
+  const [viewPresetIdx, setViewPresetIdx] = useState(0);
+  const directorOpen = useCinematicSelector((s) => s.directorOpen);
 
   // Sync live route progress at ~4 Hz while walking with an active route (isolated to HUD state only)
   useEffect(() => {
@@ -203,6 +215,53 @@ export default function GameHUD({
             <span>{activeFloor === 'all' ? 'Floors' : activeFloor.replace('floor-', 'F').toUpperCase()}</span>
           </button>
 
+          {/* Camera View Presets (Overview -> Far View -> Quasar Stage -> Main Gate) */}
+          {viewMode === '3d' && cameraMode !== 'fp' && (
+            <button
+              onClick={() => {
+                const nextIdx = (viewPresetIdx + 1) % CAMERA_VIEW_PRESETS.length;
+                const preset = CAMERA_VIEW_PRESETS[nextIdx];
+                setViewPresetIdx(nextIdx);
+                setGameState({
+                  activeFloor: 'all',
+                  exploded: false,
+                  focusTarget: {
+                    position: preset.position,
+                    target: preset.target,
+                    nonce: Date.now(),
+                  },
+                });
+              }}
+              className="hidden items-center gap-1 rounded-lg bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-white/15 sm:flex"
+              title="Cycle Camera View (Overview · Far View · Quasar Stage · Main Gate)"
+            >
+              <Camera className="h-3.5 w-3.5 text-sky-400" />
+              <span>{CAMERA_VIEW_PRESETS[viewPresetIdx]?.label || 'View'}</span>
+            </button>
+          )}
+
+          {/* Cinematic Film Director */}
+          {viewMode === '3d' && (
+            <button
+              onClick={() => {
+                const next = !directorOpen;
+                if (next) {
+                  setGameState({ cameraMode: 'orbit', activeFloor: 'all', exploded: false });
+                }
+                setCinematicState({ directorOpen: next, playing: false });
+              }}
+              className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition ${
+                directorOpen
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'bg-white/10 text-amber-300 hover:bg-white/20'
+              }`}
+              title="Open 10-Shot Cinematic Film Director"
+            >
+              <Clapperboard className="h-3.5 w-3.5" />
+              <span>Film</span>
+            </button>
+          )}
+
           {/* Campus Tour */}
           {!tourActive && (
             <button
@@ -235,6 +294,28 @@ export default function GameHUD({
             aria-label="PDF Plans"
           >
             <FileImage className="h-3.5 w-3.5 text-sky-400" />
+          </button>
+
+          {/* Atmosphere Quick Toggle */}
+          <button
+            onClick={() => {
+              const order = ['daylight', 'overcast', 'evening', 'night'];
+              const next = order[(order.indexOf(atmosphere) + 1) % order.length];
+              updateSettings({ atmosphere: next });
+            }}
+            className="rounded-lg bg-white/5 p-1.5 text-slate-200 transition hover:bg-white/15"
+            title={`Sky / Atmosphere: ${atmosphere} (click to cycle)`}
+            aria-label="Cycle atmosphere"
+          >
+            {atmosphere === 'night' ? (
+              <Moon className="h-3.5 w-3.5 text-sky-300" />
+            ) : atmosphere === 'evening' ? (
+              <Sunset className="h-3.5 w-3.5 text-amber-400" />
+            ) : atmosphere === 'overcast' ? (
+              <Cloud className="h-3.5 w-3.5 text-slate-300" />
+            ) : (
+              <Sun className="h-3.5 w-3.5 text-amber-300" />
+            )}
           </button>
 
           {/* Settings */}
@@ -425,7 +506,8 @@ export default function GameHUD({
       )}
 
       {/* BOTTOM-LEFT: Route Panel & Selected Location Panel */}
-      <div className="pointer-events-none fixed bottom-3 left-3 z-20 flex flex-col gap-2.5 sm:bottom-4 sm:left-4 sm:flex-row sm:items-end">
+      {!directorOpen && (
+        <div className="pointer-events-none fixed bottom-3 left-3 z-20 flex flex-col gap-2.5 sm:bottom-4 sm:left-4 sm:flex-row sm:items-end">
         {route && (
           <div className="pointer-events-auto">
             <RouteOverlayPanel
@@ -476,10 +558,11 @@ export default function GameHUD({
             />
           </div>
         )}
-      </div>
+        </div>
+      )}
 
       {/* BOTTOM-RIGHT: Live Synced Minimap */}
-      {viewMode === '3d' && showMinimap && (
+      {!directorOpen && viewMode === '3d' && showMinimap && (
         <div className="pointer-events-auto fixed bottom-3 right-3 z-20 hidden sm:block sm:bottom-4 sm:right-4">
           <Campus2DMap
             floorId={mapFloorId}

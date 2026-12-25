@@ -43,6 +43,14 @@ function createSlabWithHoles(width, depth, holes = []) {
     curveSegments: 1,
   });
   geo.rotateX(-Math.PI / 2);
+  // Normalize UVs from world-meter units to [0, 1] to match BoxGeometry slabs
+  const uv = geo.attributes.uv;
+  if (uv) {
+    for (let i = 0; i < uv.count; i++) {
+      uv.setXY(i, (uv.getX(i) + hw) / width, (uv.getY(i) + hd) / depth);
+    }
+    uv.needsUpdate = true;
+  }
   return geo;
 }
 
@@ -135,32 +143,39 @@ export default function FloorGroup({
   return (
     <group name={`Floor_${floor.id}`} position={[0, yPosition, 0]}>
       {/* B-Wing Floor Slab (with open stairwell cutouts on upper floors) & Kota Tile Corridor */}
-      <mesh position={[bWing.x, 0, bWing.z - 1.2]} geometry={bWingSlabGeo} receiveShadow castShadow material={materials.slab} />
+      <mesh position={[bWing.x, -0.004, bWing.z - 1.2]} geometry={bWingSlabGeo} receiveShadow castShadow material={materials.slab} />
       <mesh position={[bWing.x, SLAB_THICKNESS + 0.02, 7.6]} receiveShadow material={materials.corridorFloor}>
         <boxGeometry args={[bWing.w + 2.0, 0.04, 2.6]} />
       </mesh>
 
       {/* Middle Wing Angled Floor Slab & Corridor */}
-      <group position={[midSlabX, 0, midSlabZ]} rotation={[0, -midAngle, 0]}>
+      <group position={[midSlabX, -0.008, midSlabZ]} rotation={[0, -midAngle, 0]}>
         <mesh position={[0, SLAB_THICKNESS / 2, 0]} receiveShadow castShadow material={materials.slab}>
           <boxGeometry args={[midNorth.uLen + 1.2, SLAB_THICKNESS, midNorth.d + 3.2]} />
         </mesh>
       </group>
-      <group position={[midCorrX, 0, midCorrZ]} rotation={[0, -midAngle, 0]}>
+      <group position={[midCorrX, 0.002, midCorrZ]} rotation={[0, -midAngle, 0]}>
         <mesh position={[0, SLAB_THICKNESS + 0.02, 0]} receiveShadow material={materials.corridorFloor}>
           <boxGeometry args={[midCorridor.uLen, 0.04, midCorridor.d]} />
         </mesh>
       </group>
 
       {/* Middle Wing South Courtyard Block Slab */}
-      <group position={[midSouthX, 0, midSouthZ]} rotation={[0, -midAngle, 0]}>
+      <group position={[midSouthX, -0.012, midSouthZ]} rotation={[0, -midAngle, 0]}>
         <mesh position={[0, SLAB_THICKNESS / 2, 0]} receiveShadow castShadow material={materials.slab}>
           <boxGeometry args={[midSouth.uLen + 0.8, SLAB_THICKNESS, midSouth.d + 1.6]} />
         </mesh>
       </group>
 
       {/* Central Core Hub Slab (with open stairwell & lift shaft cutouts on upper floors) */}
-      <mesh position={[coreHub.x, 0, coreHub.z + 1.1]} geometry={coreHubSlabGeo} receiveShadow castShadow material={materials.slab} />
+      <mesh position={[coreHub.x, -0.004, coreHub.z + 1.1]} geometry={coreHubSlabGeo} receiveShadow castShadow material={materials.slab} />
+
+      {/* Ground-Floor Textured Granite/Kota Lobby Floor across Central Core Hub (butted clean to stair-a-main) */}
+      {floor.id === 'ground' && (
+        <mesh position={[coreHub.x, SLAB_THICKNESS + 0.015, 2.15]} receiveShadow material={materials.groundLobbyTile}>
+          <boxGeometry args={[coreHub.w + 0.4, 0.03, 6.6]} />
+        </mesh>
+      )}
 
       {/* A-Wing Main Slab & Single-Loaded Front Kota Tile Corridor */}
       <mesh position={[aWingRooms.x, SLAB_THICKNESS / 2, aWingRooms.z + 1.2]} receiveShadow castShadow material={materials.slab}>
@@ -170,30 +185,30 @@ export default function FloorGroup({
         <boxGeometry args={[aWingCorridor.w, 0.04, aWingCorridor.d]} />
       </mesh>
 
-      {/* Enclosing End Walls for A-Wing East & B-Wing West (corridor + gable facades) */}
+      {/* Enclosing End Walls for A-Wing East & B-Wing West (butted flush without overlap) */}
       <group name={`CorridorEndWalls_${floor.id}`}>
-        {/* A-Wing East End Corridor Wall + Window */}
-        <mesh position={[aWingCorridor.x + aWingCorridor.w / 2 + 0.1, 1.8, aWingCorridor.z]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[0.28, 3.6, aWingCorridor.d + 0.3]} />
+        {/* A-Wing East End Corridor Wall (z: 5.1 to 7.3) + Window */}
+        <mesh position={[aWingCorridor.x + aWingCorridor.w / 2 + 0.1, 1.8, 6.2]} castShadow receiveShadow material={materials.facadeCream}>
+          <boxGeometry args={[0.28, 3.6, 2.2]} />
         </mesh>
         {!isIsolated && (
           <>
             <mesh position={[aWingCorridor.x + aWingCorridor.w / 2 + 0.26, 2.05, aWingCorridor.z]} material={materials.windowGlass}>
               <boxGeometry args={[0.06, 1.3, 1.2]} />
             </mesh>
-            {/* A-Wing East Gable Wall sealing room end flush at x = 43.6 */}
+            {/* A-Wing East Gable Wall sealing room end flush at x = 43.6 (z: -7.1 to 5.1) */}
             <mesh position={[aWingRooms.x + aWingRooms.w / 2 + 0.1, 1.8, aWingRooms.z]} castShadow receiveShadow material={materials.facadeCream}>
               <boxGeometry args={[0.28, 3.6, aWingRooms.d + 0.4]} />
             </mesh>
-            {/* B-Wing West Gable Wall sealing room end flush at x = -40.6 */}
+            {/* B-Wing West Gable Wall sealing room end flush at x = -40.6 (z: 8.7 to 18.3) */}
             <mesh position={[bWing.x - bWing.w / 2 - 0.1, 1.8, bWing.z]} castShadow receiveShadow material={materials.facadeCream}>
               <boxGeometry args={[0.28, 3.6, bWing.d + 0.4]} />
             </mesh>
           </>
         )}
-        {/* B-Wing West End Corridor Wall */}
-        <mesh position={[bWing.x - bWing.w / 2 - 0.1, 1.8, 7.6]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[0.28, 3.6, 2.7]} />
+        {/* B-Wing West End Corridor Wall (z: 6.25 to 8.7, flush with gable wall) */}
+        <mesh position={[bWing.x - bWing.w / 2 - 0.1, 1.8, 7.475]} castShadow receiveShadow material={materials.facadeCream}>
+          <boxGeometry args={[0.28, 3.6, 2.45]} />
         </mesh>
       </group>
 
@@ -250,19 +265,19 @@ export default function FloorGroup({
             const mx = aWingCorridor.x - aWingCorridor.w / 2 + i * (aWingCorridor.w / 12);
             if (mx > 30.3 && mx < 36.7) return null;
             return (
-              <mesh key={`am-${i}`} position={[mx, 1.8, aWingCorridor.z + aWingCorridor.d / 2 + 0.08]} geometry={aMullionGeo} castShadow material={materials.mullion} />
+              <mesh key={`am-${i}`} position={[mx, 1.8, aWingCorridor.z + aWingCorridor.d / 2 + 0.08]} geometry={aMullionGeo} material={materials.mullion} />
             );
           })}
           {!isIsolated && (
             <>
-              <mesh position={[30.2, 1.8, aWingCorridor.z + aWingCorridor.d / 2 + 0.08]} geometry={aMullionGeo} castShadow material={materials.mullion} />
-              <mesh position={[36.8, 1.8, aWingCorridor.z + aWingCorridor.d / 2 + 0.08]} geometry={aMullionGeo} castShadow material={materials.mullion} />
+              <mesh position={[30.2, 1.8, aWingCorridor.z + aWingCorridor.d / 2 + 0.08]} geometry={aMullionGeo} material={materials.mullion} />
+              <mesh position={[36.8, 1.8, aWingCorridor.z + aWingCorridor.d / 2 + 0.08]} geometry={aMullionGeo} material={materials.mullion} />
             </>
           )}
         </>
       ) : (
         <>
-          <mesh position={[aWingCorridor.x, 0.85, aWingCorridor.z + aWingCorridor.d / 2]} castShadow receiveShadow material={materials.facadeBand}>
+          <mesh position={[aWingCorridor.x, 0.85, aWingCorridor.z + aWingCorridor.d / 2]} receiveShadow material={materials.facadeBand}>
             <boxGeometry args={[aWingCorridor.w + 0.4, 1.15, 0.24]} />
           </mesh>
           <mesh position={[aWingCorridor.x, 1.46, aWingCorridor.z + aWingCorridor.d / 2]} material={materials.turnstileSteel}>
@@ -273,7 +288,7 @@ export default function FloorGroup({
               <mesh position={[aWingCorridor.x, 2.15, aWingCorridor.z + aWingCorridor.d / 2]} material={materials.windowGlass}>
                 <boxGeometry args={[aWingCorridor.w - 0.2, 1.38, 0.08]} />
               </mesh>
-              <mesh position={[aWingCorridor.x, 3.38, aWingCorridor.z + aWingCorridor.d / 2 + 0.04]} castShadow material={materials.facadeBand}>
+              <mesh position={[aWingCorridor.x, 3.38, aWingCorridor.z + aWingCorridor.d / 2 + 0.04]} material={materials.facadeBand}>
                 <boxGeometry args={[aWingCorridor.w + 0.4, 0.46, 0.32]} />
               </mesh>
             </>
@@ -281,14 +296,14 @@ export default function FloorGroup({
           {!isIsolated && Array.from({ length: 13 }).map((_, i) => {
             const mx = aWingCorridor.x - aWingCorridor.w / 2 + i * (aWingCorridor.w / 12);
             return (
-              <mesh key={`am-${i}`} position={[mx, 1.8, aWingCorridor.z + aWingCorridor.d / 2 + 0.08]} geometry={aMullionGeo} castShadow material={materials.mullion} />
+              <mesh key={`am-${i}`} position={[mx, 1.8, aWingCorridor.z + aWingCorridor.d / 2 + 0.08]} geometry={aMullionGeo} material={materials.mullion} />
             );
           })}
         </>
       )}
 
       {/* B-Wing Front Parapet, Top Coping, Ribbon Windows & Dense Mullions */}
-      <mesh position={[bWing.x, 0.8, bWing.z + bWing.d / 2 + 0.08]} castShadow material={materials.facadeBand}>
+      <mesh position={[bWing.x, 0.8, bWing.z + bWing.d / 2 + 0.08]} material={materials.facadeBand}>
         <boxGeometry args={[bWing.w + 0.4, 1.0, 0.22]} />
       </mesh>
       <mesh position={[bWing.x, 1.34, bWing.z + bWing.d / 2 + 0.08]} material={materials.turnstileSteel}>
@@ -299,13 +314,13 @@ export default function FloorGroup({
           <mesh position={[bWing.x, 2.08, bWing.z + bWing.d / 2 + 0.08]} material={materials.windowGlass}>
             <boxGeometry args={[bWing.w - 0.2, 1.42, 0.08]} />
           </mesh>
-          <mesh position={[bWing.x, 3.38, bWing.z + bWing.d / 2 + 0.1]} castShadow material={materials.facadeBand}>
+          <mesh position={[bWing.x, 3.38, bWing.z + bWing.d / 2 + 0.1]} material={materials.facadeBand}>
             <boxGeometry args={[bWing.w + 0.4, 0.44, 0.3]} />
           </mesh>
           {Array.from({ length: 9 }).map((_, i) => {
             const mx = bWing.x - bWing.w / 2 + i * (bWing.w / 8);
             return (
-              <mesh key={`bm-${i}`} position={[mx, 1.8, bWing.z + bWing.d / 2 + 0.14]} geometry={bMullionGeo} castShadow material={materials.mullion} />
+              <mesh key={`bm-${i}`} position={[mx, 1.8, bWing.z + bWing.d / 2 + 0.14]} geometry={bMullionGeo} material={materials.mullion} />
             );
           })}
         </group>
@@ -313,7 +328,7 @@ export default function FloorGroup({
 
       {/* Middle-Wing South Corridor Balustrade, Top Handrail & Sliding Windows */}
       <group position={[midCorrX, 0, midCorrZ]} rotation={[0, -midAngle, 0]}>
-        <mesh position={[0, 0.8, midCorridor.d / 2]} castShadow material={materials.facadeBand}>
+        <mesh position={[0, 0.8, midCorridor.d / 2]} material={materials.facadeBand}>
           <boxGeometry args={[midCorridor.uLen, 1.05, 0.22]} />
         </mesh>
         <mesh position={[0, 1.36, midCorridor.d / 2]} material={materials.turnstileSteel}>
@@ -324,7 +339,7 @@ export default function FloorGroup({
             <mesh position={[0, 2.08, midCorridor.d / 2]} material={materials.windowGlass}>
               <boxGeometry args={[midCorridor.uLen - 0.4, 1.38, 0.08]} />
             </mesh>
-            <mesh position={[0, 3.38, midCorridor.d / 2 + 0.02]} castShadow material={materials.facadeBand}>
+            <mesh position={[0, 3.38, midCorridor.d / 2 + 0.02]} material={materials.facadeBand}>
               <boxGeometry args={[midCorridor.uLen, 0.44, 0.28]} />
             </mesh>
           </>

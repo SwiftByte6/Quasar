@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96">
+  <rect width="320" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="12" y="8" width="80" height="80" rx="16" fill="#f0fdf4"/>
+  <g transform="translate(12, 8)"><path d="M22 28 H58 V46 C58 56 40 63 40 63 C40 63 22 56 22 46 Z" fill="#15803d" opacity="0.16" stroke="#15803d" stroke-width="3"/><line x1="25" y1="43" x2="55" y2="43" stroke="#15803d" stroke-width="2.5"/><circle cx="40" cy="43" r="5" fill="none" stroke="#15803d" stroke-width="2.5"/></g>
+  <rect x="106" y="18" width="42" height="18" rx="5" fill="#15803d"/>
+  <text x="127" y="31" fill="#ffffff" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">CMP</text>
+  <text x="106" y="54" fill="#1c232d" font-family="system-ui, sans-serif" font-size="14" font-weight="800">Workshops, Sports &amp; Amenities</text>
+  <text x="106" y="72" fill="#475569" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Grounds &amp; Common Areas</text>
+</svg>

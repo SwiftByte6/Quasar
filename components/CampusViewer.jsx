@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   getAllFloors,
   getFloor,
@@ -37,6 +37,9 @@ import QRModal from '@/components/interface/QRModal';
 import PlanViewerModal from '@/components/interface/PlanViewerModal';
 import Campus2DMap from '@/components/interface/Campus2DMap';
 import LoadingScreen from '@/components/interface/LoadingScreen';
+import CinematicDirector from '@/components/interface/CinematicDirector';
+import { seekToShot, setCinematicState, useCinematicSelector } from '@/features/campus/cinematic/cinematicStore';
+import { startCanvasVideoExport } from '@/features/campus/cinematic/videoExporter';
 
 const CampusCanvas = dynamic(() => import('@/components/scene/CampusCanvas'), {
   ssr: false,
@@ -52,6 +55,44 @@ export default function CampusViewer() {
 
   const [qrLocation, setQrLocation] = useState(null);
   const [activeKiosk, setActiveKiosk] = useState(null);
+  const exporterRef = useRef(null);
+  const directorOpen = useCinematicSelector((s) => s.directorOpen);
+  const cinematicPlaying = useCinematicSelector((s) => s.playing);
+  const cinematicExporting = useCinematicSelector((s) => s.exporting);
+  const controlsHidden = useCinematicSelector((s) => s.controlsHidden);
+  const hideViewportUi = cinematicExporting || cinematicPlaying || (directorOpen && controlsHidden);
+
+  const handleStopExport = useCallback(() => {
+    setCinematicState({ playing: false, exporting: false, exportStatus: 'Finalizing video download...' });
+    exporterRef.current?.stop();
+    exporterRef.current = null;
+  }, []);
+
+  const handleStartExport = useCallback(() => {
+    setGameState({ viewMode: '3d', cameraMode: 'orbit', activeFloor: 'all', exploded: false, showLabels: false });
+    seekToShot(0, 0);
+    const recorder = startCanvasVideoExport({
+      fps: 30,
+      onError: (msg) => {
+        setCinematicState({ playing: false, exporting: false, exportStatus: `Export failed: ${msg}` });
+      },
+      onComplete: ({ sizeMB, ext }) => {
+        setCinematicState({
+          exporting: false,
+          exportStatus: `Exported complete film (${sizeMB} MB .${ext})`,
+        });
+      },
+    });
+    if (!recorder) return;
+    exporterRef.current = recorder;
+    setCinematicState({
+      directorOpen: true,
+      exporting: true,
+      exportStatus: '',
+      playing: true,
+      playingMode: 'film',
+    });
+  }, []);
 
   const focusLocation = useCallback((locOrId) => {
     const loc = typeof locOrId === 'string' ? getLocationById(locOrId) : locOrId;
@@ -423,6 +464,11 @@ export default function CampusViewer() {
             AudioManager.playInteract();
             setActiveKiosk(kioskInfo);
           }}
+          onFilmComplete={() => {
+            if (exporterRef.current) {
+              handleStopExport();
+            }
+          }}
         />
       ) : (
         <div className="h-full w-full p-3 pt-20 sm:p-5 sm:pt-20">
@@ -441,26 +487,31 @@ export default function CampusViewer() {
         </div>
       )}
 
-      {/* Unified Game HUD */}
-      <GameHUD
-        onSelectLocation={focusLocation}
-        onNavigateTo={handleNavigateTo}
-        onEnterWalk={() => enterFirstPerson()}
-        onExitWalk={exitFirstPerson}
-        onInteract={handleInteract}
-        onStepFloor={handleStepFloor}
-        onResetCamera={handleReset}
-        onToggleFullscreen={handleToggleFullscreen}
-        onStartTour={startTour}
-        onOpenQR={(loc) => setQrLocation(loc)}
-      />
+      {/* Unified Game HUD (hidden cleanly while playing film or exporting) */}
+      {!hideViewportUi && (
+        <GameHUD
+          onSelectLocation={focusLocation}
+          onNavigateTo={handleNavigateTo}
+          onEnterWalk={() => enterFirstPerson()}
+          onExitWalk={exitFirstPerson}
+          onInteract={handleInteract}
+          onStepFloor={handleStepFloor}
+          onResetCamera={handleReset}
+          onToggleFullscreen={handleToggleFullscreen}
+          onStartTour={startTour}
+          onOpenQR={(loc) => setQrLocation(loc)}
+        />
+      )}
+
+      {/* Cinematic Film Director Timeline & Video Export */}
+      <CinematicDirector onStartExport={handleStartExport} onStopExport={handleStopExport} />
 
       {/* Touch Controls (Mobile Walk Mode) */}
-      <MobileControls onInteract={handleInteract} />
+      {!directorOpen && !hideViewportUi && <MobileControls onInteract={handleInteract} />}
 
       {/* Standout Overlays */}
-      <GuidedTourHUD onApplyStop={applyTourStop} />
-      <CampusAssistant onFocusLocation={focusLocation} onNavigateTo={handleNavigateTo} />
+      {!hideViewportUi && <GuidedTourHUD onApplyStop={applyTourStop} />}
+      {!hideViewportUi && <CampusAssistant onFocusLocation={focusLocation} onNavigateTo={handleNavigateTo} />}
       <ElevatorModal />
       <CampusDirectory
         onSelectLocation={focusLocation}

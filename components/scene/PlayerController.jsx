@@ -21,24 +21,19 @@ const EYE_HEIGHT = 1.65;
 const PLAYER_RADIUS = 0.44;
 
 const GROUND_OBSTACLES = [
-  { x: 3.0, z: 17.5, hw: 2.35, hd: 2.05, rotY: -0.3 }, // Pump room
   { x: -1.8, z: -9.8, hw: 3.35, hd: 2.55, rotY: 0.54 }, // Generator
   { x: 28.0, z: 44.5, hw: 1.15, hd: 1.15, rotY: 0 }, // Gate left pillar
   { x: 39.0, z: 44.5, hw: 1.15, hd: 1.15, rotY: 0 }, // Gate right pillar
-  { x: 24.5, z: 28.5, hw: 2.35, hd: 2.35, rotY: 0 }, // Saraswati Temple
   { x: -28.0, z: 33.0, hw: 14.6, hd: 9.0, rotY: 0 }, // Sports Turf enclosure
   { x: 20.5, z: 9.6, hw: 8.1, hd: 0.9, rotY: 0 }, // A-Wing planter curb west
   { x: 43.6, z: 9.6, hw: 4.9, hd: 0.9, rotY: 0 }, // A-Wing planter curb east
-  // Parked cars
-  { x: 12.2, z: 15.6, hw: 2.4, hd: 1.25, rotY: Math.PI / 2 + 0.04 },
-  { x: 17.4, z: 15.6, hw: 2.4, hd: 1.25, rotY: Math.PI / 2 - 0.02 },
-  { x: 22.6, z: 15.6, hw: 2.4, hd: 1.25, rotY: Math.PI / 2 + 0.01 },
-  { x: -18.5, z: 17.2, hw: 2.4, hd: 1.25, rotY: Math.PI / 2 - 0.25 },
   // Benches
   { x: 16.5, z: 22.8, hw: 1.1, hd: 0.55, rotY: 0 },
   { x: 22.5, z: 22.8, hw: 1.1, hd: 0.55, rotY: 0 },
   { x: 43.0, z: 22.8, hw: 1.1, hd: 0.55, rotY: 0 },
-  { x: -3.0, z: 10.5, hw: 1.1, hd: 0.55, rotY: Math.PI / 2 },
+  { x: -9.5, z: 19.2, hw: 1.1, hd: 0.55, rotY: 0 },
+  // Quasar courtyard stage podium
+  { x: 3.8, z: 7.4, hw: 4.3, hd: 2.0, rotY: 0 },
 ];
 
 function worldToLocalXZ(px, pz, cx, cz, rotY = 0) {

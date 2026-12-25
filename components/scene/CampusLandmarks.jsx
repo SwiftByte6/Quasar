@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import * as THREE from 'three';
+import QuasarCourtyardStage from '@/components/scene/QuasarCourtyardStage';
 
 function makeCanvasTex(w, h, draw) {
   if (typeof document === 'undefined') return null;
@@ -43,18 +44,18 @@ export default function CampusLandmarks({ materials }) {
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 44px system-ui, sans-serif';
-      ctx.fillText('VASANTDADA PATIL EDUCATIONAL COMPLEX', 560, 56);
-      ctx.font = '700 28px system-ui, sans-serif';
-      ctx.fillText("PADMABHUSHAN VASANTDADA PATIL PRATISHTHAN'S", 560, 96);
+      ctx.font = '800 36px system-ui, sans-serif';
+      ctx.fillText('VASANTDADA PATIL EDUCATIONAL COMPLEX', 566, 54, 830);
       ctx.font = '700 26px system-ui, sans-serif';
-      ctx.fillText('COLLEGE OF ENGINEERING', 560, 130);
-      ctx.font = '600 22px system-ui, sans-serif';
+      ctx.fillText("PADMABHUSHAN VASANTDADA PATIL PRATISHTHAN'S", 566, 94, 830);
+      ctx.font = '700 25px system-ui, sans-serif';
+      ctx.fillText('COLLEGE OF ENGINEERING & VISUAL ARTS', 566, 128, 830);
+      ctx.font = '600 21px system-ui, sans-serif';
       ctx.fillStyle = '#dbeafe';
-      ctx.fillText('Manohar Phalke Polytechnic  ·  Institute of Management Studies', 560, 162);
+      ctx.fillText('Manohar Phalke Polytechnic  ·  Institute of Management Studies', 566, 162, 830);
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 26px system-ui, sans-serif';
-      ctx.fillText('पद्मभूषण वसंतदादा पाटील प्रतिष्ठानचे अभियांत्रिकी महाविद्यालय', 560, 212);
+      ctx.font = '700 24px system-ui, sans-serif';
+      ctx.fillText('पद्मभूषण वसंतदादा पाटील प्रतिष्ठानचे अभियांत्रिकी महाविद्यालय', 566, 210, 830);
     });
 
     const mTex = makeCanvasTex(512, 256, (ctx) => {
@@ -110,15 +111,22 @@ export default function CampusLandmarks({ materials }) {
 
   return (
     <group name="CampusLandmarks">
-      {/* 1. MAIN ENTRANCE ARCH & DOUBLE IRON GATE (Image 1) */}
+      {/* 1. MAIN ENTRANCE ARCH & ORNAMENTAL DOUBLE BRONZE GATE (Image 1) */}
       <group name="MainGateArch" position={[33.5, 0, 44.5]}>
-        {/* Left & Right concrete pillars */}
-        <mesh position={[-5.5, 3.8, 0]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[1.35, 7.6, 1.35]} />
-        </mesh>
-        <mesh position={[5.5, 3.8, 0]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[1.35, 7.6, 1.35]} />
-        </mesh>
+        {/* Left & Right stone-clad concrete pillars with granite plinths & caps */}
+        {[-5.5, 5.5].map((px, idx) => (
+          <group key={`gp-${idx}`} position={[px, 0, 0]}>
+            <mesh position={[0, 0.25, 0]} castShadow receiveShadow material={materials.graniteStage}>
+              <boxGeometry args={[1.55, 0.5, 1.55]} />
+            </mesh>
+            <mesh position={[0, 3.9, 0]} castShadow receiveShadow material={materials.gatePillarStone}>
+              <boxGeometry args={[1.35, 7.2, 1.35]} />
+            </mesh>
+            <mesh position={[0, 7.62, 0]} castShadow material={materials.facadeBand}>
+              <boxGeometry args={[1.55, 0.28, 1.55]} />
+            </mesh>
+          </group>
+        ))}
         {/* Decorative pillar brackets */}
         <mesh position={[-4.5, 5.9, 0]} material={materials.parapet}>
           <boxGeometry args={[1.2, 0.9, 0.9]} />
@@ -126,31 +134,24 @@ export default function CampusLandmarks({ materials }) {
         <mesh position={[4.5, 5.9, 0]} material={materials.parapet}>
           <boxGeometry args={[1.2, 0.9, 0.9]} />
         </mesh>
-        {/* Iconic Blue Overhead Educational Complex Signboard */}
-        <mesh position={[0, 7.45, 0]} castShadow>
-          <boxGeometry args={[12.8, 2.75, 0.5]} />
-          <meshStandardMaterial map={gateSignTex} roughness={0.42} metalness={0.12} />
+        {/* Metallic arch trim + Iconic Blue Overhead Educational Complex Signboard */}
+        <mesh position={[0, 7.45, 0]} castShadow material={materials.liftFrame}>
+          <boxGeometry args={[13.0, 2.92, 0.44]} />
         </mesh>
-        {/* Swung-open Left Bronze Double Gate */}
+        <mesh position={[0, 7.45, 0]} castShadow>
+          <boxGeometry args={[12.76, 2.72, 0.52]} />
+          <meshStandardMaterial map={gateSignTex} roughness={0.36} metalness={0.14} />
+        </mesh>
+        {/* Swung-open Left Ornamental Bronze & Iron Double Gate */}
         <group position={[-4.8, 0, 0.4]} rotation={[0, 0.95, 0]}>
-          <mesh position={[2.0, 1.85, 0]} castShadow>
+          <mesh position={[2.0, 1.85, 0]} castShadow receiveShadow material={materials.gateBronzeLeaf}>
             <boxGeometry args={[3.9, 3.4, 0.14]} />
-            <meshStandardMaterial color="#8f5d42" roughness={0.55} metalness={0.45} />
-          </mesh>
-          <mesh position={[2.0, 1.9, 0.09]}>
-            <cylinderGeometry args={[0.55, 0.55, 0.06, 16]} />
-            <meshStandardMaterial color="#28568f" roughness={0.4} metalness={0.25} />
           </mesh>
         </group>
-        {/* Swung-open Right Bronze Double Gate */}
+        {/* Swung-open Right Ornamental Bronze & Iron Double Gate */}
         <group position={[4.8, 0, 0.4]} rotation={[0, -0.95, 0]}>
-          <mesh position={[-2.0, 1.85, 0]} castShadow>
+          <mesh position={[-2.0, 1.85, 0]} castShadow receiveShadow material={materials.gateBronzeLeaf}>
             <boxGeometry args={[3.9, 3.4, 0.14]} />
-            <meshStandardMaterial color="#8f5d42" roughness={0.55} metalness={0.45} />
-          </mesh>
-          <mesh position={[-2.0, 1.9, 0.09]}>
-            <cylinderGeometry args={[0.55, 0.55, 0.06, 16]} />
-            <meshStandardMaterial color="#28568f" roughness={0.4} metalness={0.25} />
           </mesh>
         </group>
         {/* Approach road extends cleanly outside gate */}
@@ -161,64 +162,73 @@ export default function CampusLandmarks({ materials }) {
 
       {/* 1B. FULL COLLEGE COMPOUND BOUNDARY WALL (enclosing entire campus plot around Gate Arch) */}
       <group name="CampusBoundaryWall">
-        {/* South front wall — West of Main Gate Arch (x: -50 to 28.0, z=44.5) */}
-        <mesh position={[-11.0, 1.15, 44.5]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[78.0, 2.3, 0.42]} />
+        {/* South front wall — West of Main Gate Arch (x: -49.65 to 27.35, z=44.5) */}
+        <mesh position={[-11.15, 1.15, 44.5]} castShadow receiveShadow material={materials.facadeCream}>
+          <boxGeometry args={[77.0, 2.3, 0.42]} />
         </mesh>
-        <mesh position={[-11.0, 2.36, 44.5]} material={materials.parapet}>
-          <boxGeometry args={[78.2, 0.14, 0.54]} />
+        <mesh position={[-11.15, 2.36, 44.5]} material={materials.parapet}>
+          <boxGeometry args={[77.0, 0.14, 0.54]} />
         </mesh>
-        {/* Colorful painted accent band on front compound wall matching Image 4 & Image 7 */}
-        <mesh position={[-11.0, 1.4, 44.27]}>
-          <boxGeometry args={[76.0, 0.7, 0.04]} />
+        {/* Colorful painted accent band on front compound wall (offset clear of wall & pilasters) */}
+        <mesh position={[-11.15, 1.4, 44.25]}>
+          <boxGeometry args={[76.6, 0.7, 0.04]} />
           <meshStandardMaterial color="#0284c7" roughness={0.75} />
         </mesh>
 
-        {/* South front wall — East of Main Gate Arch (x: 39.0 to 58.0, z=44.5) */}
-        <mesh position={[48.5, 1.15, 44.5]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[19.0, 2.3, 0.42]} />
+        {/* South front wall — East of Main Gate Arch (x: 39.65 to 57.65, z=44.5) */}
+        <mesh position={[48.65, 1.15, 44.5]} castShadow receiveShadow material={materials.facadeCream}>
+          <boxGeometry args={[18.0, 2.3, 0.42]} />
         </mesh>
-        <mesh position={[48.5, 2.36, 44.5]} material={materials.parapet}>
-          <boxGeometry args={[19.2, 0.14, 0.54]} />
+        <mesh position={[48.65, 2.36, 44.5]} material={materials.parapet}>
+          <boxGeometry args={[18.0, 0.14, 0.54]} />
+        </mesh>
+        <mesh position={[48.65, 1.4, 44.25]}>
+          <boxGeometry args={[17.6, 0.7, 0.04]} />
+          <meshStandardMaterial color="#0284c7" roughness={0.75} />
         </mesh>
 
-        {/* West boundary wall (x = -50.0, z: -16.0 to 44.5) */}
+        {/* West boundary wall (x = -50.0, z: -15.65 to 44.15) */}
         <mesh position={[-50.0, 1.15, 14.25]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[0.42, 2.3, 60.5]} />
+          <boxGeometry args={[0.42, 2.3, 59.8]} />
         </mesh>
         <mesh position={[-50.0, 2.36, 14.25]} material={materials.parapet}>
-          <boxGeometry args={[0.54, 0.14, 60.7]} />
+          <boxGeometry args={[0.54, 0.14, 59.8]} />
         </mesh>
 
-        {/* East boundary wall (x = 58.0, z: -16.0 to 44.5) */}
+        {/* East boundary wall (x = 58.0, z: -15.65 to 44.15) */}
         <mesh position={[58.0, 1.15, 14.25]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[0.42, 2.3, 60.5]} />
+          <boxGeometry args={[0.42, 2.3, 59.8]} />
         </mesh>
         <mesh position={[58.0, 2.36, 14.25]} material={materials.parapet}>
-          <boxGeometry args={[0.54, 0.14, 60.7]} />
+          <boxGeometry args={[0.54, 0.14, 59.8]} />
         </mesh>
 
-        {/* North rear boundary wall (z = -16.0, x: -50.0 to 58.0) */}
+        {/* North rear boundary wall (z = -16.0, x: -49.65 to 57.65) */}
         <mesh position={[4.0, 1.15, -16.0]} castShadow receiveShadow material={materials.facadeCream}>
-          <boxGeometry args={[108.4, 2.3, 0.42]} />
+          <boxGeometry args={[107.3, 2.3, 0.42]} />
         </mesh>
         <mesh position={[4.0, 2.36, -16.0]} material={materials.parapet}>
-          <boxGeometry args={[108.6, 0.14, 0.54]} />
+          <boxGeometry args={[107.3, 0.14, 0.54]} />
         </mesh>
 
-        {/* Periodic concrete structural pilasters along South, West & East walls */}
-        {[-48, -36, -24, -12, 0, 12, 24, 42, 54].map((px, i) => (
-          <mesh key={`sp-${i}`} position={[px, 1.25, 44.5]} castShadow material={materials.mullion}>
-            <boxGeometry args={[0.7, 2.5, 0.7]} />
+        {/* Corner & intermediate concrete structural pilasters (eliminates corner wall z-fighting) */}
+        {[-50, -36, -24, -12, 0, 12, 24, 42, 54, 58].map((px, i) => (
+          <mesh key={`sp-${i}`} position={[px, 1.26, 44.5]} castShadow receiveShadow material={materials.mullion}>
+            <boxGeometry args={[0.74, 2.52, 0.74]} />
+          </mesh>
+        ))}
+        {[-50, 58].map((px, i) => (
+          <mesh key={`np-${i}`} position={[px, 1.26, -16.0]} castShadow receiveShadow material={materials.mullion}>
+            <boxGeometry args={[0.74, 2.52, 0.74]} />
           </mesh>
         ))}
         {[-12, 0, 12, 24, 36].map((pz, i) => (
           <group key={`ep-${i}`}>
-            <mesh position={[-50.0, 1.25, pz]} castShadow material={materials.mullion}>
-              <boxGeometry args={[0.7, 2.5, 0.7]} />
+            <mesh position={[-50.0, 1.26, pz]} castShadow receiveShadow material={materials.mullion}>
+              <boxGeometry args={[0.74, 2.52, 0.74]} />
             </mesh>
-            <mesh position={[58.0, 1.25, pz]} castShadow material={materials.mullion}>
-              <boxGeometry args={[0.7, 2.5, 0.7]} />
+            <mesh position={[58.0, 1.26, pz]} castShadow receiveShadow material={materials.mullion}>
+              <boxGeometry args={[0.74, 2.52, 0.74]} />
             </mesh>
           </group>
         ))}
@@ -251,21 +261,21 @@ export default function CampusLandmarks({ materials }) {
             </mesh>
           </group>
         ))}
-        {/* Translucent perimeter safety netting */}
+        {/* Translucent perimeter safety netting (trimmed clear of corner poles) */}
         <mesh position={[0, 4.8, -8.2]}>
-          <boxGeometry args={[27.8, 8.6, 0.08]} />
+          <boxGeometry args={[27.3, 8.6, 0.08]} />
           <meshStandardMaterial color="#1f2937" transparent opacity={0.28} roughness={0.9} />
         </mesh>
         <mesh position={[0, 4.8, 8.2]}>
-          <boxGeometry args={[27.8, 8.6, 0.08]} />
+          <boxGeometry args={[27.3, 8.6, 0.08]} />
           <meshStandardMaterial color="#1f2937" transparent opacity={0.28} roughness={0.9} />
         </mesh>
         <mesh position={[-13.8, 4.8, 0]}>
-          <boxGeometry args={[0.08, 8.6, 16.4]} />
+          <boxGeometry args={[0.08, 8.6, 16.1]} />
           <meshStandardMaterial color="#1f2937" transparent opacity={0.28} roughness={0.9} />
         </mesh>
         <mesh position={[13.8, 4.8, 0]}>
-          <boxGeometry args={[0.08, 8.6, 16.4]} />
+          <boxGeometry args={[0.08, 8.6, 16.1]} />
           <meshStandardMaterial color="#1f2937" transparent opacity={0.28} roughness={0.9} />
         </mesh>
         {/* Goalpost / cricket cage net at east end */}
@@ -275,55 +285,30 @@ export default function CampusLandmarks({ materials }) {
         </mesh>
       </group>
 
-      {/* 3. WHITE MARBLE SARASWATI TEMPLE GAZEBO (Image 4) */}
-      <group name="SaraswatiTemple" position={[24.5, 0, 28.5]}>
-        {/* Raised octagonal plinth */}
-        <mesh position={[0, 0.45, 0]} castShadow receiveShadow>
-          <cylinderGeometry args={[2.1, 2.25, 0.9, 6]} />
-          <meshStandardMaterial color="#f5f3ee" roughness={0.5} />
+      {/* 4. VISUAL ARTS MURAL WALL & ENTRANCE RAMP (mounted cleanly outside B-Wing west gable at x=-40.74) */}
+      <group name="VisualArtsMural" position={[-40.78, 0, 13.5]} rotation={[0, -Math.PI / 2, 0]}>
+        <mesh position={[0, 2.15, 0.01]} castShadow receiveShadow material={materials.mullion}>
+          <boxGeometry args={[9.16, 4.24, 0.04]} />
         </mesh>
-        {/* Front steps */}
-        <mesh position={[0, 0.22, 2.2]} receiveShadow>
-          <boxGeometry args={[1.6, 0.44, 0.9]} />
-          <meshStandardMaterial color="#ebe8e1" roughness={0.55} />
-        </mesh>
-        {/* 6 Carved white pillars */}
-        {Array.from({ length: 6 }).map((_, i) => {
-          const a = (i / 6) * Math.PI * 2;
-          return (
-            <mesh key={`tpil-${i}`} position={[Math.cos(a) * 1.65, 2.1, Math.sin(a) * 1.65]} castShadow>
-              <cylinderGeometry args={[0.14, 0.16, 2.4, 8]} />
-              <meshStandardMaterial color="#faf8f5" roughness={0.45} />
-            </mesh>
-          );
-        })}
-        {/* White dome roof + finial */}
-        <mesh position={[0, 3.45, 0]} castShadow>
-          <sphereGeometry args={[1.75, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color="#f7f5f0" roughness={0.42} />
-        </mesh>
-        <mesh position={[0, 5.4, 0]}>
-          <coneGeometry args={[0.18, 0.65, 8]} />
-          <meshStandardMaterial color="#e5e0d5" roughness={0.4} metalness={0.2} />
-        </mesh>
-        {/* Soft warm inner shrine light */}
-        <mesh position={[0, 1.5, 0]}>
-          <sphereGeometry args={[0.38, 12, 12]} />
-          <meshStandardMaterial color="#fef3c7" emissive="#fde68a" emissiveIntensity={0.9} />
-        </mesh>
-      </group>
-
-      {/* 4. VISUAL ARTS MURAL WALL & ENTRANCE RAMP (Image 5) */}
-      <group name="VisualArtsMural" position={[-40.6, 0, 13.5]} rotation={[0, -Math.PI / 2, 0]}>
-        <mesh position={[0, 2.15, 0.08]}>
-          <planeGeometry args={[9.0, 4.1]} />
+        <mesh position={[0, 2.15, 0.04]}>
+          <planeGeometry args={[9.0, 4.08]} />
           <meshStandardMaterial map={muralTex} roughness={0.78} />
         </mesh>
-        {/* Entrance ramp handrail */}
-        <mesh position={[0, 1.0, 1.4]} material={materials.steelStair}>
-          <boxGeometry args={[6.8, 0.08, 0.08]} />
+        {/* Concrete entrance ramp landing + handrail with vertical posts */}
+        <mesh position={[0, 0.14, 0.9]} receiveShadow castShadow material={materials.slab}>
+          <boxGeometry args={[7.2, 0.28, 1.6]} />
         </mesh>
+        <mesh position={[0, 1.02, 1.6]} material={materials.steelStair}>
+          <boxGeometry args={[7.0, 0.07, 0.07]} />
+        </mesh>
+        {[-3.3, 0, 3.3].map((hx, idx) => (
+          <mesh key={`vpost-${idx}`} position={[hx, 0.62, 1.6]} material={materials.steelStair}>
+            <cylinderGeometry args={[0.04, 0.04, 0.84, 8]} />
+          </mesh>
+        ))}
       </group>
+      {/* 5. COURTYARD QUASAR STAGE PLATFORM & HANGING LANTERNS */}
+      <QuasarCourtyardStage materials={materials} />
     </group>
   );
 }

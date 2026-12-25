@@ -38,17 +38,34 @@ export default function ExteriorModel({ building, materials, showRoof, exploded 
               <mesh position={[0, coreH / 2, 0]} castShadow receiveShadow material={materials.liftCore}>
                 <boxGeometry args={[vc.w, coreH, vc.d]} />
               </mesh>
-              {/* Lift metallic doors + floor indicator bar on every floor */}
+              {/* Dual Brushed-Steel Elevator Doors, Jamb Frames, Call Panel & Floor Display on every floor */}
               {Array.from({ length: 7 }).map((_, flIdx) => (
-                <group key={`ld-${flIdx}`} position={[0, (exploded ? flIdx * 7.0 : flIdx * FLOOR_HEIGHT), vc.d / 2 + 0.04]}>
-                  <mesh position={[-0.45, 1.32, 0]} material={materials.turnstileSteel}>
-                    <boxGeometry args={[0.82, 2.2, 0.08]} />
+                <group key={`ld-${flIdx}`} position={[0, exploded ? flIdx * 7.0 : flIdx * FLOOR_HEIGHT, vc.d / 2 + 0.03]}>
+                  {[-0.78, 0.78].map((lx, doorIdx) => (
+                    <group key={`lift-bay-${doorIdx}`} position={[lx, 0, 0]}>
+                      {/* Dark metallic jamb surround */}
+                      <mesh position={[0, 1.44, 0]} material={materials.liftFrame}>
+                        <boxGeometry args={[1.34, 2.34, 0.06]} />
+                      </mesh>
+                      {/* Left & Right brushed stainless-steel sliding door leaves */}
+                      <mesh position={[-0.31, 1.4, 0.035]} material={materials.liftDoor}>
+                        <boxGeometry args={[0.58, 2.2, 0.04]} />
+                      </mesh>
+                      <mesh position={[0.31, 1.4, 0.035]} material={materials.liftDoor}>
+                        <boxGeometry args={[0.58, 2.2, 0.04]} />
+                      </mesh>
+                      {/* Illuminated floor indicator bar above each lift */}
+                      <mesh position={[0, 2.7, 0.03]} material={materials.turnstileGlow}>
+                        <boxGeometry args={[0.48, 0.14, 0.04]} />
+                      </mesh>
+                    </group>
+                  ))}
+                  {/* Center stainless call-button panel between the two lifts */}
+                  <mesh position={[0, 1.32, 0.03]} material={materials.liftFrame}>
+                    <boxGeometry args={[0.14, 0.34, 0.04]} />
                   </mesh>
-                  <mesh position={[0.45, 1.32, 0]} material={materials.turnstileSteel}>
-                    <boxGeometry args={[0.82, 2.2, 0.08]} />
-                  </mesh>
-                  <mesh position={[0, 2.6, 0.04]} material={materials.turnstileGlow}>
-                    <boxGeometry args={[0.5, 0.16, 0.04]} />
+                  <mesh position={[0, 1.34, 0.055]} material={materials.turnstileGlow}>
+                    <boxGeometry args={[0.05, 0.1, 0.02]} />
                   </mesh>
                 </group>
               ))}
@@ -59,6 +76,10 @@ export default function ExteriorModel({ building, materials, showRoof, exploded 
 
       {/* Main Entrance Blue Canopy Porch + Turnstile Security Lobby (Image 3 & PHOTO-1) */}
       <group name="MainEntranceLobby" position={[33.5, 0, aWingCorridor.z + aWingCorridor.d / 2 + 1.4]}>
+        {/* Textured Granite/Kota Entrance Porch Plinth (flush at y=0.28 under turnstiles, clear of corridor) */}
+        <mesh position={[0, 0.14, 0.2]} receiveShadow castShadow material={materials.groundLobbyTile}>
+          <boxGeometry args={[9.2, 0.28, 3.2]} />
+        </mesh>
         {/* Blue overhead canopy */}
         <mesh position={[0, 3.35, 0]} castShadow material={materials.blueCanopy}>
           <boxGeometry args={[9.0, 0.34, 3.4]} />
@@ -91,14 +112,27 @@ export default function ExteriorModel({ building, materials, showRoof, exploded 
         </mesh>
       </group>
 
+      {/* Dark Indigo Portal Alcove on A-Wing Courtyard West Wall (matching Image 3 right side) */}
+      <group name="CourtyardPortalWall" position={[11.42, 0, 5.2]}>
+        <mesh position={[0, 1.7, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.16, 3.4, 3.0]} />
+          <meshStandardMaterial color="#1e1b4b" roughness={0.65} metalness={0.12} />
+        </mesh>
+        <mesh position={[-0.09, 1.3, 0]} material={materials.liftFrame}>
+          <boxGeometry args={[0.04, 2.2, 1.5]} />
+        </mesh>
+      </group>
+
       {/* Iconic Red Signage Fascia on A-Wing front elevation (PHOTO-2) */}
       {showRoof && !exploded && (
-        <mesh
-          position={[aWingCorridor.x - 1.5, totalH - 4.4, aWingCorridor.z + aWingCorridor.d / 2 + 0.26]}
-          material={materials.redSignage}
-        >
-          <boxGeometry args={[19.5, 1.15, 0.12]} />
-        </mesh>
+        <group position={[aWingCorridor.x - 1.5, totalH - 4.4, aWingCorridor.z + aWingCorridor.d / 2 + 0.3]}>
+          <mesh castShadow material={materials.redSignageBacking}>
+            <boxGeometry args={[19.5, 1.18, 0.14]} />
+          </mesh>
+          <mesh position={[0, 0, 0.075]} material={materials.redSignage}>
+            <planeGeometry args={[19.4, 1.14]} />
+          </mesh>
+        </group>
       )}
 
       {/* Roof Slab, Parapet Walls, Blue Corrugated Metal Shed & Water Tanks (Image 5) */}
@@ -113,7 +147,7 @@ export default function ExteriorModel({ building, materials, showRoof, exploded 
           </mesh>
 
           {/* B-Wing Roof */}
-          <mesh position={[bWing.x, 0.2, bWing.z - 1.2]} castShadow receiveShadow material={materials.roofConcrete}>
+          <mesh position={[bWing.x, 0.196, bWing.z - 1.2]} castShadow receiveShadow material={materials.roofConcrete}>
             <boxGeometry args={[bWing.w + 0.8, 0.4, bWing.d + 3.4]} />
           </mesh>
           <mesh position={[bWing.x, 0.8, bWing.z + bWing.d / 2 + 0.1]} castShadow material={materials.parapet}>
@@ -121,27 +155,27 @@ export default function ExteriorModel({ building, materials, showRoof, exploded 
           </mesh>
 
           {/* Middle Wing North Roof */}
-          <group position={[midSlabX, 0, midSlabZ]} rotation={[0, -midAngle, 0]}>
+          <group position={[midSlabX, -0.008, midSlabZ]} rotation={[0, -midAngle, 0]}>
             <mesh position={[0, 0.2, 0]} castShadow receiveShadow material={materials.roofConcrete}>
               <boxGeometry args={[midNorth.uLen + 1.4, 0.4, midNorth.d + 3.4]} />
             </mesh>
           </group>
 
           {/* Middle Wing South Roof */}
-          <group position={[midSouthX, 0, midSouthZ]} rotation={[0, -midAngle, 0]}>
+          <group position={[midSouthX, -0.012, midSouthZ]} rotation={[0, -midAngle, 0]}>
             <mesh position={[0, 0.2, 0]} castShadow receiveShadow material={materials.roofConcrete}>
               <boxGeometry args={[midSouth.uLen + 1.0, 0.4, midSouth.d + 1.8]} />
             </mesh>
           </group>
 
-          {/* Core Hub Roof (flush with A-Wing edge) */}
-          <mesh position={[coreHub.x, 0.2, coreHub.z + 1.1]} castShadow receiveShadow material={materials.roofConcrete}>
+          {/* Core Hub Roof (flush with A-Wing edge, slight epsilon offset prevents z-fighting) */}
+          <mesh position={[coreHub.x, 0.196, coreHub.z + 1.1]} castShadow receiveShadow material={materials.roofConcrete}>
             <boxGeometry args={[coreHub.w + 0.8, 0.4, coreHub.d + 2.4]} />
           </mesh>
 
-          {/* Blue corrugated metal rooftop shed matching Image 5 */}
-          <mesh position={[6.8, 1.65, 2.2]} castShadow material={materials.blueRoofShed}>
-            <boxGeometry args={[6.4, 2.4, 5.2]} />
+          {/* Blue corrugated metal rooftop shed (clear of lift-core & stair-a-main) */}
+          <mesh position={[7.6, 1.65, 2.7]} castShadow material={materials.blueRoofShed}>
+            <boxGeometry args={[5.2, 2.4, 4.2]} />
           </mesh>
 
           {/* Overhead concrete water tanks */}

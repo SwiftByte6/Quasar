@@ -29,18 +29,18 @@ function GLTFPropInner({
   scale = 1,
   targetHeight = null,
   targetLength = null,
-  castShadow = true,
+  castShadow = false,
   quality = 'medium',
 }) {
   const { scene } = useGLTF(url);
 
   const { cloned, normalizedScale, groundOffset } = useMemo(() => {
     const c = scene.clone(true);
-    const allowShadow = castShadow && quality !== 'low';
+    const allowShadow = castShadow && quality === 'high';
     c.traverse((obj) => {
       if (obj.isMesh) {
         obj.castShadow = allowShadow;
-        obj.receiveShadow = quality !== 'low';
+        obj.receiveShadow = false;
       }
     });
 

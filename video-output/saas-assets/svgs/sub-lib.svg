@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96">
+  <rect width="320" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="12" y="8" width="80" height="80" rx="16" fill="#f0f9ff"/>
+  <g transform="translate(12, 8)"><path d="M18 54 Q29 46 40 54 Q51 46 62 54 V32 Q51 24 40 32 Q29 24 18 32 Z" fill="#0284c7" opacity="0.16" stroke="#0284c7" stroke-width="3" stroke-linejoin="round"/><line x1="40" y1="32" x2="40" y2="54" stroke="#0284c7" stroke-width="2.5"/></g>
+  <rect x="106" y="18" width="42" height="18" rx="5" fill="#0284c7"/>
+  <text x="127" y="31" fill="#ffffff" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">LIB</text>
+  <text x="106" y="54" fill="#1c232d" font-family="system-ui, sans-serif" font-size="14" font-weight="800">Library &amp; Knowledge Center</text>
+  <text x="106" y="72" fill="#475569" font-family="system-ui, sans-serif" font-size="10" font-weight="600">A-Wing · F1 (113) &amp; F6 (616)</text>
+</svg>

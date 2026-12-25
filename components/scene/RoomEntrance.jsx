@@ -91,7 +91,7 @@ export default function RoomEntrance({
       }}
     >
       {/* Room exterior volume (no interior modeled per architectural scope) */}
-      <mesh position={[0, wallH / 2 + 0.28, 0]} castShadow receiveShadow material={wallMat}>
+      <mesh position={[0, wallH / 2 + 0.28, 0]} receiveShadow material={wallMat}>
         <boxGeometry args={[w, wallH, d]} />
       </mesh>
 
@@ -110,7 +110,7 @@ export default function RoomEntrance({
       )}
 
       {/* Outer facade sliding ribbon window + concrete chajja sun-shade + AC unit */}
-      {!isIsolated && (room.zone === 'a' || room.zone === 'mn' || room.zone === 'b') && (
+      {!isIsolated && (room.zone === 'a' || room.zone === 'mn' || room.zone === 'b' || room.zone === 'ms') && (
         <group>
           <mesh position={[0, 1.98, outerLocalZ]} material={materials.windowGlass}>
             <boxGeometry args={[Math.max(1.2, w - 0.5), 1.45, 0.08]} />

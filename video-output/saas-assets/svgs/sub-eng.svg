@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="320" height="96">
+  <rect width="320" height="96" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="12" y="8" width="80" height="80" rx="16" fill="#eff6ff"/>
+  <g transform="translate(12, 8)"><path d="M22 60 V42 A18 18 0 0 1 58 42 V60" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="42" r="7" fill="none" stroke="#1d4ed8" stroke-width="3.5"/><path d="M40 29 V33 M40 51 V55 M27 42 H31 M49 42 H53" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/></g>
+  <rect x="106" y="18" width="42" height="18" rx="5" fill="#1d4ed8"/>
+  <text x="127" y="31" fill="#ffffff" font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">ENG</text>
+  <text x="106" y="54" fill="#1c232d" font-family="system-ui, sans-serif" font-size="14" font-weight="800">Engineering &amp; Core Academics</text>
+  <text x="106" y="72" fill="#475569" font-family="system-ui, sans-serif" font-size="10" font-weight="600">A-Wing &amp; Connecting Wing</text>
+</svg>

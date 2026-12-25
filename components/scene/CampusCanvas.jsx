@@ -37,22 +37,27 @@ class WebGLErrorBoundary extends Component {
 
 export default function CampusCanvas(props) {
   const quality = useGameSelector((s) => s.settings.quality);
+  const isBatchExport =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('export') === '1';
 
-  const dpr = quality === 'high' ? [1, 2] : quality === 'medium' ? [1, 1.5] : [1, 1];
-  const shadows = quality !== 'low';
+  const dpr = isBatchExport ? 1 : quality === 'high' ? [1, 1.5] : quality === 'medium' ? [1, 1.25] : 1;
+  const shadows = isBatchExport ? true : quality !== 'low';
+  const shadowMode = isBatchExport ? true : shadows ? 'percentage' : false;
 
   return (
     <WebGLErrorBoundary>
       <div className="h-full w-full">
         <Canvas
-          shadows={shadows}
+          frameloop={isBatchExport ? 'demand' : 'always'}
+          shadows={shadowMode}
           dpr={dpr}
-          camera={{ position: DEFAULT_CAMERA_POS, fov: 42, near: 0.4, far: 440 }}
+          camera={{ position: DEFAULT_CAMERA_POS, fov: 42, near: 0.4, far: 1400 }}
           gl={{
             antialias: quality !== 'low',
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.04,
+            toneMappingExposure: 1.02,
             outputColorSpace: THREE.SRGBColorSpace,
           }}
           onCreated={() => {

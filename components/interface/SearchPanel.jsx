@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Compass, Search, X } from 'lucide-react';
 import { searchLocations } from '@/features/campus/services/locationService';
 import { getFloorShortLabel } from '@/features/campus/utils/coordinates';
@@ -8,26 +8,49 @@ import { getFloorShortLabel } from '@/features/campus/utils/coordinates';
 export default function SearchPanel({ onSelectLocation, onRouteTo }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const containerRef = useRef(null);
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
     return searchLocations(query, { limit: 10 });
   }, [query]);
 
+  useEffect(() => {
+    const onPointerDown = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, []);
+
+  const clampedIndex = results.length > 0 ? Math.min(activeIndex, results.length - 1) : 0;
+
   return (
-    <div className="relative w-full">
+    <div ref={containerRef} className="relative w-full">
       <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/78 px-3 py-2 text-slate-100 shadow-xl backdrop-blur-md">
         <Search className="h-4 w-4 shrink-0 text-sky-400" />
         <input
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            setActiveIndex(0);
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && results.length > 0) {
-              onSelectLocation(results[0]);
+            if (e.key === 'ArrowDown' && results.length > 0) {
+              e.preventDefault();
+              setOpen(true);
+              setActiveIndex((i) => (i + 1) % results.length);
+            } else if (e.key === 'ArrowUp' && results.length > 0) {
+              e.preventDefault();
+              setOpen(true);
+              setActiveIndex((i) => (i - 1 + results.length) % results.length);
+            } else if (e.key === 'Enter' && results.length > 0) {
+              onSelectLocation(results[clampedIndex]);
               setOpen(false);
             } else if (e.key === 'Escape') {
               setOpen(false);
@@ -41,6 +64,7 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
           <button
             onClick={() => {
               setQuery('');
+              setActiveIndex(0);
               setOpen(false);
             }}
             className="text-slate-400 hover:text-white"
@@ -59,10 +83,12 @@ export default function SearchPanel({ onSelectLocation, onRouteTo }) {
             </div>
           ) : (
             <ul className="space-y-1">
-              {results.map((loc) => (
+              {results.map((loc, idx) => (
                 <li
                   key={loc.id}
-                  className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 transition hover:bg-white/10"
+                  className={`flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 transition ${
+                    idx === clampedIndex ? 'bg-white/15' : 'hover:bg-white/10'
+                  }`}
                 >
                   <button
                     onClick={() => {
